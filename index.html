@@ -1082,6 +1082,54 @@
   .ct-step .a .al { opacity: .8; font-size: 10.5px; }
   .rg-find { max-width: none; width: 100%; }
   .rg-find > input { width: 100%; box-sizing: border-box; }
+  .hm-c .tgt-over { fill: #141413; }
+  /* ERP 매출 추이 균형 (12/22): 월별은 한 줄 전체, 어디서·무엇을은 아래 두 칸 같은 높이 */
+  .erp-split { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+  .erp-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .erp-side .rp-card { height: 100%; box-sizing: border-box; }
+  @media (max-width: 900px) { .erp-side { grid-template-columns: minmax(0, 1fr); } }
+  /* 사내 목표 대비 권역 카드: 개수에 맞춰 칸 수(4개 = 2×2, 5·6개 = 3칸) */
+  .pl-grid { grid-template-columns: repeat(var(--pl-cols, 3), minmax(0, 1fr)); }
+  @media (max-width: 1000px) { .pl-grid { grid-template-columns: repeat(min(var(--pl-cols, 3), 2), minmax(0, 1fr)); } }
+  @media (max-width: 680px) { .pl-grid { grid-template-columns: minmax(0, 1fr); } }
+  /* 단계 띠 다듬기 (12/22): 계약 관리·파이프라인 보드 공용 */
+  .ct-pipe { gap: 3px; padding: 6px; background: #fff; border: 1px solid var(--color-border-line); border-radius: 14px; box-shadow: 0 1px 2px rgba(20,20,19,.04); }
+  .ct-step { min-height: 62px; padding: 9px 12px 9px 20px; gap: 2px; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%); transition: opacity .15s, box-shadow .15s; outline: none !important; }
+  .ct-step:first-child { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); border-radius: 10px 0 0 10px; padding-left: 14px; }
+  .ct-step.drop { border-radius: 10px; margin-left: 8px; clip-path: none; padding-left: 14px; min-width: 92px; }
+  .ct-step .n { font-size: 11.5px; font-weight: 600; letter-spacing: -.01em; opacity: .92; }
+  .ct-step b { font-size: 21px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .ct-step b small { font-size: 11px; font-weight: 600; margin-left: 2px; opacity: .75; }
+  .ct-step .a { font-size: 10.5px; opacity: .8; }
+  .ct-step.zero { opacity: 1; background: color-mix(in srgb, var(--st-bg) 45%, #fff); color: color-mix(in srgb, var(--st-fg) 55%, #fff); }
+  button.ct-step:hover { box-shadow: inset 0 -3px 0 rgba(20,20,19,.18); }
+  .ct-step.on { outline: none; box-shadow: inset 0 -4px 0 rgba(20,20,19,.55); }
+  .ct-pipe:has(.ct-step.on) .ct-step:not(.on) { opacity: .55; }
+  .ct-step.static { cursor: default; }
+  .ct-step:focus-visible { box-shadow: inset 0 0 0 3px rgba(20,20,19,.5); }
+  /* 파이프라인 보드 목록 */
+  .fu-pipe { margin: 4px 0 12px; }
+  .fu-t .fu-grp td { background: #faf9f5; padding: 8px 10px; border-top: 1px solid var(--color-border-line); }
+  .fu-t .fu-grp .c { margin-left: 8px; font-size: 12px; color: var(--color-fg-muted); }
+  .fu-t td .hb-sm { display: block; }
+  .fu-age { font-size: 12px; padding: 2px 8px; border-radius: 10px; font-variant-numeric: tabular-nums; }
+  .fu-age.s-bad { background: #fde2df; color: #b10202; } .fu-age.s-warn { background: #fff1cc; color: #7a5a00; } .fu-age.s-ok { background: #dff3e6; color: #1e6b3c; }
+  .fu-last { max-width: 460px; }
+  .fu-last .d { font-size: 11.5px; color: var(--color-fg-muted); margin-right: 6px; }
+  .fu-last .hp-txt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; }
+  .fu-last .hp-do { margin-top: 3px; }
+  #tab-pipe .fu-t .co { cursor: pointer; font-weight: 600; }
+  /* 계약 관리 표 다듬기 */
+  .ct-sec .cv-ch h2 { display: flex; align-items: center; }
+  .ct-t td { vertical-align: middle; }
+  .ct-t td .co { font-weight: 600; }
+  .ct-t tbody tr:hover td, .fu-t tbody tr:not(.fu-grp):hover td { background: #fbfaf6; }
+  .ct-bar { height: 8px; background: #efede6; }
+  .ct-bar i { border-radius: 4px; }
+  .fu-last { max-width: none; } .fu-t td { padding-top: 8px; padding-bottom: 8px; } .fu-last .hp-txt { -webkit-line-clamp: 2; line-height: 1.45; }
+
+  .fu-note { font-size: 12px; color: var(--color-fg-muted); margin: -6px 2px 10px; }
+  .fu-pipe { margin-bottom: 10px; }
 </style>
 
 </head>
@@ -1170,12 +1218,10 @@
 <div class='hp-row nco'><span class='hp-rl'>팀</span><div class='hp-chips' data-draw='teamchips' data-source='team' role='group' aria-label='팀 선택'></div></div>
 <div class='hp-row nco'><span class='hp-rl'>담당자</span><div class='hp-chips' data-draw='ownerchips' data-source='matrix' role='group' aria-label='담당자 선택'></div></div>
 <div class='hp-split fu-only'>
-<div class='hp-row'><span class='hp-rl'>정체 기준</span><div class='hp-seg' data-draw='staleseg' role='group' aria-label='정체 기준'></div><span class='hp-hint'>Ctrl(⌘)+클릭으로 여러 개 선택</span></div>
 <div class='hp-row'><span class='hp-rl'>표시</span><div class='hp-chips' id='sec-toggles' role='group' aria-label='섹션 표시'>
-<button type='button' class='hp-chip' data-sec='all' aria-pressed='false'>전체</button>
+<button type='button' class='hp-chip' data-sec='sec-board' aria-pressed='true'>파이프라인 보드</button>
 <button type='button' class='hp-chip' data-sec='sec-ai' aria-pressed='true'>AI 핵심 이슈</button>
 <button type='button' class='hp-chip' data-sec='sec-follow' aria-pressed='true'>멈춘 딜</button>
-<button type='button' class='hp-chip' data-sec='sec-board' aria-pressed='true'>파이프라인 보드</button>
 <button type='button' class='hp-chip' data-sec='sec-team' aria-pressed='false'>담당자별 현황</button>
 <button type='button' class='hp-chip' data-sec='sec-changes' aria-pressed='false'>단계 변경</button>
 </div></div>
@@ -1192,8 +1238,14 @@
 <button type='button' class='hp-kpi is-link' data-go='sec-board' aria-pressed='false'><div class='hp-kl'>진행 중 딜</div><div class='hp-kv dash-skeleton' data-draw='kpi' data-source='kpi' data-field='진행중' data-row='0'></div><div class='hp-ks'>보드 보기 →</div></button>
 <button type='button' class='hp-kpi is-link' data-go='sec-board' data-pick='col-biz' aria-pressed='false'><div class='hp-kl'>사업 논의 중</div><div class='hp-kv dash-skeleton' data-draw='kpi' data-source='kpi' data-field='사업논의중' data-row='0'></div><div class='hp-ks'>보드에서 이 단계만 →</div></button>
 <button type='button' class='hp-kpi is-link' data-go='sec-follow' aria-pressed='false'><div class='hp-kl'>팔로업 필요</div><div class='hp-kv dash-skeleton' data-draw='kpi' data-source='kpi' data-field='팔로업필요' data-row='0'></div><div class='hp-ks'>멈춘 딜 보기 →</div></button>
-<button type='button' class='hp-kpi is-link' data-view='log' aria-pressed='false'><div class='hp-kl'>최근 7일 활동</div><div class='hp-kv dash-skeleton' data-draw='kpi' data-source='kpi' data-field='활동7일' data-row='0'></div><div class='hp-ks'>활동 내역 보기 →</div></button>
 <button type='button' class='hp-kpi is-link' data-go='sec-board' data-pick='col-won' aria-pressed='false'><div class='hp-kl'>30일 거래처 전환</div><div class='hp-kv dash-skeleton' data-draw='kpi' data-source='kpi' data-field='전환30일' data-row='0'></div><div class='hp-ks'>보드에서 이 열만 →</div></button>
+</section>
+
+<section class='hp-sec fu-only' id='sec-board'>
+<div class='hp-sechead'><div><h2>파이프라인 보드</h2><div class='hp-sub'>단계별 회사 수 · 단계를 누르면 그 단계만 · 묶음 안은 마지막 활동이 오래된 순</div></div></div>
+<div class='ct-pipe fu-pipe' data-draw='fupipe' data-source='stages kpi' role='group' aria-label='파이프라인 단계 (누르면 그 단계만)'></div>
+<div class='fu-note'>ⓘ New·접촉 시도 중은 수가 많아 숫자만 보여 줍니다. 회사 목록은 CRM 시트 Company 탭에서 상태로 걸러 확인하세요.</div>
+<div class='hp-tw fu-tw'><table class='hp-t fu-t'><thead><tr><th>회사</th><th>담당자</th><th>마지막 활동</th><th>최근 활동</th><th class='num'>PI</th></tr></thead><tbody data-draw='fudeals' data-source='deals changes actions'></tbody></table></div>
 </section>
 
 <section class='hp-sec fu-only' id='sec-ai'>
@@ -1206,16 +1258,7 @@
 <div class='hp-briefs dash-skeleton' data-draw='briefs' data-source='briefs actions'></div>
 </section>
 
-<section class='hp-sec fu-only' id='sec-board'>
-<div class='hp-sechead'><div><h2>파이프라인 보드</h2><div class='hp-sub'>단계별 회사 수 · New <span data-draw='stagecount' data-stage='New' data-source='stages' data-field='건수' data-where='단계=New'>—</span> · 접촉 시도 <span data-draw='stagecount' data-stage='접촉 시도 중' data-source='stages' data-field='건수' data-where='단계=접촉 시도 중'>—</span> · 거래처 <span data-draw='stagecount' data-stage='거래처 전환' data-source='stages' data-field='건수' data-where='단계=거래처 전환'>—</span> · 종결 <span data-draw='stagecount' data-stage='종결 (연락 o)' data-source='stages' data-field='건수' data-where='단계=종결 (연락 o)'>—</span>+<span data-draw='stagecount' data-stage='종결 (연락 x)' data-source='stages' data-field='건수' data-where='단계=종결 (연락 x)'>—</span></div></div><div class='hp-seg' data-draw='boardseg' role='group' aria-label='보드 보기'></div></div>
-<div class='hp-fbar' data-draw='boardpick' hidden></div>
-<div class='hp-board'>
-<div class='hp-col' id='col-reply'><div class='hp-colhead'><span>회신 받음</span><span class='c' data-draw='stagecount' data-stage='회신 받음' data-source='stages' data-field='건수' data-where='단계=회신 받음'>—</span></div><div class='hp-colbody dash-skeleton' data-draw='col' data-stage='회신 받음' data-source='deals'></div></div>
-<div class='hp-col' id='col-offer'><div class='hp-colhead'><span>오퍼 완료</span><span class='c' data-draw='stagecount' data-stage='오퍼 완료' data-source='stages' data-field='건수' data-where='단계=오퍼 완료'>—</span></div><div class='hp-colbody dash-skeleton' data-draw='col' data-stage='오퍼 완료' data-source='deals'></div></div>
-<div class='hp-col' id='col-biz'><div class='hp-colhead'><span>사업 논의 중</span><span class='c' data-draw='stagecount' data-stage='사업 논의 중' data-source='stages' data-field='건수' data-where='단계=사업 논의 중'>—</span></div><div class='hp-colbody dash-skeleton' data-draw='col' data-stage='사업 논의 중' data-source='deals'></div></div>
-<div class='hp-col' id='col-won'><div class='hp-colhead'><span>30일 내 전환</span><span class='c' data-draw='kpi' data-source='kpi' data-field='전환30일' data-row='0'>—</span></div><div class='hp-colbody dash-skeleton' data-draw='won' data-source='changes'></div></div>
-</div>
-</section>
+
 
 <section class='hp-sec fu-only' id='sec-team' hidden>
 <div class='hp-sechead'><div><h2>담당자별 현황</h2><div class='hp-sub'>행을 누르면 그 담당자만 봅니다.</div></div></div>
@@ -1359,7 +1402,7 @@
 </section>
 <section class='sd' data-draw='shipdone' data-source='ship_done' aria-label='최근 3일 선적 완료'></section>
 <section class='hp-sec' id='ship-list'>
-<div class='hp-sechead'><div><h2>선적 팔로업</h2><div class='hp-sub'>선적 완료가 아닌 PI를 상태별(대기 중 → 선적·생산 진행 중 → PI 컨펌 중 → P.O 예상)로 묶고, 묶음 안은 선적일 순입니다. 납기가 지나면 확인 칸에 표시합니다. 1만불 미만은 맨 아래에 따로 모읍니다. 매출관리시트에서 상태를 선적 완료로 바꾸면 빠집니다.</div></div></div>
+<div class='hp-sechead'><div><h2>선적 팔로업</h2><div class='hp-sub'>선적 완료가 아닌 PI입니다. 전체는 선적 예정 월별로 묶고, 월을 고르면 상태별(대기 중 → 선적·생산 진행 중 → PI 컨펌 중 → P.O 예상)로 묶습니다. 묶음 안은 상태 순·선적일 순입니다. 납기가 지나면 확인 칸에 표시합니다. 1만불 미만은 맨 아래에 따로 모읍니다. 매출관리시트에서 상태를 선적 완료로 바꾸면 빠집니다.</div></div></div>
 <div class='hp-row'><span class='hp-rl'>월</span><div class='hp-chips' data-draw='shipmonths' role='group' aria-label='월 선택'></div></div>
 <div class='hp-fbar' data-draw='shippick' hidden></div>
 <div class='hp-tw dash-skeleton'>
@@ -2661,8 +2704,8 @@ HUB.register('홈', (function () {
     }
     var NS = 'http://www.w3.org/2000/svg';
     function sv(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
-    // 눈금 4칸이 깔끔한 수(1·2·2.5·5 × 10^n)가 되도록 최대값을 정한다
-    function niceMax(v) { if (!(v > 0)) return 4; var st = v / 4, p = Math.pow(10, Math.floor(Math.log10(st))), n = st / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p * 4; }
+    // 눈금 4칸이 깔끔한 수(1·1.5·2·2.5·3·4·5·6·8 × 10^n)가 되도록 최대값을 정한다
+    function niceMax(v) { if (!(v > 0)) return 4; var st = v / 4, p = Math.pow(10, Math.floor(Math.log10(st))), n = st / p; var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]; for (var i = 0; i < steps.length; i++) if (n <= steps[i] + 1e-9) return steps[i] * p * 4; return 10 * p * 4; } // 12/22: 단계 촘촘히(막대가 덜 납작하게)
     function frame(svg, W, H, L, B, max) {
       for (var i = 0; i <= 4; i++) {
         var y = H - B - (H - B - 8) * i / 4;
@@ -2676,6 +2719,14 @@ HUB.register('홈', (function () {
       if (round && h > 3) attrs.d = 'M' + x + ',' + (y + h) + 'v' + (-(h - 3)) + 'q0,-3 3,-3h' + (w - 6) + 'q3,0 3,3v' + (h - 3) + 'z';
       else { attrs.d = 'M' + x + ',' + y + 'h' + w + 'v' + h + 'h' + (-w) + 'z'; }
       return sv('path', attrs, svg);
+    }
+    // 두 그래프(월별 실적·제품군별 월 매출) 같은 눈금 (12/22 사용자 요청). 둘 다 백만원.
+    // 목표는 실제 막대 최대의 1.15배까지만 눈금에 반영(목표 하나 때문에 막대가 납작해지지 않게), 넘는 목표는 맨 위에 ▲로 표시
+    function sharedMax() {
+      var s = mseries(), q = pdata(), dmax = 0, tmax = 0;
+      if (s) s.forEach(function (v) { dmax = Math.max(dmax, v[0] || 0, v[2] || 0, v[3] || 0); tmax = Math.max(tmax, v[1] || 0); });
+      if (q) for (var i = 0; i < q.p.LM; i++) dmax = Math.max(dmax, q.s.reduce(function (a, f) { return a + (f.월[i] || 0); }, 0));
+      return niceMax(Math.max(dmax, Math.min(tmax, dmax * 1.15)) || 1);
     }
     var MO = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
     var sum = function (a, b) { return (a || 0) + (b || 0); };
@@ -2701,10 +2752,10 @@ HUB.register('홈', (function () {
       var M = Number(d.today.slice(5, 7)), hq = sc === '해외영업본부';
       var parts = hq ? TEAMS.map(function (t) { return [t, mseries(t)]; }).filter(function (x) { return x[1]; }) : [[sc, s]];
       var W = 520, H = 210, L = 38, B = 22;
-      var max = niceMax(Math.max.apply(null, s.map(function (v) { return Math.max(v[0] || 0, v[1] || 0, v[2] || 0, v[3] || 0); })));
+      var max = sharedMax();
       var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'hm-c', role: 'img', 'aria-label': '월별 실적 그래프' });
       frame(svg, W, H, L, B, max);
-      var cw = (W - L - 4) / 12, bw = Math.min(22, cw * 0.5), Y = function (v) { return H - B - (H - B - 8) * (v || 0) / max; };
+      var cw = (W - L - 4) / 12, bw = Math.min(22, cw * 0.5), Y = function (v) { return H - B - (H - B - 8) * Math.min(v || 0, max) / max; };
       var ly = [];
       s.forEach(function (v, i) {
         var cx = L + cw * i + cw / 2, x0 = cx - bw / 2;
@@ -2716,7 +2767,10 @@ HUB.register('홈', (function () {
           // 이번 달 예상: 실적 위에 연한 막대
           if (i + 1 === M && v[3] != null && v[3] > (v[2] || 0)) bar(svg, x0, Y(v[3]), bw, Y(v[2]) - Y(v[3]) - 1, true, { class: 'exp' });
         }
-        if (v[1] != null) sv('line', { x1: x0 - 4, x2: x0 + bw + 4, y1: Y(v[1]), y2: Y(v[1]), class: 'tgt' }, svg);
+        if (v[1] != null) {
+          sv('line', { x1: x0 - 4, x2: x0 + bw + 4, y1: Y(v[1]), y2: Y(v[1]), class: 'tgt' }, svg);
+          if (v[1] > max) sv('path', { d: 'M' + (cx - 4) + ',7 L' + cx + ',1 L' + (cx + 4) + ',7 Z', class: 'tgt-over' }, svg); // 눈금 밖 목표
+        }
         var t = sv('text', { x: cx, y: H - 6, class: 'ax' + (i + 1 === M ? ' on' : ''), 'text-anchor': 'middle' }, svg); t.textContent = MO[i] + '월';
         var hit = sv('rect', { x: L + cw * i, y: 0, width: cw, height: H - B, class: 'hit' }, svg);
         hit.addEventListener('mousemove', function (e) {
@@ -2764,7 +2818,7 @@ HUB.register('홈', (function () {
       var p = q.p, s = q.s, LM = p.LM;
       var tot = []; for (var i = 0; i < LM; i++) tot.push(s.reduce(function (a, f) { return a + (f.월[i] || 0); }, 0));
       var W = 520, H = 210, L = 38, B = 22;
-      var max = niceMax(Math.max.apply(null, tot.concat([1])));
+      var max = sharedMax();
       var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'hm-c', role: 'img', 'aria-label': '제품군별 월 매출 그래프' });
       frame(svg, W, H, L, B, max);
       var cw = (W - L - 4) / 12, bw = Math.min(22, cw * 0.5), Y = function (v) { return H - B - (H - B - 8) * v / max; };
@@ -3224,7 +3278,7 @@ HUB.register('CRM', (function () {
           var col = HUB.stColor(st) || ['#eeece5', '#3d3d3d'];
           var b = mk('button', 'ct-step' + (st === '드롭' ? ' drop' : '') + (pick === st ? ' on' : '') + (rows.length ? '' : ' zero')); b.type = 'button';
           b.style.setProperty('--st-bg', col[0]); b.style.setProperty('--st-fg', col[1]);
-          b.append(mk('span', 'n', st), mk('b', '', rows.length + '건'));
+          var nb = mk('b'); nb.append(document.createTextNode(rows.length), mk('small', '', '건')); b.append(mk('span', 'n', st), nb);
           var amt = st === '체결 완료' ? sumCur(rows, function (x) { return x.계약; }) : sumCur(rows, function (x) { return x.years[0] && x.years[0].계약; });
           // 금액은 통화마다 한 줄 (여러 통화가 한 줄에 붙어 잘리던 것 12/21 수정)
           var am = mk('span', 'a'); if (rows.length) { am.append(mk('span', 'al', st === '체결 완료' ? '올해 목표' : '1년차')); (amt.length ? amt : ['—']).forEach(function (t) { am.append(mk('span', '', t)); }); } b.append(am);
@@ -3571,6 +3625,68 @@ HUB.register('CRM', (function () {
       }) : [mk('div', 'hp-empty', '최근 30일 전환 기록이 없습니다.')]);
     });
 
+    // ---------- 파이프라인 보드 (12/22): 계약 관리처럼 단계 띠 + 단계별 목록 표 ----------
+    var fpick = ''; // 띠에서 고른 단계
+    var FU_LIST = ['사업 논의 중', '오퍼 완료', '회신 받음']; // 목록은 진전된 단계부터
+    var stepEl = function (label, colorKey, count, sub, onClick, on, cls) {
+      var col = HUB.stColor(colorKey) || ['#eeece5', '#3d3d3d'];
+      var b = mk(onClick ? 'button' : 'div', 'ct-step' + (cls ? ' ' + cls : '') + (on ? ' on' : '') + (count ? '' : ' zero') + (onClick ? '' : ' static'));
+      if (onClick) { b.type = 'button'; b.addEventListener('click', onClick); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+      b.style.setProperty('--st-bg', col[0]); b.style.setProperty('--st-fg', col[1]);
+      var n = mk('b'); n.append(document.createTextNode(fmtN(count)), mk('small', '', '곳'));
+      b.append(mk('span', 'n', label), n); if (sub) b.append(mk('span', 'a', sub));
+      return b;
+    };
+    var redrawFu = function () { dash.draw('fupipe'); dash.draw('fudeals'); };
+    dash.draw('fupipe', function (el) {
+      var s = dash.data('stages'), k = dash.data('kpi'); ready(el, s.status); el.replaceChildren();
+      if (s.status !== 'ok') { el.append(mk('span', 'hp-hint', s.status === 'error' ? '불러오지 못했습니다.' : '…')); return; }
+      var cnt = function (st) { var x = s.data.filter(function (y) { return y.단계 === st; })[0]; return x ? x.건수 : 0; };
+      var won = k.status === 'ok' && k.data && k.data[0] ? k.data[0].전환30일 || 0 : 0;
+      var tap = function (st) { return function () { fpick = fpick === st ? '' : st; redrawFu(); }; };
+      el.classList.toggle('has-on', !!fpick);
+      el.append(stepEl('New', 'New', cnt('New'), '', null, false), stepEl('접촉 시도 중', '접촉 시도 중', cnt('접촉 시도 중'), '', null, false));
+      ['회신 받음', '오퍼 완료', '사업 논의 중'].forEach(function (st) { el.append(stepEl(st, st, cnt(st), '', tap(st), fpick === st)); });
+      el.append(stepEl('30일 내 전환', '거래처 전환', won, '거래처 ' + fmtN(cnt('거래처 전환')) + '곳', tap('30일 내 전환'), fpick === '30일 내 전환'));
+      el.append(stepEl('종결', '종결 (연락 x)', cnt('종결 (연락 o)') + cnt('종결 (연락 x)'), '연락 o ' + fmtN(cnt('종결 (연락 o)')) + ' · x ' + fmtN(cnt('종결 (연락 x)')), null, false, 'drop'));
+    });
+    dash.draw('fudeals', function (tb) {
+      var d = dash.data('deals'); ready(tb, d.status);
+      if (d.status !== 'ok') { fill(tb, [msgRow(d.status, 5, '')]); return; }
+      var stale = prm().stale, ac = dash.data('actions'), todo = {};
+      if (ac.status === 'ok') ac.data.filter(function (x) { return x.긴급 === '긴급'; }).forEach(function (x) { todo[x.회사명] = x.액션; });
+      var out = [];
+      var grp = function (label, colorKey, n) { var tr = mk('tr', 'fu-grp'); var td = mk('td'); td.colSpan = 5; var c = HUB.chip(colorKey, true); c.textContent = label; td.append(c, mk('span', 'c', n + '곳')); tr.append(td); return tr; };
+      var coTd = function (name, sub) { var t = mk('td'); t.append(mk('span', 'co', name), mk('span', 'hb-sm', sub)); return t; };
+      FU_LIST.forEach(function (st) {
+        if (fpick && fpick !== st) return;
+        var rows = d.data.filter(function (r) { return r.단계 === st; }); if (!rows.length) return;
+        out.push(grp(st, st, rows.length));
+        rows.forEach(function (r) {
+          var tr = mk('tr');
+          var ag = mk('td', 'nw'); ag.append(mk('span', 'fu-age ' + tone(r.경과일, stale), r.경과일 == null ? '기록 없음' : r.경과일 + '일 전'));
+          var last = mk('td', 'fu-last'); if (r.최근활동) { var tx = mk('span', 'hp-txt'); tx.append(mk('span', 'd', fmtD(r.최근활동일)), document.createTextNode(r.최근활동)); last.append(tx); } else last.append(mk('span', 'mut', '—'));
+          if (todo[r.회사명]) last.append(mk('div', 'hp-do', todo[r.회사명]));
+          tr.append(coTd(r.회사명, r.국가 || ''), mk('td', 'nw', r.담당자 || '—'), ag, last, mk('td', 'num nw', r.PI금액 != null ? '₩' + comma(r.PI금액) + (r.PI상태 ? ' ' + r.PI상태 : '') : '—'));
+          out.push(tr);
+        });
+      });
+      if (!fpick || fpick === '30일 내 전환') {
+        var ch = dash.data('changes'), seen = {};
+        var won = ch.status === 'ok' ? ch.data.filter(function (r) { if (r.상태변경 !== '거래처 전환' || seen[r.회사명]) return false; seen[r.회사명] = 1; return true; }) : [];
+        if (won.length) {
+          out.push(grp('최근 30일 거래처 전환', '거래처 전환', won.length));
+          won.forEach(function (r) {
+            var tr = mk('tr');
+            var last = mk('td', 'fu-last'); last.append(mk('span', 'hp-txt', r.활동내용 || '—'));
+            tr.append(coTd(r.회사명, r.국가 || ''), mk('td', 'nw', r.담당자 || '—'), mk('td', 'nw', fmtD(r.일자) + ' 전환'), last, mk('td', 'num mut', '—'));
+            out.push(tr);
+          });
+        }
+      }
+      fill(tb, out.length ? out : [msgRow('ok', 5, fpick ? fpick + ' 단계 딜이 없습니다.' : '진행 중인 딜이 없습니다.')]);
+    });
+
     dash.draw('matrix', function (tb) {
       var m = dash.data('matrix'); ready(tb, m.status); var sel = prm().owner;
       if (m.status !== 'ok') { fill(tb, [msgRow(m.status, 12, '')]); return; }
@@ -3858,9 +3974,9 @@ HUB.register('CRM', (function () {
     var kcards = function () { return Array.prototype.slice.call(pane.querySelectorAll('#kpis .hp-kpi')); };
     var setBoard = function (p) {
       bpick = p || '';
-      Array.prototype.forEach.call(pane.querySelectorAll('#sec-board .hp-col'), function (c) { c.hidden = !!bpick && c.id !== bpick; });
+      fpick = COLN[bpick] === '30일 내 전환' ? '30일 내 전환' : COLN[bpick] || ''; // 12/22: 보드 열 대신 단계 띠 선택
       kcards().forEach(function (k) { k.setAttribute('aria-pressed', bpick && k.dataset.pick === bpick ? 'true' : 'false'); });
-      dash.draw('boardpick');
+      redrawFu();
     };
     dash.draw('boardpick', function (el) {
       el.hidden = !bpick; el.replaceChildren(); if (!bpick) return;
@@ -4383,7 +4499,16 @@ HUB.register('선적', (function () {
       if (!all.length) { OPS.fill(tb, [OPS.msg('ok', 8, pick ? pick + ' 건이 없습니다.' : '선적 전 PI가 없습니다.')]); return; }
       // 1만불 미만은 구분과 상관없이 맨 아래 한 묶음
       var rows = all.filter(function (r) { return !r.소액; }).concat(all.filter(function (r) { return r.소액; }));
-      var gkey = function (r) { return r.소액 ? '1만불 미만 · 우선순위 낮음' : r.묶음; };
+      // '전체'는 월(선적 예정 월)로 먼저 묶고, 월 안은 상태 순서(서버 정렬) 그대로 (12/22 사용자 요청). 한 달을 고르면 전처럼 상태별 묶음
+      if (month === 'all') {
+        var ms = []; rows.forEach(function (r) { if (!r.소액 && ms.indexOf(r.월) < 0) ms.push(r.월); });
+        ms.sort(function (a, b) { return (a || '9').localeCompare(b || '9'); });
+        rows = []; ms.forEach(function (m) { all.forEach(function (r) { if (!r.소액 && r.월 === m) rows.push(r); }); });
+        all.forEach(function (r) { if (r.소액) rows.push(r); });
+      }
+      var gkey = month === 'all'
+        ? function (r) { return r.소액 ? '1만불 미만 · 우선순위 낮음' : ym(r.월) + usdSum(rows.filter(function (x) { return !x.소액 && x.월 === r.월; })); }
+        : function (r) { return r.소액 ? '1만불 미만 · 우선순위 낮음' : r.묶음; };
       var out = []; var last = null;
       rows.forEach(function (r) {
         var g = gkey(r);
@@ -4629,7 +4754,8 @@ HUB.register('매출 실적', (function () {
         return tr;
       }));
     });
-    // 사내 목표 대비 · 권역별 카드 (12/21): 권역 합계 머리 + 거래처 실적순, 8곳 넘으면 '나머지 N곳' 접기
+    // 사내 목표 대비 · 권역별 카드 (12/21): 권역 합계 머리 + 거래처 실적순, 5곳(PL_TOP, 12/22) 넘으면 '나머지 N곳' 접기
+    var PL_TOP = 5; // 권역 카드에 먼저 보이는 거래처 수 (12/22 사용자 요청: 8 → 5)
     var PL_ORDER = ['Middle East', 'Asia', 'Africa', 'Oceania', 'Europe', 'CIS', 'Latin America', 'North America'];
     dash.draw('planregions', function (el) {
       var d = dash.data('plan_cust'); sReady(el, d.status); el.replaceChildren();
@@ -4638,6 +4764,8 @@ HUB.register('매출 실적', (function () {
       var rows = byPick(d.data); if (!rows.length) { el.append(sMk('div', 'hp-empty', pick ? pick + ' 거래처가 없습니다.' : '해당 거래처가 없습니다.')); return; }
       var g = {}; rows.forEach(function (x) { var k = x.권역 || '미지정'; (g[k] = g[k] || []).push(x); });
       var keys = Object.keys(g).sort(function (a, b) { var i = PL_ORDER.indexOf(a), j = PL_ORDER.indexOf(b); i = i < 0 ? 99 : i; j = j < 0 ? 99 : j; return i - j || a.localeCompare(b); });
+      // 칸 수: 1~3개 = 그 수, 4개 = 2×2, 5개 이상 = 3칸 (12/22: 3+1로 갈리던 것 균형)
+      var n = keys.length; el.style.setProperty('--pl-cols', n <= 3 ? Math.max(1, n) : n === 4 ? 2 : 3);
       var el2 = (dash.raw() || {}).yearElapsed;
       var rowOf = function (x) {
         var tr = sMk('tr'); tr.dataset.key = String(x.행);
@@ -4655,8 +4783,8 @@ HUB.register('매출 실적', (function () {
         var sm = sMk('div', 'pl-sum'); sm.append(sMk('b', '', sN(Math.round(a * 10) / 10, ',.1f') + ' / ' + sN(Math.round(t * 10) / 10, ',.1f')), sMk('span', 'hp-sub', hasE ? '예상 ' + sN(Math.round(e * 10) / 10, ',.1f') : ''));
         var bt = sMk('table', 'pl-bar'); var btr = sMk('tr'); btr.append(bar(pct, st)); bt.append(btr);
         card.append(hd, sm, bt);
-        var tw = sMk('div', 'hp-tw'); tw.append(tbl(list.slice(0, 8))); card.append(tw);
-        if (list.length > 8) { var det = sMk('details', 'pl-more'); det.append(sMk('summary', '', '나머지 ' + (list.length - 8) + '곳')); var tw2 = sMk('div', 'hp-tw'); tw2.append(tbl(list.slice(8))); det.append(tw2); card.append(det); }
+        var tw = sMk('div', 'hp-tw'); tw.append(tbl(list.slice(0, PL_TOP))); card.append(tw);
+        if (list.length > PL_TOP) { var det = sMk('details', 'pl-more'); det.append(sMk('summary', '', '나머지 ' + (list.length - PL_TOP) + '곳')); var tw2 = sMk('div', 'hp-tw'); tw2.append(tbl(list.slice(PL_TOP))); det.append(tw2); card.append(det); }
         el.append(card);
       });
     });
