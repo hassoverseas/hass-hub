@@ -1080,6 +1080,8 @@
   .co-stars { color: #e3a008; letter-spacing: 1px; font-size: 15px; }
   .ct-step .a { display: flex; flex-direction: column; white-space: nowrap; line-height: 1.35; }
   .ct-step .a .al { opacity: .8; font-size: 10.5px; }
+  .rg-find { max-width: none; width: 100%; }
+  .rg-find > input { width: 100%; box-sizing: border-box; }
 </style>
 
 </head>
@@ -3894,6 +3896,48 @@ HUB.register('CRM 등록', (function () {
     return s;
   }
   function field(label, input, wide) { var w = el('label', 'rg-f' + (wide ? ' wide' : '')); w.append(el('span', null, label), input); return w; }
+  // CRM 회사 목록(apiCrmNames: [회사명, 국가, 상태, 담당자]) — 회사 칸 검색용, 처음 한 번 받음 (12/21)
+  var names = null, loadingN = null;
+  function getNames() { if (names) return Promise.resolve(names); if (!loadingN) loadingN = HUB.call('apiCrmNames', HUB.token()).then(function (x) { names = x; return x; }, function (e) { loadingN = null; throw e; }); return loadingN; }
+  /** 입력칸에 회사 검색 붙이기: 글자를 치면 CRM 회사 목록에서 찾아 보여 주고, 고르면 onPick([이름, 국가, 상태, 담당자]) */
+  function coSearch(input, onPick) {
+    var wrap = el('div', 'co-find rg-find'), sug = el('div', 'co-sug'); sug.hidden = true; sug.setAttribute('role', 'listbox');
+    wrap.append(input, sug);
+    var act = -1, t0 = null;
+    var hide = function () { sug.hidden = true; act = -1; };
+    var pick = function (x) { input.value = x[0]; hide(); onPick(x); };
+    var show = function () {
+      var t = input.value.trim().toLowerCase(); if (!t) { hide(); return; }
+      getNames().then(function (all) {
+        if (input.value.trim().toLowerCase() !== t) return;
+        var hits = all.filter(function (x) { return x[0].toLowerCase().indexOf(t) >= 0; });
+        hits.sort(function (a, b) { var x = a[0].toLowerCase().indexOf(t), y = b[0].toLowerCase().indexOf(t); return (x === 0 ? 0 : 1) - (y === 0 ? 0 : 1) || a[0].length - b[0].length; });
+        sug.replaceChildren(); act = -1;
+        hits.slice(0, 12).forEach(function (x) {
+          var o = el('div', 'co-opt'); o.setAttribute('role', 'option'); o.dataset.name = x[0];
+          o.append(el('b', null, x[0]), el('span', 'hp-sub', [x[1], x[3]].filter(Boolean).join(' · ')));
+          if (x[2]) o.append(HUB.chip(x[2], true));
+          o.addEventListener('mousedown', function (e) { e.preventDefault(); pick(x); });
+          sug.append(o);
+        });
+        if (!hits.length) sug.append(el('div', 'co-opt mut', 'CRM에 맞는 회사가 없습니다. 새 회사면 아래 \'신규 회사로 등록\'을 켜세요.'));
+        else if (hits.length > 12) sug.append(el('div', 'co-opt mut', '외 ' + (hits.length - 12) + '곳 · 더 입력해 좁히세요'));
+        sug.hidden = false;
+      }).catch(function (e) { HUB.sessionErr(e) || HUB.toast(HUB.errMsg(e), 'bad'); });
+    };
+    input.setAttribute('autocomplete', 'off');
+    input.addEventListener('focus', function () { getNames().catch(function () { }); });
+    input.addEventListener('input', function () { clearTimeout(t0); t0 = setTimeout(show, 120); });
+    input.addEventListener('blur', function () { setTimeout(hide, 120); });
+    input.addEventListener('keydown', function (e) {
+      var opts = Array.prototype.filter.call(sug.querySelectorAll('.co-opt'), function (o) { return o.dataset.name; });
+      if (sug.hidden || !opts.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length; opts.forEach(function (o, i) { o.classList.toggle('on', i === act); }); }
+      else if (e.key === 'Enter') { var o = opts[act >= 0 ? act : 0]; if (o) { e.preventDefault(); var hit = (names || []).filter(function (x) { return x[0] === o.dataset.name; })[0]; if (hit) pick(hit); } }
+      else if (e.key === 'Escape') hide();
+    });
+    return wrap;
+  }
   function inp(val, ph) { var i = el('input'); i.type = 'text'; i.value = val || ''; if (ph) i.placeholder = ph; return i; }
 
   function init(p) {
@@ -3973,7 +4017,7 @@ HUB.register('CRM 등록', (function () {
   }
 
   function card(r) {
-    var badge = r.종류 === '활동' ? (r.신규 ? '🆕 신규 회사' : r.매칭 === '이메일' ? '기존 회사' : '⚠ 기존 회사?') : r.종류 === '엔드유저' ? '👤 엔드유저' : '✉ ' + r.종류;
+    var badge = r.종류 === '활동' ? (r.신규 ? '🆕 신규 회사' : r.매칭 === '이메일' ? '기존 회사' : r.매칭 === '직접' ? '기존 회사 (직접 고름)' : '⚠ 기존 회사?') : r.종류 === '엔드유저' ? '👤 엔드유저' : '✉ ' + r.종류;
     // 등록했거나 건너뛴 건은 한 줄로 접음
     if (r.건너뜀) {
       var done = el('div', 'rg-card off');
@@ -3994,9 +4038,15 @@ HUB.register('CRM 등록', (function () {
     var bind = function (input, set) { input.addEventListener('change', function () { set(input.value); }); input.addEventListener('input', function () { set(input.value); }); return input; };
 
     if (r.종류 === '활동') {
-      var coIn = inp(r.회사, '표준 회사명');
-      if (r.후보.length) { var dl = el('datalist'); dl.id = 'rg-dl-' + r.id; r.후보.forEach(function (n) { var o = el('option'); o.value = n; dl.append(o); }); coIn.setAttribute('list', dl.id); c.append(dl); }
-      g.append(field(r.신규 ? '새 회사명 (공식 표기, 이후 바꾸지 않음)' : '회사' + (r.후보.length > 1 ? ' (후보: ' + r.후보.join(', ') + ')' : ''), bind(coIn, function (v) { r.회사 = v; }), true));
+      var coIn = inp(r.회사, '회사명 일부를 치면 CRM에서 찾습니다');
+      // 회사 검색 (12/21): AI가 못 찾은 회사도 CRM 목록에서 직접 골라 기존 회사로 등록
+      var coBox = coSearch(bind(coIn, function (v) { r.회사 = v; }), function (x) {
+        r.회사 = x[0]; r.신규 = false; r.매칭 = '직접'; r.현재상태 = x[2] || '';
+        if (r.상태변경 === 'New') r.상태변경 = '';
+        r.경고 = r.경고.filter(function (w) { return !/골랐습니다|국가를 골라|구분을 골라/.test(w); });
+        render();
+      });
+      g.append(field(r.신규 ? '새 회사명 (공식 표기, 이후 바꾸지 않음) · 이미 있는 회사면 검색해서 고르세요' : '회사' + (r.후보.length > 1 ? ' (후보: ' + r.후보.join(', ') + ')' : '') + ' · 검색해서 바꿀 수 있음', coBox, true));
       var nw = el('input'); nw.type = 'checkbox'; nw.checked = r.신규;
       var nwl = el('label', 'rg-chk'); nwl.append(nw, document.createTextNode(' 신규 회사로 등록'));
       nw.addEventListener('change', function () { r.신규 = nw.checked; if (r.신규 && !r.상태변경) r.상태변경 = 'New'; render(); });
