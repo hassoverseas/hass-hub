@@ -543,9 +543,11 @@
     .hp-toast { position: fixed; left: 12px; right: 12px; bottom: 12px; margin: 0; width: auto; border-radius: 12px; }
   }
   /* ---- CRM: 팔로업 / 활동 내역 전환 ---- */
-  .log-only { display: none; }
-  .cv-on-log .log-only { display: block; }
-  .cv-on-log .fu-only { display: none !important; }
+  .log-only, .co-only, .ct-only { display: none; }
+  .cv-on-log .log-only, .cv-on-co .co-only, .cv-on-ct .ct-only { display: block; }
+  .cv-on-log .fu-only, .cv-on-co .fu-only, .cv-on-ct .fu-only { display: none !important; }
+  .cv-on-co #filters .nco { display: none; }
+  .cv-on-co #filters { display: none; }
 
   /* ---- 활동 내역 ---- */
   .cv-log { margin-top: 18px; }
@@ -937,6 +939,147 @@
   .hm-acts .btn[disabled] { opacity: .75; cursor: progress; font-variant-numeric: tabular-nums; }
   /* CRM 활동 내역: 신규 거래처 전환 카드 (12/21, 기간과 무관하게 맨 위 고정) */
   .nc-card { margin-bottom: 14px; }
+  /* CRM 회사 히스토리 창 (12/21) */
+  #tab-pipe .co, #tab-pipe .hp-dn, #tab-pipe .hb-co, #tab-pipe .co-td, #tab-pipe .nc-co > b { cursor: pointer; }
+  #tab-pipe .co:hover, #tab-pipe .hp-dn:hover, #tab-pipe .hb-co:hover, #tab-pipe .co-td:hover, #tab-pipe .nc-co > b:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .co-find { position: relative; flex: 1; max-width: 420px; }
+  .co-q { width: 100%; box-sizing: border-box; padding: 6px 10px; border: 1px solid var(--color-border-line); border-radius: 8px; font: inherit; font-size: 13px; background: #fff; }
+  .co-sug { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30; background: #fff; border: 1px solid var(--color-border-line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.12); max-height: 360px; overflow: auto; }
+  .co-opt { display: flex; align-items: center; gap: 8px; padding: 7px 10px; font-size: 13px; cursor: pointer; }
+  .co-opt b { font-weight: 600; }
+  .co-opt .st-chip { margin-left: auto; }
+  .co-opt:hover, .co-opt.on { background: #f3f1ea; }
+  .co-opt.mut { cursor: default; color: var(--color-fg-muted); }
+  .co-dlg { border: 0; border-radius: 14px; padding: 0; width: min(920px, 96vw); max-height: 90vh; box-shadow: 0 16px 48px rgba(0,0,0,.2); font: inherit; color: var(--color-fg); }
+  .co-dlg::backdrop { background: rgba(20,20,20,.3); }
+  .co-dlg[open] { display: flex; flex-direction: column; }
+  .co-hd { display: flex; align-items: center; gap: 12px; padding: 16px 20px 12px; border-bottom: 1px solid var(--color-border-line); }
+  .co-name { margin: 0; font-size: 18px; flex: 1; }
+  .co-body { overflow: auto; padding: 6px 20px 20px; }
+  .co-sec { margin-top: 16px; }
+  .co-sh { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 8px; }
+  .co-sh h3 { margin: 0; font-size: 14.5px; }
+  .co-sh .co-seg { margin-left: auto; }
+  .co-info { display: grid; grid-template-columns: max-content 1fr max-content 1fr max-content 1fr; gap: 6px 12px; margin: 0; font-size: 13px; }
+  .co-info dt { color: var(--color-fg-muted); }
+  .co-info dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .co-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .co-k { border: 1px solid var(--color-border-line); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+  .co-k .l { font-size: 12px; color: var(--color-fg-muted); }
+  .co-k b { font-size: 15px; font-variant-numeric: tabular-nums; }
+  .co-cap { font-size: 12.5px; font-weight: 600; margin: 10px 0 4px; }
+  .co-t { font-size: 12.5px; }
+  .co-late { color: #b10202; font-weight: 600; }
+  .co-tl { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--color-border-line); }
+  .co-tl > li { position: relative; padding: 6px 0 10px 14px; }
+  .co-tl > li::before { content: ''; position: absolute; left: -6px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid #8a8f98; }
+  .co-tl > li.ship::before { border-color: #257de0; background: #257de0; }
+  .co-th { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12.5px; }
+  .co-th .d { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 62px; }
+  .co-th .m { color: var(--color-fg-muted); }
+  .co-th .w { margin-left: auto; color: var(--color-fg-muted); }
+  .co-tx { margin-top: 3px; font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { .co-info { grid-template-columns: max-content 1fr; } .co-body { padding: 4px 14px 16px; } }
+  .co-mix { display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px; background: #fff; }
+  .co-mix i { display: block; height: 100%; min-width: 2px; }
+  .co-mixlg { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 12px; }
+  .co-mixli { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .co-mixli i { width: 10px; height: 10px; border-radius: 3px; }
+  /* CRM 화면 탭 (12/21): 네 화면을 크게 구분 */
+  .cv-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px 0 12px; padding: 5px; background: #eeece5; border-radius: 12px; }
+  .cv-tabs button { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; text-align: left; padding: 9px 12px; border: 0; border-radius: 9px; background: transparent; font: inherit; color: var(--color-fg); cursor: pointer; transition: background .12s, box-shadow .12s; }
+  .cv-tabs button .i { grid-row: 1 / 3; font-size: 20px; line-height: 1; }
+  .cv-tabs button b { font-size: 14.5px; }
+  .cv-tabs button .s { font-size: 11.5px; color: var(--color-fg-muted); }
+  .cv-tabs button:hover { background: rgba(255,255,255,.6); }
+  .cv-tabs button[aria-pressed='true'] { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12), inset 0 -3px 0 #1d1d1b; }
+  @media (max-width: 720px) { .cv-tabs { grid-template-columns: repeat(2, 1fr); } .cv-tabs button .s { display: none; } }
+  /* 업체별 조회 */
+  .co-find-big { max-width: none; }
+  .co-find-big .co-q { font-size: 15px; padding: 11px 14px; border-radius: 10px; }
+  .co-recent { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0; }
+  .co-inline { background: #fff; border: 1px solid var(--color-border-line); border-radius: 12px; padding: 14px 18px 18px; min-height: 120px; }
+  .co-iname { margin: 0; }
+  .co-ibody { padding: 0; overflow: visible; }
+  /* 계약 관리 */
+  .ct-note { margin-bottom: 10px; }
+  .ct-sum { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .ct-k { display: flex; flex-direction: column; gap: 3px; padding: 9px 12px; background: #fff; border: 1px solid var(--color-border-line); border-radius: 10px; min-width: 150px; }
+  .ct-k b { font-size: 17px; }
+  .ct-late { border-color: #f0b4ac; }
+  .ct-late b { color: #b10202; }
+  .ct-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; align-items: start; }
+  .ct-col { background: #f5f3ec; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .ct-colh { display: flex; align-items: center; gap: 8px; padding: 2px 4px 4px; }
+  .ct-colh .c { margin-left: auto; font-size: 12px; color: var(--color-fg-muted); }
+  .ct-card { background: #fff; border-radius: 9px; padding: 8px 10px; box-shadow: 0 1px 2px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 3px; }
+  .ct-co { font-weight: 600; font-size: 13.5px; }
+  .ct-meta, .ct-nums { font-size: 12px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+  .ct-bar { position: relative; height: 7px; background: #eeece5; border-radius: 4px; margin-top: 3px; }
+  .ct-bar i { display: block; height: 100%; border-radius: 4px; background: #257de0; }
+  .ct-bar i.s-bad { background: #d9534f; } .ct-bar i.s-ok { background: #2e9e5b; }
+  .ct-bar .ct-el { position: absolute; top: -3px; width: 2px; height: 13px; background: #1d1d1b; opacity: .5; }
+  .ct-j { align-self: flex-start; font-size: 11.5px; padding: 1px 7px; border-radius: 10px; background: #eeece5; }
+  .ct-j.s-bad { background: #fde2df; color: #b10202; } .ct-j.s-ok { background: #dff3e6; color: #1e6b3c; } .ct-j.s-mut { color: var(--color-fg-muted); }
+  .ct-t td .hb-sm { display: block; }
+  .ct-now { background: #fbf7e6; font-weight: 600; }
+  #tab-pipe .ct-co, #tab-pipe .ct-t .co { cursor: pointer; }
+  /* 매출 실적 · 사내 목표 대비 권역 카드 (12/21) */
+  .pl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; align-items: start; }
+  .pl-card { background: #fff; border: 1px solid var(--color-border-line); border-radius: 12px; padding: 10px 12px 8px; min-width: 0; }
+  .pl-hd { display: flex; align-items: baseline; gap: 8px; }
+  .pl-hd h3 { margin: 0; font-size: 14.5px; }
+  .pl-sum { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 4px; font-variant-numeric: tabular-nums; }
+  .pl-bar { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+  .pl-bar td { padding: 0; }
+  .pl-t td { padding-top: 5px; padding-bottom: 5px; }
+  .pl-more summary { cursor: pointer; font-size: 12.5px; color: var(--color-fg-muted); padding: 4px 0; }
+  /* CRM 등록 · 계약 제안 (12/21) */
+  .rg-ct-box { margin-top: 10px; padding: 10px 12px; border: 1px dashed #c9c6bb; border-radius: 10px; background: #fbfaf6; }
+  .rg-ct-box.on { border: 1px solid #5a3286; background: #f6f1fb; }
+  .rg-ct-top { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; }
+  .rg-ct-t { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .rg-ct-t th { text-align: left; font-weight: 600; color: var(--color-fg-muted); font-size: 12px; padding: 3px 6px; }
+  .rg-ct-t td { padding: 3px 6px; vertical-align: middle; }
+  .rg-ct-t td input, .rg-ct-t td select { width: 100%; box-sizing: border-box; }
+  /* 회사 히스토리 · 연도별·월별 그래프 (12/21) */
+  .co-charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px; margin-top: 12px; }
+  @media (max-width: 720px) { .co-charts { grid-template-columns: 1fr; } }
+  .co-cols { display: flex; align-items: stretch; gap: 3px; height: 150px; border-bottom: 1px solid var(--color-border-line); }
+  .co-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; cursor: default; }
+  .co-area { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-height: 0; }
+  .co-cv { font-size: 10.5px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; white-space: nowrap; margin-bottom: 2px; }
+  .co-stk { width: 100%; max-width: 34px; display: flex; flex-direction: column-reverse; gap: 2px; border-radius: 4px 4px 0 0; overflow: hidden; min-height: 1px; }
+  .co-stk i { display: block; flex-basis: 0; min-height: 1px; }
+  .co-col:hover .co-stk { filter: brightness(.92); }
+  .co-cx { font-size: 10.5px; color: var(--color-fg-muted); text-align: center; height: 0; overflow: visible; white-space: nowrap; transform: translateY(3px); }
+  .co-chart { padding-bottom: 16px; min-width: 0; }
+  /* 계약 관리 개편 (12/21): 단계 띠 + 표 두 개 */
+  .ct-pipe { display: flex; gap: 4px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 2px; }
+  .ct-step { flex: 1 1 0; min-width: 104px; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 10px 8px 16px; border: 0; cursor: pointer; text-align: left; font: inherit;
+    background: var(--st-bg); color: var(--st-fg); clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%); }
+  .ct-step:first-child { clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); border-radius: 8px 0 0 8px; padding-left: 12px; }
+  .ct-step.drop { clip-path: none; border-radius: 8px; margin-left: 10px; flex: 0 0 auto; padding-left: 12px; }
+  .ct-step .n { font-size: 12px; font-weight: 600; }
+  .ct-step b { font-size: 18px; line-height: 1.2; }
+  .ct-step .a { font-size: 11px; opacity: .85; white-space: nowrap; min-height: 14px; }
+  .ct-step.zero { opacity: .45; }
+  .ct-step.on { outline: 3px solid #1d1d1b; outline-offset: -3px; }
+  .ct-pipe:has(.ct-step.on) .ct-step:not(.on) { opacity: .4; }
+  .ct-sec { margin-bottom: 12px; }
+  .ct-sec[hidden] { display: none; }
+  .ct-cnt { font-size: 13px; font-weight: 500; color: var(--color-fg-muted); margin-left: 6px; display: inline-flex; gap: 6px; align-items: center; }
+  .ct-pg { min-width: 170px; }
+  .ct-pg .ct-bar { margin-top: 2px; }
+  .ct-pgl { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
+  .ct-pgl .hb-sm { display: inline !important; }
+  .ct-drop summary { cursor: pointer; font-size: 13px; color: var(--color-fg-muted); padding: 4px 2px; }
+  .ct-dropl { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 6px 2px 10px; }
+  .ct-dropi { display: inline-flex; gap: 6px; align-items: baseline; }
+  #tab-pipe .ct-dropi .co { cursor: pointer; }
+  .co-stars { color: #e3a008; letter-spacing: 1px; font-size: 15px; }
+  .ct-step .a { display: flex; flex-direction: column; white-space: nowrap; line-height: 1.35; }
+  .ct-step .a .al { opacity: .8; font-size: 10.5px; }
 </style>
 
 </head>
@@ -1014,14 +1157,16 @@
 </section>
 
         <section class='hb-pane' id='tab-pipe' role='tabpanel' aria-label='CRM'>
-<header id='top'>
-<p class='hp-lede' id='lede'><span data-draw='scope'>—</span> · 진행 중인 딜 <b class='dash-skeleton' data-draw='kpi' data-source='kpi' data-field='진행중' data-row='0'>—</b>건 중 <b class='dash-skeleton' data-draw='kpi' data-source='kpi' data-field='팔로업필요' data-row='0'>—</b>건이 <b data-draw='stale-days'>—</b>일 넘게 활동 기록이 없습니다.</p>
-</header>
+<nav class='cv-tabs cv-switch' role='tablist' aria-label='CRM 화면'>
+<button type='button' role='tab' data-view='fu' aria-selected='true' aria-pressed='true'><span class='i' aria-hidden='true'>📋</span><b>팔로업</b><span class='s'>지금 챙길 딜 · 할 일</span></button>
+<button type='button' role='tab' data-view='log' aria-selected='false' aria-pressed='false'><span class='i' aria-hidden='true'>📈</span><b>활동 내역</b><span class='s'>기록된 활동 · 신규 전환</span></button>
+<button type='button' role='tab' data-view='co' aria-selected='false' aria-pressed='false'><span class='i' aria-hidden='true'>🏢</span><b>업체별 조회</b><span class='s'>회사 히스토리 · 매출</span></button>
+<button type='button' role='tab' data-view='ct' aria-selected='false' aria-pressed='false'><span class='i' aria-hidden='true'>📝</span><b>계약 관리</b><span class='s'>진행 단계 · 연차 목표</span></button>
+</nav>
 
 <div class='hp-bar' id='filters'>
-<div class='hp-row'><span class='hp-rl'>화면</span><div class='hp-seg cv-switch' role='tablist' aria-label='CRM 화면'><button type='button' role='tab' data-view='fu' aria-selected='true' aria-pressed='true' title='지금 챙길 딜 · 할 일'>팔로업</button><button type='button' role='tab' data-view='log' aria-selected='false' aria-pressed='false' title='기록된 활동 · 주간 리뷰'>활동 내역</button></div></div>
-<div class='hp-row'><span class='hp-rl'>팀</span><div class='hp-chips' data-draw='teamchips' data-source='team' role='group' aria-label='팀 선택'></div></div>
-<div class='hp-row'><span class='hp-rl'>담당자</span><div class='hp-chips' data-draw='ownerchips' data-source='matrix' role='group' aria-label='담당자 선택'></div></div>
+<div class='hp-row nco'><span class='hp-rl'>팀</span><div class='hp-chips' data-draw='teamchips' data-source='team' role='group' aria-label='팀 선택'></div></div>
+<div class='hp-row nco'><span class='hp-rl'>담당자</span><div class='hp-chips' data-draw='ownerchips' data-source='matrix' role='group' aria-label='담당자 선택'></div></div>
 <div class='hp-split fu-only'>
 <div class='hp-row'><span class='hp-rl'>정체 기준</span><div class='hp-seg' data-draw='staleseg' role='group' aria-label='정체 기준'></div><span class='hp-hint'>Ctrl(⌘)+클릭으로 여러 개 선택</span></div>
 <div class='hp-row'><span class='hp-rl'>표시</span><div class='hp-chips' id='sec-toggles' role='group' aria-label='섹션 표시'>
@@ -1089,6 +1234,26 @@
 <tbody data-draw='changes'></tbody>
 </table>
 </div>
+</section>
+
+<section class='co-view co-only' id='sec-co' aria-label='업체별 조회'>
+<div class='co-find co-find-big'><input type='search' class='co-q' placeholder='회사명을 입력하세요 (CRM 어디서든 회사명을 눌러도 열립니다)' aria-label='회사 찾기' autocomplete='off'><div class='co-sug' role='listbox' hidden></div></div>
+<div class='co-recent' data-draw='corecent'></div>
+<div class='co-inline'><div class='hp-empty'>회사를 고르면 기본정보·Contact·매출·활동 히스토리가 여기 펼쳐집니다.</div></div>
+</section>
+
+<section class='ct-view ct-only' id='sec-ct' aria-label='계약 관리'>
+<div class='ct-pipe' data-draw='ctpipe' role='group' aria-label='계약 진행 단계 (누르면 그 단계만)'></div>
+<section class='cv-card ct-sec'>
+<div class='cv-ch'><h2>진행 중 계약 <span class='ct-cnt'></span></h2><span class='hp-sub'>진행 전 ~ 기안 상신 · 계약안의 연차별 목표 금액(계약 통화)</span></div>
+<div class='hp-tw'><table class='hp-t ct-t'><thead><tr><th>거래처</th><th>단계</th><th>담당자</th><th>시작</th><th class='num'>1년차</th><th class='num'>2년차</th><th class='num'>3년차</th></tr></thead><tbody data-draw='ctopen'></tbody></table></div>
+</section>
+<section class='cv-card ct-sec'>
+<div class='cv-ch'><h2>체결 완료 · 연차별 실적 / 목표 <span class='ct-cnt'></span></h2><span class='hp-sub'>달성율 높은 순 · 올해 연차 칸 강조 · 막대 눈금 = 올해 지난 비율(<span data-draw='ctel'>—</span>)</span></div>
+<div class='hp-tw'><table class='hp-t ct-t'><thead><tr><th>거래처</th><th>담당자</th><th class='ct-pgh'>올해 진도</th><th class='num'>1년차</th><th class='num'>2년차</th><th class='num'>3년차</th></tr></thead><tbody data-draw='ctdone'></tbody></table></div>
+</section>
+<div data-draw='ctdrop'></div>
+<div class='hp-sub ct-note'>CRM Contract 탭 · 팀·담당자 칩 따름 · 금액은 계약 통화 · 올해 연차 = 올해 − 계약 시작 연도 + 1 · 진도 = 올해 지난 비율만큼의 계약 금액 · 회사명을 누르면 회사 히스토리</div>
 </section>
 
 <section class='cv-log log-only' id='sec-log' aria-label='활동 내역'>
@@ -1295,26 +1460,10 @@
 </section>
 <div id='sales-goalwrap'>
 <div class='hp-fbar' data-draw='salespick' hidden></div>
-<div class='hb-two' id='sales-goals'>
-<section class='hp-sec' id='sales-contract'>
-<div class='hp-sechead'><div><h2>계약 목표 대비</h2><div class='hp-sub'>CRM Contract · 체결 완료 · 올해 연차 · 계약 통화</div></div></div>
-<div class='hp-tw dash-skeleton'>
-<table class='hp-t hb-c' data-source='contract_2t' data-row-key='거래처'>
-<thead><tr><th data-field='거래처'>거래처</th><th class='num' data-field='실적'>실적 / 계약</th><th data-field='달성율'>달성</th></tr></thead>
-<tbody data-draw='contracttable'></tbody>
-</table>
-</div>
-</section>
 <section class='hp-sec' id='sales-plan'>
-<div class='hp-sechead'><div><h2>사내 목표 대비</h2><div class='hp-sub'>매출관리 현황판 · 백만원</div></div></div>
-<div class='hp-tw dash-skeleton'>
-<table class='hp-t hb-c' data-source='plan_cust' data-row-key='행'>
-<thead><tr><th data-field='거래처'>거래처</th><th class='num' data-field='실적26'>실적 / 목표</th><th data-field='달성율'>달성</th></tr></thead>
-<tbody data-draw='plantable'></tbody>
-</table>
-</div>
+<div class='hp-sechead'><div><h2>사내 목표 대비 · 권역별</h2><div class='hp-sub'>매출관리 현황판 · 백만원 · 권역 머리 = 권역 합계 · 계약 목표는 CRM 탭 '계약 관리'로 옮겼습니다</div></div></div>
+<div class='pl-grid dash-skeleton' data-draw='planregions' data-source='plan_cust'></div>
 </section>
-</div>
 <p class='hb-legend'><i class='hp-dot ok'></i>달성·달성 예상 <i class='hp-dot run'></i>진도 정상 <i class='hp-dot bad'></i>진도 미달 <i class='hp-dot neu'></i>목표 없음·기간 밖 · 진도 = 올해 지난 비율만큼의 목표</p>
 </div>
 <section class='hp-sec' id='sales-erp'>
@@ -2103,7 +2252,10 @@ var HUB = (function () {
     '사업 논의 중': ['#5a3286', '#ffffff'], '거래처 전환': ['#b10202', '#ffffff'], '발송 실패': ['#3d3d3d', '#ffffff'], '수신 거부': ['#3d3d3d', '#ffffff'],
     '종결 (연락 o)': ['#753800', '#ffffff'], '종결 (연락 x)': ['#3d3d3d', '#ffffff'],
     'P.O 예상': ['#e6e6e6', '#3d3d3d'], 'PI 컨펌 중': ['#ffcfc9', '#b10202'], '생산 진행 중': ['#ffc8aa', '#753800'], '대기 중': ['#ffe5a0', '#473821'],
-    '선적 진행 중': ['#d4edbc', '#11734b'], '선적 완료': ['#bfe1f6', '#0a53a8']
+    '선적 진행 중': ['#d4edbc', '#11734b'], '선적 완료': ['#bfe1f6', '#0a53a8'],
+    // Contract 탭 진행 단계 (12/21 사용자 제공)
+    '진행 전': ['#e6e6e6', '#3d3d3d'], '제안 완료': ['#ffcfc9', '#b10202'], '조건 협의 중': ['#ffe5a0', '#473821'], '초안 작성 중': ['#bfe1f6', '#0a53a8'],
+    '기안 상신': ['#e6cff2', '#5a3286'], '체결 완료': ['#b10202', '#ffffff'], '드롭': ['#3d3d3d', '#ffffff']
   };
   function stColor(t) { return ST_COLOR[String(t || '').trim()] || null; }
   /** 상태 칩: 시트와 같은 색. 모르는 값은 회색 테두리 칩 */
@@ -2374,7 +2526,7 @@ HUB.register('홈', (function () {
         col.append(mk('div', 'hm-colh', p[1]));
         if (!r[p[0]].length) col.append(mk('div', 'hm-wnone', '보고할 만한 건이 없습니다.'));
         var ul = mk('ul', 'hm-bl');
-        r[p[0]].slice(0, 3).forEach(function (x) {
+        r[p[0]].slice(0, 5).forEach(function (x) {
           var sg = SIG[x.신호] || SIG['중립'];
           var li = mk('li', 'hm-bi sig-' + sg[0]);
           var head = mk('div', 'hm-bh');
@@ -2844,7 +2996,7 @@ HUB.register('CRM', (function () {
       if (d.status !== 'ok') { failBox(el, d.status); return; }
       if (!d.data.length) { fill(el, [mk('div', 'hp-empty', '지금 급한 할 일이 없습니다.')]); return; }
       var top = d.data[0], rest = d.data.slice(1);
-      var t1 = mk('div', 'hp-t1'); t1.append(mk('span', '', top.회사명), ' — ', mk('span', 'hp-hl', top.할일));
+      var t1 = mk('div', 'hp-t1'); t1.append(mk('span', 'co', top.회사명), ' — ', mk('span', 'hp-hl', top.할일));
       var nodes = [t1, mk('div', 'hp-t1m', top.담당자 + ' · ' + top.이유 + (top.숨김 ? ' · 숨김: ' + top.숨김 : ''))];
       if (rest.length) {
         var ul = mk('ol', 'hp-tl');
@@ -2857,6 +3009,288 @@ HUB.register('CRM', (function () {
       }
       fill(el, nodes);
     });
+    // ================= 회사 히스토리 창 (12/21) =================
+    // CRM 시트 '개별 기업 조회'와 같은 내용(기본정보·Contact·통합 히스토리) + 매출관리 PI·선적·입금. 회사명을 누르거나 '회사' 칸에서 찾으면 연다.
+    (function () {
+      var CO_SEL = '.co, .hp-dn, .hb-co, .co-td, .nc-co > b';
+      var mw = function (v) { return v == null ? '—' : (Math.round(v * 10) / 10).toLocaleString('en-US'); };
+      var money = function (cur, v) { return v == null || v === '' ? '—' : (cur ? cur + ' ' : '') + Math.round(v).toLocaleString('en-US'); };
+      var dlg = null;
+      var section = function (title, sub) { var s = mk('section', 'co-sec'); var h = mk('div', 'co-sh'); h.append(mk('h3', '', title)); if (sub) h.append(mk('span', 'hp-sub', sub)); s.append(h); return s; };
+      var table = function (heads, rows, cls) {
+        var tw = mk('div', 'hp-tw'); var t = mk('table', 'hp-t co-t' + (cls ? ' ' + cls : '')); var th = mk('thead'); var tr = mk('tr');
+        heads.forEach(function (h) { var x = mk('th', h[1] || '', h[0]); tr.append(x); }); th.append(tr);
+        var tb = mk('tbody'); rows.forEach(function (r) { tb.append(r); }); t.append(th, tb); tw.append(t); return tw;
+      };
+      var td = function (cls, v) { var x = mk('td', cls || ''); if (v instanceof Node) x.append(v); else x.textContent = v == null || v === '' ? '—' : v; return x; };
+      var render = function (box, d) {
+        box.replaceChildren();
+        var b = d.기본, s = d.sales;
+        // 기본정보
+        var info = section('회사 기본정보', b.최근업데이트일 ? '최근 업데이트 ' + fmtD(b.최근업데이트일) : '');
+        var g = mk('dl', 'co-info');
+        var item = function (k, v) { g.append(mk('dt', '', k)); var dd = mk('dd'); if (v instanceof Node) dd.append(v); else dd.textContent = v || '—'; g.append(dd); };
+        item('구분', b.구분); item('권역', b.권역); item('국가', [b.국가, b.도시].filter(Boolean).join(' · '));
+        item('상태', b.상태 ? HUB.chip(b.상태, true) : ''); item('등급', (function (g) {
+          // 등급 → 별 (5등급 = ★5개, 12/21 사용자 요청). 숫자가 없으면 시트 값 그대로
+          var m = /(\d)/.exec(String(g || '')); if (!m) return g;
+          var n = Math.max(0, Math.min(5, Number(m[1]))), e = mk('span', 'co-stars', '★★★★★'.slice(0, n)); e.title = g; e.setAttribute('aria-label', n + '등급'); return n ? e : ''; // 0등급·빈칸 = —
+        })(b.등급)); item('취급 브랜드', b.브랜드);
+        item('담당자', b.담당자);
+        var hp = String(b.홈페이지 || '').trim();
+        if (hp) { var url = /^https?:\/\//i.test(hp) ? hp : 'https://' + hp; var a = mk('a', '', hp); if (/^https?:\/\/[^\s]+$/i.test(url)) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; } item('홈페이지', a); } else item('홈페이지', '');
+        info.append(g); box.append(info);
+        // Contact
+        var ct = section('전체 담당자(Contact)', d.contacts.length + '명');
+        if (d.contacts.length) ct.append(table([['호칭'], ['이름'], ['직책']], d.contacts.map(function (c) { var tr = mk('tr'); tr.append(td('', c[0]), td('', c[1]), td('', c[2])); return tr; })));
+        else ct.append(mk('div', 'hp-empty', 'Contact 탭에 이름이 등록된 사람이 없습니다.'));
+        box.append(ct);
+        // 매출 (ERP 전체 기간 · 최근 선적 · 미수금)
+        var E = s.erp || {};
+        var sl = section('매출', E.error ? 'ERP 집계를 읽지 못했습니다: ' + E.error : (E.이름 && E.이름.length ? 'ERP ' + (E.시작 || '').slice(0, 4) + '~' + fmtD(E.기준) + ' · 거래처: ' + E.이름.join(' / ') : 'ERP에서 이 회사를 찾지 못했습니다(이름이 다르면 거래처 매핑 탭 ERP 칸에 넣으면 연결)'));
+        var k = mk('div', 'co-kpis');
+        var kk = function (l, v, sub) { var x = mk('div', 'co-k'); x.append(mk('span', 'l', l), mk('b', '', v)); if (sub) x.append(mk('span', 'hp-sub', sub)); k.append(x); };
+        kk('누적 매출', E.누적 != null ? mw(E.누적) + ' 백만원' : '—', E.시작 ? 'ERP ' + E.시작.slice(0, 4) + '년부터' : '');
+        kk('올해', E.올해 != null ? mw(E.올해) + ' 백만원' : '—');
+        kk('최근 선적', s.최근선적 ? fmtD(s.최근선적) : (E.최근월 ? E.최근월.replace('-', '.') + ' (ERP)' : '—'));
+        var due = Object.keys(s.미수금 || {}); kk('미수금', due.length ? due.map(function (c) { return money(c, s.미수금[c]); }).join(' · ') : '없음');
+        sl.append(k);
+        if (E.제품 && E.제품.length) {
+          var totP = E.제품.reduce(function (t, x) { return t + x.v; }, 0) || 1;
+          var bar = mk('div', 'co-mix'); var lg = mk('div', 'co-mixlg');
+          E.제품.forEach(function (x) {
+            var p = x.v / totP * 100, col = R.famColor(x.이름);
+            var seg2 = mk('i'); seg2.style.width = p + '%'; seg2.style.background = col; seg2.title = x.이름 + ' ' + mw(x.v) + ' 백만원 (' + Math.round(p) + '%)'; bar.append(seg2);
+            var li2 = mk('span', 'co-mixli'); var sw = mk('i'); sw.style.background = col; li2.append(sw, document.createTextNode(x.이름 + ' ' + (p >= 1 ? Math.round(p) : '<1') + '%')); lg.append(li2);
+          });
+          sl.append(mk('div', 'co-cap', '누적 제품 구성'), bar, lg);
+        }
+        // 연도별(제품군 쌓기) · 월별(최근 24개월) — 12/21 사용자 요청
+        var colsChart = function (cap, items, segs, xl, tip) {
+          var w = mk('div', 'co-chart'); w.append(mk('div', 'co-cap', cap));
+          var max = items.reduce(function (m, x) { return Math.max(m, x.v); }, 0) || 1;
+          var plot = mk('div', 'co-cols');
+          items.forEach(function (x, i) {
+            var c = mk('div', 'co-col'); c.title = tip(x);
+            var area = mk('div', 'co-area');
+            if (x.lab) area.append(mk('span', 'co-cv', mw(x.v)));
+            var st = mk('div', 'co-stk'); st.style.height = (x.v / max * 100) + '%';
+            segs(x).forEach(function (g) { var e = mk('i'); e.style.flexGrow = g.v; e.style.background = g.c; st.append(e); });
+            area.append(st); c.append(area, mk('span', 'co-cx', xl(x, i)));
+            plot.append(c);
+          });
+          w.append(plot); return w;
+        };
+        var famOrder = (E.제품 || []).map(function (x) { return x.이름; });
+        var charts = mk('div', 'co-charts');
+        if (E.연도 && E.연도.length) {
+          var yItems = E.연도.map(function (y) { return { 연: y.연, v: y.v, f: y.f || [], lab: true }; });
+          charts.append(colsChart('연도별 매출 · 제품군 (백만원)', yItems, function (y) {
+            return y.f.slice().sort(function (p, q) { return famOrder.indexOf(p.이름) - famOrder.indexOf(q.이름); }).map(function (g) { return { v: g.v, c: R.famColor(g.이름) }; });
+          }, function (y) { return "'" + String(y.연).slice(2); }, function (y) {
+            return y.연 + '년 ' + mw(y.v) + ' 백만원' + (y.f.length ? '\n' + y.f.slice().sort(function (p, q) { return q.v - p.v; }).map(function (g) { return g.이름 + ' ' + mw(g.v); }).join('\n') : '');
+          }));
+        }
+        if (E.월 && E.월.some(function (m) { return m.v > 0; })) {
+          var mMax = E.월.reduce(function (m, x) { return Math.max(m, x.v); }, 0);
+          var mItems = E.월.map(function (m, i) { return { ym: m.ym, v: m.v, lab: m.v > 0 && (m.v === mMax || i === E.월.length - 1) }; });
+          charts.append(colsChart('월별 매출 · 최근 24개월 (백만원)', mItems, function (m) { return [{ v: 1, c: '#4a78b5' }]; }, function (m, i) {
+            var mo = Number(m.ym.slice(4)); return mo === 1 || i === 0 ? m.ym.slice(2, 4) + '.' + mo : (mo % 3 === 1 ? String(mo) : '');
+          }, function (m) { return m.ym.slice(0, 4) + '.' + m.ym.slice(4) + ' ' + mw(m.v) + ' 백만원'; }));
+        }
+        if (charts.childNodes.length) sl.append(charts);
+        box.append(sl);
+        // 활동 히스토리 (Activity 전부, 최신순)
+        var hs = section('활동 히스토리', '활동 ' + d.acts.length + '건 · 최신순');
+        var list = mk('ol', 'co-tl');
+        d.acts.forEach(function (a) {
+          var li = mk('li');
+          var h = mk('div', 'co-th'); h.append(mk('span', 'd', fmtD(a.일자)));
+          if (a.상태변경) h.append(HUB.chip(a.상태변경, true));
+          h.append(mk('span', 'm', [a.이름, a.소스, a.디테일].filter(Boolean).join(' · ')), mk('span', 'w', a.작성자));
+          li.append(h);
+          if (a.내용) li.append(mk('div', 'co-tx', a.내용));
+          if (a.종결사유) li.append(mk('div', 'co-tx mut', '종결 사유: ' + a.종결사유));
+          list.append(li);
+        });
+        if (!d.acts.length) list.append(mk('li', 'mut', '기록이 없습니다.'));
+        hs.append(list); box.append(hs);
+      };
+      var RKEY = 'hub-co-recent:' + HUB.session().id;
+      var recent = function () { try { return JSON.parse(localStorage.getItem(RKEY) || '[]'); } catch (e) { return []; } };
+      var remember = function (n) { var a = recent().filter(function (x) { return x !== n; }); a.unshift(n); try { localStorage.setItem(RKEY, JSON.stringify(a.slice(0, 10))); } catch (e) { } dash.draw('corecent'); };
+      dash.draw('corecent', function (el) {
+        var a = recent(); el.replaceChildren(); if (!a.length) return;
+        el.append(mk('span', 'hp-rl', '최근 본 회사'));
+        a.forEach(function (n) { var b2 = mk('button', 'hp-chip', n); b2.type = 'button'; b2.addEventListener('click', function () { openInline(n); }); el.append(b2); });
+      });
+      var inSeq = 0;
+      var openInline = function (name) {
+        var box = pane.querySelector('.co-inline'); if (!box) return;
+        var my = ++inSeq; remember(name);
+        box.replaceChildren(mk('h2', 'co-name co-iname', name), mk('div', 'hp-empty', '불러오는 중… (처음 열 때 몇 초 걸립니다)'));
+        HUB.call('apiCrmCompany', HUB.token(), name).then(function (d) { if (my !== inSeq) return; var body = mk('div', 'co-body co-ibody'); render(body, d); box.replaceChildren(mk('h2', 'co-name co-iname', name), body); })
+          .catch(function (e) { if (HUB.sessionErr(e)) return; if (my === inSeq) box.replaceChildren(mk('h2', 'co-name co-iname', name), mk('div', 'hp-empty', HUB.errMsg(e))); });
+      };
+      var open = function (name) {
+        name = String(name || '').trim(); if (!name) return;
+        if (pane.classList.contains('cv-on-co')) { openInline(name); return; }
+        remember(name);
+        if (!dlg) {
+          dlg = mk('dialog', 'co-dlg'); dlg.setAttribute('aria-label', '회사 히스토리');
+          var hd = mk('div', 'co-hd'); var ttl = mk('h2', 'co-name'); var x = mk('button', 'btn small', '닫기'); x.type = 'button';
+          x.addEventListener('click', function () { dlg.close(); });
+          hd.append(ttl, x); dlg.append(hd, mk('div', 'co-body'));
+          dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+          document.body.append(dlg);
+        }
+        var my = (dlg._seq = (dlg._seq || 0) + 1);
+        dlg.querySelector('.co-name').textContent = name;
+        var body = dlg.querySelector('.co-body'); body.replaceChildren(mk('div', 'hp-empty', '불러오는 중… (처음 열 때 몇 초 걸립니다)'));
+        if (!dlg.open) dlg.showModal();
+        body.scrollTop = 0;
+        HUB.call('apiCrmCompany', HUB.token(), name).then(function (d) { if (my === dlg._seq) render(body, d); })
+          .catch(function (e) { if (HUB.sessionErr(e)) { dlg.close(); return; } if (my === dlg._seq) body.replaceChildren(mk('div', 'hp-empty', HUB.errMsg(e))); });
+      };
+      // 회사명 누르기 (캡처 단계: 카드 펼치기 등 다른 클릭보다 먼저)
+      pane.addEventListener('click', function (e) {
+        var el = e.target.closest(CO_SEL); if (!el || !pane.contains(el)) return;
+        if (e.target.closest('button, a, textarea, input, select') && !e.target.closest(CO_SEL)) return;
+        var name = (el.dataset.co || el.textContent || '').trim(); if (!name) return;
+        e.preventDefault(); e.stopPropagation(); open(name);
+      }, true);
+      // 회사 찾기 칸
+      var q = pane.querySelector('.co-q'), sug = pane.querySelector('.co-sug'), names = null, loadingN = null, act = -1;
+      var getNames = function () { if (names) return Promise.resolve(names); if (!loadingN) loadingN = HUB.call('apiCrmNames', HUB.token()).then(function (x) { names = x; return x; }, function (e) { loadingN = null; throw e; }); return loadingN; };
+      var hideSug = function () { sug.hidden = true; act = -1; };
+      var showSug = function () {
+        var t = q.value.trim().toLowerCase(); if (!t) { hideSug(); return; }
+        getNames().then(function (all) {
+          if (q.value.trim().toLowerCase() !== t) return;
+          var hits = all.filter(function (x) { return x[0].toLowerCase().indexOf(t) >= 0; });
+          hits.sort(function (a, b) { var x = a[0].toLowerCase().indexOf(t), y = b[0].toLowerCase().indexOf(t); return (x === 0 ? 0 : 1) - (y === 0 ? 0 : 1) || a[0].length - b[0].length; });
+          sug.replaceChildren(); act = -1;
+          hits.slice(0, 12).forEach(function (x) {
+            var o = mk('div', 'co-opt'); o.setAttribute('role', 'option'); o.dataset.name = x[0];
+            o.append(mk('b', '', x[0]), mk('span', 'hp-sub', [x[1], x[3]].filter(Boolean).join(' · ')));
+            if (x[2]) o.append(HUB.chip(x[2], true));
+            o.addEventListener('mousedown', function (e) { e.preventDefault(); q.value = ''; hideSug(); openInline(x[0]); });
+            sug.append(o);
+          });
+          if (!hits.length) sug.append(mk('div', 'co-opt mut', '맞는 회사가 없습니다.'));
+          else if (hits.length > 12) sug.append(mk('div', 'co-opt mut', '외 ' + (hits.length - 12) + '곳 · 더 입력해 좁히세요'));
+          sug.hidden = false;
+        }).catch(function (e) { HUB.sessionErr(e) || HUB.toast(HUB.errMsg(e), 'bad'); });
+      };
+      if (q) {
+        var qt2 = null;
+        q.addEventListener('focus', function () { getNames().catch(function () { }); });
+        q.addEventListener('input', function () { clearTimeout(qt2); qt2 = setTimeout(showSug, 120); });
+        q.addEventListener('blur', function () { setTimeout(hideSug, 100); });
+        q.addEventListener('keydown', function (e) {
+          var opts = Array.prototype.filter.call(sug.querySelectorAll('.co-opt'), function (o) { return o.dataset.name; });
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!opts.length) return; e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length; opts.forEach(function (o, i) { o.classList.toggle('on', i === act); }); }
+          else if (e.key === 'Enter') { var o = opts[act >= 0 ? act : 0]; if (o) { e.preventDefault(); q.value = ''; hideSug(); openInline(o.dataset.name); } }
+          else if (e.key === 'Escape') hideSug();
+        });
+      }
+    })();
+
+    // ================= 계약 관리 (12/21, 매출 실적 '계약 목표 대비'에서 옮김) =================
+    (function () {
+      var ct = function () { return (dash.raw() || {}).contracts; };
+      var num = function (v) { return v == null ? '—' : Math.round(v).toLocaleString('en-US'); };
+      var short = function (cur, v) { if (v == null) return '—'; var a = Math.abs(v); return (cur ? cur + ' ' : '') + (a >= 1e6 ? (Math.round(v / 1e5) / 10) + 'M' : a >= 1e3 ? Math.round(v / 1e3) + 'K' : Math.round(v)); };
+      var JUDGE = { '달성': 's-ok', '진도 정상': 's-ok', '진도 미달': 's-bad', '시작 전': 's-mut', '계약 기간 종료': 's-mut' };
+      dash.draw('ctel', function (el) { var d = ct(); el.textContent = d && d.경과 != null ? d.경과 + '%' : '—'; });
+      var ORDER = ['진행 전', '제안 완료', '조건 협의 중', '초안 작성 중', '기안 상신', '체결 완료', '드롭'];
+      var pick = null; // 단계 띠에서 고른 단계(다시 누르면 해제)
+      var redraw = function () { ['ctpipe', 'ctopen', 'ctdone', 'ctdrop'].forEach(function (n) { dash.draw(n); }); };
+      var sumCur = function (rows, f) { var m = {}; rows.forEach(function (x) { var v = f(x); if (v == null) return; m[x.통화 || '?'] = (m[x.통화 || '?'] || 0) + v; }); return Object.keys(m).sort().map(function (c) { return short(c, m[c]); }); };
+      var coCell = function (x, sub) { var t = mk('td'); t.append(mk('span', 'co', x.거래처), mk('span', 'hb-sm', sub)); return t; };
+      var chipTd = function (st) { var t = mk('td'); t.append(HUB.chip(st, true)); return t; };
+      var empty = function (tb, n, msg) { var tr = mk('tr'); var t = mk('td', 'mut', msg); t.colSpan = n; tr.append(t); tb.append(tr); };
+      var show = function (card, on) { var c = card && card.closest('.ct-sec'); if (c) c.hidden = !on; };
+
+      dash.draw('ctpipe', function (el) {
+        var d = ct(); el.replaceChildren(); if (!d) return;
+        if (d.error) { el.append(mk('div', 'hp-empty', '계약을 불러오지 못했습니다: ' + d.error)); return; }
+        var stages = ORDER.concat(d.stages.filter(function (x) { return ORDER.indexOf(x) < 0; }));
+        stages.forEach(function (st) {
+          var rows = d.rows.filter(function (x) { return x.단계 === st; });
+          if (!rows.length && ORDER.indexOf(st) < 0) return;
+          var col = HUB.stColor(st) || ['#eeece5', '#3d3d3d'];
+          var b = mk('button', 'ct-step' + (st === '드롭' ? ' drop' : '') + (pick === st ? ' on' : '') + (rows.length ? '' : ' zero')); b.type = 'button';
+          b.style.setProperty('--st-bg', col[0]); b.style.setProperty('--st-fg', col[1]);
+          b.append(mk('span', 'n', st), mk('b', '', rows.length + '건'));
+          var amt = st === '체결 완료' ? sumCur(rows, function (x) { return x.계약; }) : sumCur(rows, function (x) { return x.years[0] && x.years[0].계약; });
+          // 금액은 통화마다 한 줄 (여러 통화가 한 줄에 붙어 잘리던 것 12/21 수정)
+          var am = mk('span', 'a'); if (rows.length) { am.append(mk('span', 'al', st === '체결 완료' ? '올해 목표' : '1년차')); (amt.length ? amt : ['—']).forEach(function (t) { am.append(mk('span', '', t)); }); } b.append(am);
+          b.addEventListener('click', function () { pick = pick === st ? null : st; redraw(); });
+          el.append(b);
+        });
+      });
+
+      dash.draw('ctopen', function (tb) {
+        var d = ct(); tb.replaceChildren(); if (!d || d.error) return;
+        var on = !pick || (pick !== '체결 완료' && pick !== '드롭'); show(tb, on); if (!on) return;
+        var rows = d.rows.filter(function (x) { return x.단계 !== '체결 완료' && x.단계 !== '드롭' && (!pick || x.단계 === pick); });
+        rows.sort(function (p, q) { return ORDER.indexOf(q.단계) - ORDER.indexOf(p.단계) || p.거래처.localeCompare(q.거래처); });
+        var cnt = tb.closest('.ct-sec').querySelector('.ct-cnt'); if (cnt) cnt.textContent = rows.length + '건';
+        if (!rows.length) return empty(tb, 7, '진행 중인 계약이 없습니다.');
+        rows.forEach(function (x) {
+          var tr = mk('tr');
+          tr.append(coCell(x, [x.국가, x.통화].filter(Boolean).join(' · ')), chipTd(x.단계), mk('td', 'nw', x.담당자), mk('td', 'nw', x.시작 || '—'));
+          [0, 1, 2].forEach(function (i) { var y = x.years[i]; tr.append(mk('td', 'num nw', y && y.계약 != null ? short('', y.계약) : '—')); });
+          tb.append(tr);
+        });
+      });
+
+      dash.draw('ctdone', function (tb) {
+        var d = ct(); tb.replaceChildren(); if (!d || d.error) return;
+        var on = !pick || pick === '체결 완료'; show(tb, on); if (!on) return;
+        var JO = { '진도 미달': 0, '진도 정상': 1, '달성': 2, '시작 전': 3, '계약 기간 종료': 4 };
+        var rows = d.rows.filter(function (x) { return x.단계 === '체결 완료'; });
+        // 달성율 높은 순 (12/21 사용자 요청). 올해 연차가 없는 계약(시작 전·기간 종료)은 아래로
+        rows.sort(function (p, q) { return (p.달성율 == null) - (q.달성율 == null) || (q.달성율 || 0) - (p.달성율 || 0) || (JO[p.판정] == null ? 5 : JO[p.판정]) - (JO[q.판정] == null ? 5 : JO[q.판정]); });
+        var sec = tb.closest('.ct-sec'), late = rows.filter(function (x) { return x.판정 === '진도 미달'; }).length;
+        var cnt = sec.querySelector('.ct-cnt'); if (cnt) { cnt.replaceChildren(document.createTextNode(rows.length + '건')); if (late) cnt.append(mk('span', 'ct-j s-bad', '진도 미달 ' + late)); }
+        if (!rows.length) return empty(tb, 6, '체결 완료된 계약이 없습니다.');
+        rows.forEach(function (x) {
+          var tr = mk('tr');
+          tr.append(coCell(x, [x.국가, x.통화, x.시작 ? x.시작 + '년 시작' : ''].filter(Boolean).join(' · ')), mk('td', 'nw', x.담당자));
+          var pg = mk('td', 'ct-pg');
+          if (x.연차) {
+            var p = x.계약 ? Math.min(100, x.실적 / x.계약 * 100) : 0;
+            var bar = mk('div', 'ct-bar'); var f = mk('i', JUDGE[x.판정] || ''); f.style.width = p + '%'; bar.append(f);
+            var mark = mk('b', 'ct-el'); mark.style.left = d.경과 + '%'; bar.append(mark);
+            var line = mk('div', 'ct-pgl'); line.append(mk('span', 'ct-j ' + (JUDGE[x.판정] || ''), x.판정), mk('span', 'hb-sm', x.연차 + '년차 ' + (x.달성율 != null ? x.달성율 + '%' : '')));
+            pg.append(bar, line);
+          } else pg.append(mk('span', 'ct-j s-mut', x.판정 || '연차 정보 없음'));
+          tr.append(pg);
+          [0, 1, 2].forEach(function (i) {
+            var y = x.years[i], t = mk('td', 'num nw' + (x.연차 === i + 1 ? ' ct-now' : ''));
+            if (!y || y.계약 == null) t.textContent = '—';
+            else if (x.연차 != null && i + 1 > x.연차) { t.classList.add('mut'); t.textContent = '목표 ' + short('', y.계약); } // 아직 안 온 연차
+            else { t.append(mk('span', '', short('', y.실적 || 0) + ' / ' + short('', y.계약))); if (y.달성율 != null) t.append(mk('span', 'hb-sm', y.달성율 + '%')); }
+            tr.append(t);
+          });
+          tb.append(tr);
+        });
+      });
+
+      dash.draw('ctdrop', function (el) {
+        var d = ct(); el.replaceChildren(); if (!d || d.error) { el.hidden = true; return; }
+        var rows = d.rows.filter(function (x) { return x.단계 === '드롭'; });
+        el.hidden = !rows.length || (pick && pick !== '드롭'); if (el.hidden) return;
+        var det = mk('details', 'ct-drop'); if (pick === '드롭') det.open = true;
+        det.append(mk('summary', '', '드롭 ' + rows.length + '건'));
+        var ul = mk('div', 'ct-dropl');
+        rows.forEach(function (x) { var s2 = mk('span', 'ct-dropi'); s2.append(mk('span', 'co', x.거래처), mk('span', 'hb-sm', [x.국가, x.담당자].filter(Boolean).join(' · '))); ul.append(s2); });
+        det.append(ul); el.append(det);
+      });
+    })();
+
     // ---------- 신규 거래처 전환 (최근 12개월) ----------
     var nc = function () { return (dash.raw() || {}).newcust; };
     var mw = function (v) { return v ? (Math.round(v * 10) / 10).toLocaleString('en-US') : '0'; };
@@ -3156,7 +3590,7 @@ HUB.register('CRM', (function () {
         var tr = mk('tr'); tr.dataset.key = String(r.행);
         var st = mk('td', 'nw'); st.append(HUB.chip(r.상태변경)); if (r.종결사유) st.append(mk('span', 'hb-sm', r.종결사유));
         var txt = mk('td'); txt.append(mk('div', 'hp-txt', r.활동내용 || '—'));
-        tr.append(mk('td', 'nw', fmtD(r.일자)), mk('td', '', r.회사명), st, mk('td', 'nw', r.담당자), mk('td', 'nw', r.국가), txt);
+        tr.append(mk('td', 'nw', fmtD(r.일자)), mk('td', 'co-td', r.회사명), st, mk('td', 'nw', r.담당자), mk('td', 'nw', r.국가), txt);
         return tr;
       }));
     });
@@ -3177,10 +3611,13 @@ HUB.register('CRM', (function () {
       var sw = pane.querySelector('.cv-switch');
       var top = pane.querySelector('#top'); if (top) top.classList.add('fu-only');
       var setView = function (v) {
-        view = v; pane.classList.toggle('cv-on-log', v === 'log');
+        if (['fu', 'log', 'co', 'ct'].indexOf(v) < 0) v = 'fu';
+        view = v; ['log', 'co', 'ct'].forEach(function (x) { pane.classList.toggle('cv-on-' + x, v === x); });
         Array.prototype.forEach.call(sw.querySelectorAll('button'), function (b) { b.setAttribute('aria-selected', b.dataset.view === v ? 'true' : 'false'); b.setAttribute('aria-pressed', b.dataset.view === v ? 'true' : 'false'); });
         try { localStorage.setItem(VKEY, v); } catch (e) { }
         if (v === 'log') { drawAll(); setTimeout(function () { dash.draw('logmap'); }, 0); }
+        if (v === 'ct') ['ctel', 'ctpipe', 'ctopen', 'ctdone', 'ctdrop'].forEach(function (n) { dash.draw(n); });
+        if (v === 'co') { dash.draw('corecent'); var cq = pane.querySelector('.co-q'); if (cq && !pane.querySelector('.co-inline .co-sec')) setTimeout(function () { cq.focus(); }, 0); }
       };
       sw.addEventListener('click', function (e) { var b = e.target.closest('button[data-view]'); if (b) setView(b.dataset.view); });
 
@@ -3515,6 +3952,7 @@ HUB.register('CRM 등록', (function () {
       var who = r.종류 === '활동' ? (r.신규 ? '🆕 ' : '') + r.회사 : r.종류 === '엔드유저' ? '👤 ' + r.회사 : '✉ ' + r.종류 + ' · ' + (r.폼이메일 || r.이메일 || []).join(', ');
       li.append(el('b', null, who), el('span', 'hub-ask-meta', ' ' + String(r.일자 || '').slice(5).replace('-', '/') + (r.상태변경 ? ' · → ' + r.상태변경 : '')));
       if (r.활동내용) li.append(el('div', 'rg-ask-text', r.활동내용));
+      if (r.계약 && r.계약.반영) { var V = r.계약.값; li.append(el('div', 'rg-ask-text', '📝 Contract ' + (r.계약.신규 ? '새 행' : r.계약.행 + '행') + ': ' + [V.단계, V.외화, V.시작연도 && V.시작연도 + '년 시작', V.금액1 && '1년차 ' + V.금액1, V.금액2 && '2년차 ' + V.금액2, V.금액3 && '3년차 ' + V.금액3, r.계약.메모 && '비고 +' + r.계약.메모].filter(Boolean).join(' · '))); }
       ul.append(li);
     });
     HUB.ask({ title: 'HASS_CRM에 ' + pick.length + '건 등록', body: ul, ok: '등록' }).then(function (yes) {
@@ -3615,6 +4053,27 @@ HUB.register('CRM 등록', (function () {
         cl.append(row);
       });
       c.append(cl);
+    }
+    // 계약 감지 (12/21): Contract 탭 변경 제안 — 체크하면 등록 때 함께 반영
+    if (r.종류 === '활동' && r.계약) {
+      var K = r.계약, V = K.값;
+      var box = el('div', 'rg-ct-box' + (K.반영 ? ' on' : ''));
+      var top = el('label', 'rg-chk rg-ct-top');
+      var ck2 = el('input'); ck2.type = 'checkbox'; ck2.checked = !!K.반영;
+      ck2.addEventListener('change', function () { K.반영 = ck2.checked; box.classList.toggle('on', ck2.checked); });
+      top.append(ck2, el('b', null, ' 📝 Contract 탭에 반영'), el('span', 'rg-sub', K.신규 ? ' · 새 계약 행 추가' : ' · ' + K.행 + '행 수정'));
+      box.append(top);
+      var tb = el('table', 'rg-ct-t'); var tr0 = el('tr'); tr0.append(el('th', null, '칸'), el('th', null, '지금'), el('th', null, '바꿀 값')); tb.append(tr0);
+      var cur = {}; K.변경.forEach(function (x) { cur[x.키] = x.현재; });
+      var rowOf = function (label, key, input) { var tr = el('tr'); var t2 = el('td'); t2.append(input); tr.append(el('td', null, label), el('td', 'rg-sub', cur[key] != null && cur[key] !== '' ? String(cur[key]) : (K.신규 ? '(새 행)' : '—')), t2); tb.append(tr); };
+      var stSel = sel(K.단계목록 || [], V.단계, '— 그대로 —');
+      rowOf('진행 단계', '단계', bind(stSel, function (v) { V.단계 = v; }));
+      rowOf('외화', '외화', bind(inp(V.외화, 'USD'), function (v) { V.외화 = v.trim().toUpperCase(); }));
+      rowOf('계약 시작 연도', '시작연도', bind(inp(V.시작연도, 'YYYY'), function (v) { V.시작연도 = v.trim(); }));
+      [1, 2, 3].forEach(function (k) { rowOf(k + '년차 계약 금액', '금액' + k, bind(inp(V['금액' + k], '숫자, 비우면 그대로'), function (v) { V['금액' + k] = v.replace(/[^0-9.]/g, ''); })); });
+      rowOf('비고에 덧붙임', '메모', bind(inp(K.메모, '독점 범위 등'), function (v) { K.메모 = v; }));
+      box.append(tb, el('div', 'rg-sub', '빈칸은 바꾸지 않습니다. 담당자·권역·국가·상태·연차 실적은 시트 수식이 채웁니다.'));
+      c.append(box);
     }
     var fb = el('div', 'rg-cardbar');
     var skip = el('button', 'btn small', '건너뛰기'); skip.type = 'button';
@@ -4068,7 +4527,7 @@ HUB.register('매출 실적', (function () {
     dash.draw('saleslede', function (el) {
       var k = dash.data('plan_kpi'); if (k.status !== 'ok' || !k.data || !k.data[0]) { el.textContent = k.status === 'error' ? '실적을 불러오지 못했습니다.' : '…'; return; }
       var O = owners(); var x = k.data[0]; if (O.length && !x.거래처목표) O = []; var p = O.length ? '개인' : '팀';
-      var late = ['contract_2t', 'plan_cust'].reduce(function (a, id) { var d = dash.data(id); return a + (d.status === 'ok' ? d.data.filter(function (r) { return r.판정 === '진도 미달'; }).length : 0); }, 0);
+      var late = ['plan_cust'].reduce(function (a, id) { var d = dash.data(id); return a + (d.status === 'ok' ? d.data.filter(function (r) { return r.판정 === '진도 미달'; }).length : 0); }, 0);
       var B = function (t) { return sMk('b', '', t); }, T = function (t) { return document.createTextNode(t); };
       el.replaceChildren(T('올해 ' + (O.length ? O.join(', ') : OPS.teamName(dash)) + ' 실적 '), B(kfmt('실적', x[p + '실적'])), T('백만원, 경영 목표의 '), B(kfmt('달성율', x[p + '달성율'])), T('입니다. 연말 예상 '), B(kfmt('예상', x[p + '예상'])), T('백만원, 진도 미달 거래처 '), B(String(late)), T('곳.'));
       if (!x.거래처목표) el.append(sMk('span', 'mut', ' 유럽은 현황판에서 지사 합계 한 줄로만 관리해 거래처·담당자별 목표가 없습니다.'));
@@ -4079,7 +4538,7 @@ HUB.register('매출 실적', (function () {
       if (pick !== k) showSec('sales-goalwrap');
       pick = pick === k ? '' : k;
       Array.prototype.forEach.call(pane.querySelectorAll('#sales-kpis .hp-kpi.is-link'), function (b) { b.setAttribute('aria-pressed', b.dataset.pick === pick ? 'true' : 'false'); });
-      ['salespick', 'contracttable', 'plantable'].forEach(function (n) { dash.draw(n); });
+      ['salespick', 'planregions'].forEach(function (n) { dash.draw(n); });
       if (scroll && pick) pane.querySelector('[data-draw=salespick]').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     Array.prototype.forEach.call(pane.querySelectorAll('#sales-kpis .hp-kpi.is-link'), function (b) { b.addEventListener('click', function () { setPick(b.dataset.pick, true); }); });
@@ -4088,7 +4547,7 @@ HUB.register('매출 실적', (function () {
       el.hidden = !pick; el.replaceChildren(); if (!pick) return;
       var c = sMk('button', 'hp-fchip'); c.type = 'button'; c.append(sMk('span', '', '필터: ' + pick), sMk('b', '', '✕')); c.title = '필터 풀기';
       c.addEventListener('click', function () { setPick(pick, false); });
-      el.append(c, sMk('span', 'hp-hint', '계약 목표·사내 목표 표 모두 · 카드를 다시 눌러도 풀립니다'));
+      el.append(c, sMk('span', 'hp-hint', '사내 목표 권역 카드 · 카드를 다시 눌러도 풀립니다'));
     });
     dash.draw('erpkpi', function (el) {
       var k = dash.data('erp_kpi'); var f = el.dataset.field; sReady(el, k.status);
@@ -4119,6 +4578,37 @@ HUB.register('매출 실적', (function () {
         tr.append(sCo(r.거래처, r.담당자 || '⚠️ 담당 미매핑'), amt, bar(r.달성율, r.판정));
         return tr;
       }));
+    });
+    // 사내 목표 대비 · 권역별 카드 (12/21): 권역 합계 머리 + 거래처 실적순, 8곳 넘으면 '나머지 N곳' 접기
+    var PL_ORDER = ['Middle East', 'Asia', 'Africa', 'Oceania', 'Europe', 'CIS', 'Latin America', 'North America'];
+    dash.draw('planregions', function (el) {
+      var d = dash.data('plan_cust'); sReady(el, d.status); el.replaceChildren();
+      if (d.status !== 'ok') { if (d.status === 'error') el.append(sMk('div', 'hp-empty', '불러오지 못했습니다.')); return; }
+      var kx = dash.data('plan_kpi'); if (kx.status === 'ok' && kx.data[0] && !kx.data[0].거래처목표) { el.append(sMk('div', 'hp-empty', '유럽은 현황판에서 지사 합계 한 줄로만 관리합니다(거래처별 목표 없음).')); return; }
+      var rows = byPick(d.data); if (!rows.length) { el.append(sMk('div', 'hp-empty', pick ? pick + ' 거래처가 없습니다.' : '해당 거래처가 없습니다.')); return; }
+      var g = {}; rows.forEach(function (x) { var k = x.권역 || '미지정'; (g[k] = g[k] || []).push(x); });
+      var keys = Object.keys(g).sort(function (a, b) { var i = PL_ORDER.indexOf(a), j = PL_ORDER.indexOf(b); i = i < 0 ? 99 : i; j = j < 0 ? 99 : j; return i - j || a.localeCompare(b); });
+      var el2 = (dash.raw() || {}).yearElapsed;
+      var rowOf = function (x) {
+        var tr = sMk('tr'); tr.dataset.key = String(x.행);
+        var amt = sMk('td', 'num', sN(x.실적26) + ' / ' + sN(x.경영26)); amt.append(sMk('span', 'hb-sm', '예상 ' + sN(x.예상26)));
+        tr.append(sCo(x.거래처, [x.국가, x.담당자 || '⚠️ 담당 미매핑'].join(' · ')), amt, bar(x.달성율, x.판정)); return tr;
+      };
+      var tbl = function (list) { var t = sMk('table', 'hp-t hb-c pl-t'); var tb = sMk('tbody'); list.forEach(function (x) { tb.append(rowOf(x)); }); t.append(tb); return t; };
+      keys.forEach(function (k) {
+        var list = g[k], a = 0, t = 0, e = 0, hasE = false;
+        list.forEach(function (x) { a += x.실적26 || 0; t += x.경영26 || 0; if (x.예상26 != null) { e += x.예상26; hasE = true; } });
+        var pct = t ? Math.round(a / t * 1000) / 10 : null;
+        var st = !t ? '목표 없음' : (hasE && e >= t) ? '달성 예상' : list.some(function (x) { return x.판정 === '진도 미달'; }) && (el2 == null || a < t * el2) ? '진도 미달' : '진도 정상';
+        var card = sMk('section', 'pl-card');
+        var hd = sMk('div', 'pl-hd'); hd.append(sMk('h3', '', k), sMk('span', 'hp-sub', list.length + '곳'));
+        var sm = sMk('div', 'pl-sum'); sm.append(sMk('b', '', sN(Math.round(a * 10) / 10, ',.1f') + ' / ' + sN(Math.round(t * 10) / 10, ',.1f')), sMk('span', 'hp-sub', hasE ? '예상 ' + sN(Math.round(e * 10) / 10, ',.1f') : ''));
+        var bt = sMk('table', 'pl-bar'); var btr = sMk('tr'); btr.append(bar(pct, st)); bt.append(btr);
+        card.append(hd, sm, bt);
+        var tw = sMk('div', 'hp-tw'); tw.append(tbl(list.slice(0, 8))); card.append(tw);
+        if (list.length > 8) { var det = sMk('details', 'pl-more'); det.append(sMk('summary', '', '나머지 ' + (list.length - 8) + '곳')); var tw2 = sMk('div', 'hp-tw'); tw2.append(tbl(list.slice(8))); det.append(tw2); card.append(det); }
+        el.append(card);
+      });
     });
     dash.draw('erpchart', function (el) {
       var d = dash.data('erp_month');
