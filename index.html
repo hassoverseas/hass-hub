@@ -1224,6 +1224,249 @@
   .cyc-cl { margin-top: 8px; line-height: 1.5; }
 </style>
 
+  <style>
+/* 매출 분석 탭: 원본 아티팩트 'HASS 매출 분석' style.css 그대로 + 허브용 조정(아래 '허브' 부분) */
+.sa { font-family: var(--font-anthropic-sans); color: var(--color-fg); font-size: var(--cds-font-size-body); }
+.sa h1, .sa h2, .sa h3, .sa h4 { margin: 0; font-weight: var(--cds-font-weight-medium); }
+.sa-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); }
+.sa-sub { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.sa-take { margin: var(--cds-gap-sm) 0 0; max-width: 72em; line-height: 1.6; }
+.sa-take b { font-variant-numeric: tabular-nums; }
+.sa .up { color: var(--color-ok); }
+.sa .down { color: var(--color-bad); }
+
+/* 2단 배치: 왼쪽 필터 사이드바(접기 가능) + 본문 */
+.sa-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); column-gap: var(--cds-gap-lg); align-items: start; }
+.sa-layout.side-off { grid-template-columns: minmax(0, 1fr); }
+.sa-layout.side-off > .sa-side { display: none; }
+.sa-main { min-width: 0; }
+.sa-side { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--cds-gap-md); padding: var(--cds-pad-sm) var(--cds-pad-md) var(--cds-pad-lg) 0; border-right: 1px solid var(--color-border-line); scrollbar-width: thin; }
+.sa-side-h { display: flex; align-items: center; justify-content: space-between; }
+.sa-side-t { font-weight: var(--cds-font-weight-medium); }
+.sa-x { appearance: none; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg-muted); font: inherit; line-height: 1; padding: 4px 8px; border-radius: var(--cds-radius); cursor: pointer; }
+.sa-x:hover { background: var(--color-panel); color: var(--color-fg); }
+.sa-f { display: flex; flex-direction: column; gap: 6px; }
+.sa-fl { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.sa-fh { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.sa-side .dash-select { width: 100%; }
+.sa-set { padding-top: var(--cds-pad-md); border-top: 1px solid var(--color-border-line); }
+.sa-seg.full { display: flex; }
+.sa-seg.full button { flex: 1; padding: 5px 4px; }
+.sa-more { appearance: none; text-align: left; border: 0; background: none; padding: 0; font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); cursor: pointer; }
+.sa-more::before { content: '▸'; display: inline-block; width: 1.1em; color: var(--color-fg-muted); }
+.sa-more[aria-expanded="true"]::before { content: '▾'; }
+.sa-more-n { font-weight: var(--cds-font-weight-medium); color: var(--color-warn); margin-left: 4px; }
+.sa .sa-side .ms-b { width: 100%; max-width: none; justify-content: space-between; }
+.sa .sa-side .ms-v { max-width: 140px; }
+.sa .sa-side .ms-p, .sa .sa-side .ms-p.wide { position: static; width: auto; box-shadow: none; margin-top: 4px; }
+.sa-applied { margin: var(--cds-gap-xs) 0 0; font-size: var(--cds-font-size-caption); }
+.sa-lab { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); white-space: nowrap; }
+.sa-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm) var(--cds-gap-md); padding-bottom: var(--cds-pad-sm); }
+.sa-ctl { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); }
+.sa .dash-select { min-width: 5.5em; }
+.sa-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
+.sa-seg button { appearance: none; border: 0; background: transparent; color: var(--color-fg-muted); font: inherit; font-size: var(--cds-font-size-caption); padding: 5px 10px; cursor: pointer; }
+.sa-seg button + button { border-left: 1px solid var(--color-border-line); }
+.sa-seg button[aria-pressed="true"] { background: var(--color-panel); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.sa-btn { appearance: none; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); font: inherit; font-size: var(--cds-font-size-caption); padding: 5px 12px; border-radius: var(--cds-radius); cursor: pointer; }
+.sa-btn:hover, .sa-seg button:hover { background: var(--color-panel); }
+
+/* 본문 위 고정 막대: 필터 열고 닫기 + 섹션 이동 */
+.sa-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--cds-gap-sm); background: var(--color-bg); border-bottom: 1px solid var(--color-border-line); padding: var(--cds-pad-xs) 0; margin-top: var(--cds-gap-md); }
+.sa-side-btn { flex: none; }
+.sa-side-btn::before { content: '☰'; margin-right: 6px; }
+.sa-side-btn[aria-expanded="true"] { background: var(--color-panel); }
+.sa-nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; min-width: 0; }
+.sa-nav a { flex: none; color: var(--color-fg-muted); text-decoration: none; font-size: var(--cds-font-size-caption); padding: 4px 10px; border-radius: 999px; }
+.sa-nav a:hover { background: var(--color-panel); color: var(--color-fg); }
+
+/* 표 펼치기 버튼 */
+.sa-tt { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); margin-top: var(--cds-gap-sm); }
+.sa-tbtn { appearance: none; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg-muted); font: inherit; font-size: var(--cds-font-size-caption); padding: 4px 10px; border-radius: var(--cds-radius); cursor: pointer; }
+.sa-tbtn:hover { background: var(--color-panel); color: var(--color-fg); }
+.sa-tbtn::before { content: '▸ '; }
+.sa-tbtn[aria-expanded="true"]::before { content: '▾ '; }
+.sa-tbtn[aria-expanded="true"] { color: var(--color-fg); }
+.sa-tbtn[aria-expanded="true"] .o, .sa-tbtn[aria-expanded="false"] .c { display: none; }
+.sa-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--cds-gap-sm); min-height: 26px; }
+.sa-chip { font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); border-radius: 999px; padding: 3px 10px; }
+.sa-chip.tot { font-weight: var(--cds-font-weight-medium); background: var(--color-panel); }
+.sa-chip.hl { border-color: var(--color-warn); color: var(--color-warn); }
+.sa-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); margin-top: var(--cds-gap-sm); }
+.sa-sec .sa-card h3 { margin: 0 0 var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.sa-chart.auto { min-height: 160px; }
+.sa-hlband { fill: var(--color-panel); }
+.sa-ax text.on { fill: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.sa-hit.click, .sa-hrow.click { cursor: pointer; }
+.sa-hhit { fill: transparent; }
+.sa-hrow:hover .sa-hhit { fill: var(--cds-chart-grid); fill-opacity: 0.35; }
+.sa-hs { fill: var(--color-fg-muted); }
+.sa-hs.up { fill: var(--color-ok); }
+.sa-hs.down { fill: var(--color-bad); }
+.sa-lg-i { cursor: default; transition: opacity 0.12s; }
+.sa-lg-i.on { font-weight: 700; }
+.sa .hi-on .sa-lg-i:not(.on) { opacity: 0.45; }
+.sa .hi-on svg [data-k].dim { opacity: 0.25; }
+.sa-tip-r.hi .k, .sa-tip-r.hi b { color: var(--color-fg); font-weight: 700; }
+.sa-tip-r.sep { border-top: 1px solid var(--cds-border); margin-top: 3px; padding-top: 3px; }
+.sa-rail { display: none; align-self: stretch; appearance: none; border: 0; border-right: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg-muted); font: inherit; font-size: var(--cds-font-size-caption); padding: var(--cds-pad-sm) 0; cursor: pointer; }
+.sa-rail:hover { color: var(--color-fg); }
+.sa-rail span { position: sticky; top: var(--cds-pad-sm); display: inline-block; writing-mode: vertical-rl; letter-spacing: 0.12em; }
+.sa-layout.side-off { grid-template-columns: 30px minmax(0, 1fr); }
+.sa-layout.side-off > .sa-rail { display: block; }
+
+/* 다중 선택 */
+.sa .ms { position: relative; }
+.sa .ms-b { appearance: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); font: inherit; font-size: var(--cds-font-size-caption); padding: 5px 10px; border-radius: var(--cds-radius); cursor: pointer; max-width: 260px; }
+.sa .ms-b:hover { background: var(--color-panel); }
+.sa .ms-l { color: var(--color-fg-muted); }
+.sa .ms-v { font-weight: 400; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sa .ms-v.on { font-weight: var(--cds-font-weight-medium); }
+.sa .ms-p { position: absolute; z-index: 40; top: calc(100% + 4px); left: 0; width: 260px; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); }
+.sa .ms-p.wide { width: 340px; }
+.sa .ms-t { display: flex; gap: var(--cds-gap-xs); margin-bottom: var(--cds-gap-xs); }
+.sa .ms-q { flex: 1; min-width: 0; font: inherit; font-size: var(--cds-font-size-caption); padding: 4px 8px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); }
+.sa .ms-c { appearance: none; border: 0; background: none; color: var(--color-fg-muted); font: inherit; font-size: var(--cds-font-size-caption); cursor: pointer; white-space: nowrap; }
+.sa .ms-o { max-height: 280px; overflow: auto; }
+.sa .ms-i { display: flex; align-items: center; gap: 6px; padding: 3px 2px; font-size: var(--cds-font-size-caption); cursor: pointer; }
+.sa .ms-i[hidden] { display: none; }
+.sa .ms-i:hover { background: var(--color-panel); }
+
+/* 섹션 */
+.sa-sec { padding: var(--cds-pad-lg) 0 var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); scroll-margin-top: 56px; }
+.sa-sec h2 { font-size: var(--cds-font-size-heading); }
+.sa-sec h3 { font-size: var(--cds-font-size-body); margin-top: var(--cds-gap-lg); }
+.sa-sec h4 { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-xs); }
+.sa-sh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cds-gap-sm); }
+.sa-seg.sm button { padding: 4px 9px; }
+.sa-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 var(--cds-gap-sm); }
+.sa-tools { display: flex; gap: var(--cds-gap-sm); align-items: center; margin-top: var(--cds-gap-sm); }
+.sa-search { font: inherit; font-size: var(--cds-font-size-caption); padding: 5px 10px; width: min(320px, 100%); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); }
+.sa-picks { margin-top: var(--cds-gap-sm); }
+
+/* KPI */
+.sa-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cds-gap-md); margin-top: var(--cds-gap-md); }
+.sa-kpi { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.sa .k-l { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.sa .k-v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; overflow-wrap: anywhere; min-height: 1.2em; }
+.sa .k-s { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+
+/* 차트 */
+.sa-chart { position: relative; min-height: 300px; margin-top: var(--cds-gap-sm); }
+.sa-chart.sm { min-height: 220px; }
+#c-aspt-s { min-height: 220px; }
+#c-aspt-p { min-height: 200px; }
+#c-dealer { min-height: 240px; }
+#c-scatter { min-height: 400px; }
+.sa-chart svg { display: block; overflow: visible; }
+.sa-grid line { stroke: var(--cds-chart-grid); }
+.sa-ax text, .sa-axt { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.sa-base { stroke: var(--cds-chart-axis); }
+.sa-line { fill: none; stroke-width: 2px; }
+.sa-dot { stroke: var(--color-bg); stroke-width: 1.5px; }
+.sa-cross { stroke: var(--cds-chart-reference); stroke-dasharray: 3 3; }
+.sa-hit { fill: transparent; cursor: default; }
+.sa-hit:hover { fill: var(--cds-chart-grid); fill-opacity: 0.35; }
+.sa-bub { fill-opacity: 0.55; stroke: var(--color-bg); stroke-width: 2px; }
+.sa-bl, .sa-hl, .sa-hv { fill: var(--color-fg); font-size: var(--cds-font-size-caption); }
+.sa-hv { font-variant-numeric: tabular-nums; }
+.sa-lg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--cds-font-size-caption); color: var(--color-fg); margin-bottom: var(--cds-gap-xs); }
+.sa-lg-i { display: inline-flex; align-items: center; gap: 6px; }
+.sa-lg-i i, .sa-tip-r i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.sa-lg-i i.ln, .sa-tip-r i.ln { height: 3px; width: 14px; border-radius: 2px; }
+.sa-tip { position: absolute; z-index: 10; pointer-events: none; min-width: 160px; max-width: 260px; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: var(--cds-font-size-caption); }
+.sa-tip-h { font-weight: var(--cds-font-weight-medium); margin-bottom: 4px; }
+.sa-tip-r { display: flex; align-items: center; gap: 6px; line-height: 1.6; }
+.sa-tip-r .k { flex: 1; color: var(--cds-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sa-tip-r b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sa-tip-r.tot { border-top: 1px solid var(--cds-border); margin-top: 2px; padding-top: 2px; }
+.sa-grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--cds-gap-md); margin: var(--cds-gap-sm) 0; }
+.sa-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); min-width: 0; }
+.sa-empty, .sa-err { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-md) 0; margin: 0; }
+.sa-err { color: var(--color-bad); }
+
+/* 표: 머리글 행과 첫 열 고정, 표 안에서 스크롤 */
+.sa-tw { overflow: auto; max-height: 460px; margin-top: var(--cds-gap-sm); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); --dash-outline-gap: 0px; }
+.sa-tw.tall { max-height: 620px; }
+.sa-t { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.sa-t th, .sa-t td { padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; text-align: left; background: var(--color-bg); }
+.sa-t th { position: sticky; top: 0; z-index: 2; background: var(--color-panel); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.sa-t th:first-child, .sa-t td:first-child { position: sticky; left: 0; z-index: 1; border-right: 1px solid var(--color-border-line); max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
+.sa-t thead th:first-child { z-index: 3; }
+.sa-t .num { text-align: right; }
+.sa-t td.neg { color: var(--color-bad); }
+.sa-t tr.tot td { font-weight: var(--cds-font-weight-medium); background: var(--color-panel); position: sticky; bottom: 0; z-index: 1; }
+.sa-t tr.tot td:first-child { z-index: 2; }
+.sa-t tr.grp td { font-weight: var(--cds-font-weight-medium); background: var(--color-panel); }
+.sa-t tr.sub td:first-child { color: var(--color-fg-muted); }
+.sa-t tr.hl td:nth-child(2) { color: var(--color-warn); }
+.sa-t tr.click { cursor: pointer; }
+.sa-t tr.click:hover td { background: var(--color-panel); }
+.sa-t.wrap td { white-space: normal; min-width: 90px; vertical-align: top; }
+.sa-t.wrap td:nth-child(4) { min-width: 320px; max-width: 520px; }
+.sa-t.wrap td:first-child { max-width: 60px; }
+.sa-det { margin-top: var(--cds-gap-md); }
+.sa-det summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); padding: var(--cds-pad-xs) 0; }
+.sa-defs { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; line-height: 1.7; color: var(--color-fg); font-size: var(--cds-font-size-caption); max-width: 72em; }
+
+@media (max-width: 860px) {
+  .sa-layout, .sa-layout.side-off { grid-template-columns: 30px minmax(0, 1fr); }
+  .sa-layout > .sa-side, .sa-layout.side-off > .sa-side { display: none; }
+  .sa-layout > .sa-rail, .sa-layout.side-off > .sa-rail { display: block; }
+  .sa-layout.side-on { grid-template-columns: minmax(0, 1fr); }
+  .sa-layout.side-on > .sa-rail { display: none; }
+  .sa-layout.side-on > .sa-side { display: flex; position: static; max-height: none; overflow: visible; border-right: 0; border-bottom: 1px solid var(--color-border-line); padding: 0 0 var(--cds-pad-md); }
+}
+@media (max-width: 640px) {
+  .sa .ms-p, .sa .ms-p.wide { width: min(92vw, 340px); }
+  .sa .sa-side .ms-p, .sa .sa-side .ms-p.wide { width: auto; }
+  .sa-t th:first-child, .sa-t td:first-child { max-width: 150px; }
+}
+/* ---- 허브 ---- */
+.sa-top { top: var(--an-top, 41px); }
+.sa-side { top: var(--an-top, 41px); max-height: calc(100vh - var(--an-top, 41px)); }
+.sa-sec[hidden], .an-card[hidden] { display: none; }
+.an-modes { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-width: 0; }
+.an-mode { appearance: none; border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg-muted); font: inherit; font-size: var(--cds-font-size-caption); padding: 4px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.an-mode:hover { color: var(--color-fg); background: var(--color-panel); }
+.an-mode[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.an-mode.build { border-style: dashed; }
+.an-mode.build[aria-pressed="true"] { border-style: solid; }
+.an-sep { width: 1px; height: 18px; background: var(--color-border-line); margin: 0 4px; }
+.an-saved { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--color-border-line); border-radius: 999px; overflow: hidden; font-size: var(--cds-font-size-caption); }
+.an-saved button { appearance: none; border: 0; background: var(--color-bg); color: var(--color-fg); font: inherit; padding: 4px 9px; cursor: pointer; }
+.an-saved button:hover { background: var(--color-panel); }
+.an-saved button.x { color: var(--color-fg-muted); padding: 4px 7px 4px 2px; }
+.an-saved.on { border-color: var(--color-fg); }
+.an-tpl-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-sm) 0 0; }
+/* 직접 만들기 */
+.an-builder { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-sm) var(--cds-gap-md); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); margin-top: var(--cds-gap-sm); }
+.an-builder label { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.an-builder .dash-select { width: 100%; }
+.an-bk { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.an-bk b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.an-yr { display: flex; gap: 4px; align-items: center; }
+.an-yr .dash-select { min-width: 0; flex: 1; }
+.an-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm); margin-top: var(--cds-gap-sm); }
+.an-bar .grow { flex: 1; }
+.an-name { font: inherit; font-size: var(--cds-font-size-caption); padding: 5px 10px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); width: min(220px, 100%); }
+.an-sum { margin: var(--cds-gap-md) 0 0; font-size: var(--cds-font-size-body); line-height: 1.6; }
+.an-sum b { font-variant-numeric: tabular-nums; }
+.an-warn { color: var(--color-warn); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+.an-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: var(--cds-gap-md); margin-top: var(--cds-gap-sm); }
+.an-card { background: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); min-width: 0; }
+.an-card-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cds-gap-xs); }
+.an-card-h h3 { margin: 0 !important; font-size: var(--cds-font-size-body); }
+.an-card .sa-note { margin-bottom: 0; }
+.an-out .sa-chart { min-height: 120px; }
+.sa-t td.heat { position: relative; }
+.sa-t td .pc { color: var(--color-fg-muted); font-size: 11px; margin-left: 4px; }
+.sa-t th.click { cursor: pointer; }
+.sa-t th.click:hover { color: var(--color-fg); }
+.an-loading { padding: var(--cds-pad-lg) 0; color: var(--color-fg-muted); }
+@media (max-width: 720px) { .an-cards { grid-template-columns: minmax(0, 1fr); } .sa-top { flex-wrap: wrap; } }
+</style>
+
 </head>
 <body>
   <!-- 로그인 -->
@@ -1732,6 +1975,245 @@
 </div>
 </section>
 
+        <section class='hb-pane' id='tab-analysis' role='tabpanel' aria-label='매출 분석' hidden>
+<div class="sa" id="sa-root">
+<div class="sa-layout" id="sa-layout">
+  <aside class="sa-side" id="an-filters" aria-label="필터">
+    <div class="sa-side-h"><span class="sa-side-t">필터</span><button type="button" class="sa-x" id="sa-side-x" aria-controls="an-filters" aria-expanded="true" aria-label="필터 숨기기">«</button></div>
+    <div class="sa-f" id="f-year">
+      <label class="sa-fl" for="sa-year">연도</label>
+      <select class="dash-select" id="sa-year" data-p="year" data-draw="sel-year" aria-label="연도"></select>
+      <p class="sa-fh" data-draw="year-note">—</p>
+    </div>
+    <div class="sa-f" id="f-seg">
+      <span class="sa-fl">국내/해외</span>
+      <div class="sa-seg full" data-p="seg" role="group" aria-label="국내/해외"><button type="button" data-v="">전체</button><button type="button" data-v="국내">국내</button><button type="button" data-v="해외">해외</button></div>
+    </div>
+    <div class="sa-f" id="f-main">
+      <div class="ms" data-k="region"><button type="button" class="ms-b" aria-expanded="false"><span class="ms-l">권역</span><b class="ms-v" data-draw="mv-region">—</b></button><div class="ms-p" hidden><div class="ms-t"><input type="search" class="ms-q" placeholder="검색" aria-label="권역 검색"><button type="button" class="ms-c">선택 해제</button></div><div class="ms-o" data-draw="mo-region"></div></div></div>
+      <div class="ms" data-k="country"><button type="button" class="ms-b" aria-expanded="false"><span class="ms-l">국가</span><b class="ms-v" data-draw="mv-country">—</b></button><div class="ms-p" hidden><div class="ms-t"><input type="search" class="ms-q" placeholder="검색" aria-label="국가 검색"><button type="button" class="ms-c">선택 해제</button></div><div class="ms-o" data-draw="mo-country"></div></div></div>
+      <div class="ms" data-k="team"><button type="button" class="ms-b" aria-expanded="false"><span class="ms-l">팀</span><b class="ms-v" data-draw="mv-team">—</b></button><div class="ms-p" hidden><div class="ms-t"><input type="search" class="ms-q" placeholder="검색" aria-label="팀 검색"><button type="button" class="ms-c">선택 해제</button></div><div class="ms-o" data-draw="mo-team"></div></div></div>
+      <div class="ms" data-k="cust"><button type="button" class="ms-b" aria-expanded="false"><span class="ms-l">거래처</span><b class="ms-v" data-draw="mv-cust">—</b></button><div class="ms-p wide" hidden><div class="ms-t"><input type="search" class="ms-q" placeholder="거래처·국가 검색" aria-label="거래처 검색"><button type="button" class="ms-c">선택 해제</button></div><div class="ms-o" data-draw="mo-cust"></div></div></div>
+      <div class="ms" data-k="family"><button type="button" class="ms-b" aria-expanded="false"><span class="ms-l">제품군(라인업)</span><b class="ms-v" data-draw="mv-family">—</b></button><div class="ms-p" hidden><div class="ms-t"><input type="search" class="ms-q" placeholder="검색" aria-label="제품군 검색"><button type="button" class="ms-c">선택 해제</button></div><div class="ms-o" data-draw="mo-family"></div></div></div>
+      <div class="ms" data-k="form"><button type="button" class="ms-b" aria-expanded="false"><span class="ms-l">형태</span><b class="ms-v" data-draw="mv-form">—</b></button><div class="ms-p" hidden><div class="ms-t"><input type="search" class="ms-q" placeholder="검색" aria-label="형태 검색"><button type="button" class="ms-c">선택 해제</button></div><div class="ms-o" data-draw="mo-form"></div></div></div>
+      <div class="ms" data-k="product"><button type="button" class="ms-b" aria-expanded="false"><span class="ms-l">제품명</span><b class="ms-v" data-draw="mv-product">—</b></button><div class="ms-p" hidden><div class="ms-t"><input type="search" class="ms-q" placeholder="검색" aria-label="제품명 검색"><button type="button" class="ms-c">선택 해제</button></div><div class="ms-o" data-draw="mo-product"></div></div></div>
+      <button type="button" class="sa-more" id="sa-more" aria-expanded="false" aria-controls="f-more">SIZE · 쉐이드 · 투광도 · 매출유형<span class="sa-more-n" data-draw="more-n"></span></button>
+      <div class="sa-f" id="f-more" hidden>
+        <div class="ms" data-k="size"><button type="button" class="ms-b" aria-expanded="false"><span class="ms-l">SIZE</span><b class="ms-v" data-draw="mv-size">—</b></button><div class="ms-p" hidden><div class="ms-t"><input type="search" class="ms-q" placeholder="검색" aria-label="SIZE 검색"><button type="button" class="ms-c">선택 해제</button></div><div class="ms-o" data-draw="mo-size"></div></div></div>
+        <div class="ms" data-k="shade"><button type="button" class="ms-b" aria-expanded="false"><span class="ms-l">쉐이드</span><b class="ms-v" data-draw="mv-shade">—</b></button><div class="ms-p" hidden><div class="ms-t"><input type="search" class="ms-q" placeholder="검색" aria-label="쉐이드 검색"><button type="button" class="ms-c">선택 해제</button></div><div class="ms-o" data-draw="mo-shade"></div></div></div>
+        <div class="ms" data-k="trans"><button type="button" class="ms-b" aria-expanded="false"><span class="ms-l">투광도</span><b class="ms-v" data-draw="mv-trans">—</b></button><div class="ms-p" hidden><div class="ms-t"><input type="search" class="ms-q" placeholder="검색" aria-label="투광도 검색"><button type="button" class="ms-c">선택 해제</button></div><div class="ms-o" data-draw="mo-trans"></div></div></div>
+        <div class="ms" data-k="type"><button type="button" class="ms-b" aria-expanded="false"><span class="ms-l">매출유형</span><b class="ms-v" data-draw="mv-type">—</b></button><div class="ms-p" hidden><div class="ms-t"><input type="search" class="ms-q" placeholder="검색" aria-label="매출유형 검색"><button type="button" class="ms-c">선택 해제</button></div><div class="ms-o" data-draw="mo-type"></div></div></div>
+      </div>
+    </div>
+    <div class="sa-f sa-set" id="f-set">
+      <label class="sa-fl" for="sa-unit">금액 단위</label>
+      <select class="dash-select" id="sa-unit" data-p="unit" aria-label="금액 단위"><option value="w">원</option><option value="k">천원</option><option value="m">백만원</option><option value="e">억원</option></select>
+    </div>
+    <button type="button" class="sa-btn" id="sa-reset">필터 초기화</button>
+  </aside>
+  <button type="button" class="sa-rail" id="sa-rail" aria-controls="an-filters" aria-expanded="true" aria-label="필터 열기" title="필터 열기"><span>필터 열기 »</span></button>
+
+  <main class="sa-main">
+    <header class="sa-head" id="an-top">
+      <h1 class="sa-title">매출 분석</h1>
+      <p class="sa-sub">ERP 결산 원장(DB 판매처 원장 2018.01~ + ECOUNT 판매현황)을 거래처·제품 기준으로 통일한 집계입니다. 공급가액(VAT 제외) 기준. 데이터 최종일 <b class="dash-skeleton" data-draw="hd-latest">—</b></p>
+      <p class="sa-take" id="takeaway"><span class="tk-a">선택 조건의 <span data-draw="tk-period">—</span> 매출은 <b class="dash-skeleton" data-draw="tk-sales">—</b><span data-draw="tk-unit">—</span>으로, 전년 같은 기간보다 <b class="dash-skeleton" data-draw="tk-yoy">—</b> <span data-draw="tk-dir">—</span>.</span><span class="tk-b" hidden>선택 조건의 <span data-draw="tk-period2">—</span> 매출은 <b data-draw="tk-sales2">—</b><span data-draw="tk-unit2">—</span>이며, 전년 같은 기간 매출은 없습니다.</span></p>
+      <p class="sa-applied"><span class="sa-lab">적용 조건</span> <span data-draw="applied">—</span></p>
+    </header>
+    <div class="sa-top" id="sa-top">
+      <button type="button" class="sa-btn sa-side-btn" id="sa-side-btn" aria-controls="an-filters" aria-expanded="true">필터</button>
+      <div class="an-modes" role="group" aria-label="보기 선택">
+        <button type="button" class="an-mode" data-tpl="ov">개요</button>
+        <button type="button" class="an-mode" data-tpl="geo">권역·국가</button>
+        <button type="button" class="an-mode" data-tpl="cust">거래처</button>
+        <button type="button" class="an-mode" data-tpl="prod">제품·라인업</button>
+        <button type="button" class="an-mode" data-tpl="asp">평균단가</button>
+        <button type="button" class="an-mode" data-tpl="pref">권역별 선호</button>
+        <span class="an-sep" aria-hidden="true"></span>
+        <button type="button" class="an-mode build" data-tpl="build">✎ 직접 만들기</button>
+        <span class="an-modes" data-draw="saved"></span>
+      </div>
+    </div>
+    <p class="an-loading" id="an-loading">ERP 집계를 불러오는 중… (처음 한 번, 몇 초 걸립니다)</p>
+
+    <section class="sa-sec" id="s-summary" data-tpl="ov geo cust prod" hidden>
+      <h2>요약</h2>
+      <div class="sa-kpis">
+        <div class="sa-kpi" id="k-sales"><div class="k-l">매출액 · <span data-draw="k-period">—</span></div><div class="k-v dash-skeleton" data-draw="k-sales">—</div><div class="k-s">단위 <span data-draw="k-unit">—</span></div></div>
+        <div class="sa-kpi" id="k-yoy"><div class="k-l">전년 같은 기간 대비</div><div class="k-v dash-skeleton" data-draw="k-yoy">—</div><div class="k-s"><span data-draw="k-prevl">—</span> <span class="dash-skeleton" data-draw="k-prev">—</span> <span data-draw="k-unit2">—</span></div></div>
+        <div class="sa-kpi" id="k-qty"><div class="k-l">출고수량 (낱개 환산, 무상 포함)</div><div class="k-v dash-skeleton" data-draw="k-qty">—</div><div class="k-s">5개입=5개, 3개입=3개, EA=1개 · PKG 등 개수를 모르는 단위는 뺌</div></div>
+        <div class="sa-kpi" id="k-cust"><div class="k-l">매출 발생 거래처</div><div class="k-v dash-skeleton" data-draw="k-cust">—</div><div class="k-s">국가 <b class="dash-skeleton" data-draw="k-ctry">—</b>개</div></div>
+      </div>
+    </section>
+
+    <section class="sa-sec" id="s-year" data-tpl="ov prod" hidden>
+      <div class="sa-sh"><h2>연도별 매출</h2>
+        <div class="sa-seg sm" data-p="ys" role="group" aria-label="연도별 구분"><button type="button" data-v="family">제품군</button><button type="button" data-v="form">형태</button><button type="button" data-v="region">권역</button><button type="button" data-v="team">팀</button><button type="button" data-v="seg">국내/해외</button></div>
+      </div>
+      <p class="sa-note">연도 선택과 관계없이 전체 연도를 보여 주고, 선택 연도는 음영으로 표시합니다. 막대를 누르면 그 연도로 바뀝니다. <span data-draw="yr-note">—</span></p>
+      <div class="sa-chart dash-skeleton" id="c-year" data-draw="c-year"></div>
+      <div class="sa-tt"><button type="button" class="sa-tog sa-tbtn" aria-expanded="false" aria-controls="tw-year"><span class="o">표 보기</span><span class="c">표 접기</span></button></div>
+      <div class="sa-tw" id="tw-year" hidden><table class="sa-t dash-skeleton" id="t-year" data-draw="t-year"></table></div>
+    </section>
+
+    <section class="sa-sec" id="s-month" data-tpl="ov" hidden>
+      <div class="sa-sh"><h2>월별 매출</h2>
+        <div class="sa-seg sm" data-p="mser" role="group" aria-label="월별 구분"><button type="button" data-v="family">제품군</button><button type="button" data-v="form">형태</button><button type="button" data-v="region">권역</button><button type="button" data-v="team">팀</button><button type="button" data-v="seg">국내/해외</button></div>
+      </div>
+      <p class="sa-note">막대는 선택 연도, 선은 전년 같은 달 합계입니다. <span data-draw="m-note"></span></p>
+      <div class="sa-chart dash-skeleton" id="c-month" data-draw="c-month"></div>
+      <div class="sa-tt"><button type="button" class="sa-tog sa-tbtn" aria-expanded="false" aria-controls="tw-month"><span class="o">표 보기</span><span class="c">표 접기</span></button></div>
+      <div class="sa-tw" id="tw-month" hidden><table class="sa-t dash-skeleton" id="t-month" data-draw="t-month"></table></div>
+    </section>
+
+    <section class="sa-sec" id="s-geo" data-tpl="geo" hidden>
+      <h2>권역·국가별 매출</h2>
+      <p class="sa-note">선택 연도 매출과 전년 같은 기간 대비 증감입니다. 막대 색은 제품군 구성이고, 막대를 누르면 그 권역 또는 국가로 전체 화면을 필터합니다.</p>
+      <div class="sa-grid2">
+        <div class="sa-card" id="geo-r"><h3>권역</h3><div class="sa-chart auto dash-skeleton" data-draw="c-geo-r"></div></div>
+        <div class="sa-card" id="geo-c"><h3>국가 상위 15</h3><div class="sa-chart auto dash-skeleton" data-draw="c-geo-c"></div></div>
+      </div>
+      <div class="sa-tt"><button type="button" class="sa-tog sa-tbtn" aria-expanded="false" aria-controls="tw-geo"><span class="o">표 보기</span><span class="c">표 접기</span></button></div>
+      <div class="sa-tw tall" id="tw-geo" hidden><table class="sa-t dash-skeleton" id="t-geo" data-draw="t-geo"></table></div>
+    </section>
+
+    <section class="sa-sec" id="s-cust" data-tpl="cust" hidden>
+      <h2>거래처별 매출</h2>
+      <p class="sa-note">선택 연도 매출 상위 15곳입니다. 막대 색은 제품군 구성이고, 막대를 누르면 그 거래처로 필터합니다(다시 누르면 해제).</p>
+      <div class="sa-chart auto dash-skeleton" id="c-cust" data-draw="c-cust"></div>
+      <div class="sa-tt"><button type="button" class="sa-tog sa-tbtn" aria-expanded="false" aria-controls="tw-cust"><span class="o">전체 거래처 표 보기</span><span class="c">표 접기</span></button></div>
+      <div class="sa-tbl" id="tw-cust" hidden>
+        <div class="sa-tools"><input type="search" class="sa-search" id="cust-q" placeholder="거래처·국가·팀 검색" aria-label="거래처 표 검색"></div>
+        <div class="sa-tw tall"><table class="sa-t dash-skeleton" id="t-cust" data-draw="t-cust"></table></div>
+      </div>
+    </section>
+
+    <section class="sa-sec" id="s-prod" data-tpl="prod" hidden>
+      <div class="sa-sh"><h2>제품별 매출</h2>
+        <div class="sa-seg sm" data-p="pm" role="group" aria-label="제품 측정값"><button type="button" data-v="v">금액</button><button type="button" data-v="q">수량(낱개)</button></div>
+      </div>
+      <p class="sa-note">제품명은 DB-제품의 '제품명(지표 분석용)' 기준이며 선택 연도 상위 15개입니다. 막대 색은 권역 구성이고, 막대를 누르면 그 제품으로 필터합니다.</p>
+      <div class="sa-chart auto dash-skeleton" id="c-prod" data-draw="c-prod"></div>
+      <div class="sa-tt"><button type="button" class="sa-tog sa-tbtn" aria-expanded="false" aria-controls="tw-prod"><span class="o">표 보기</span><span class="c">표 접기</span></button></div>
+      <div class="sa-tw" id="tw-prod" hidden><table class="sa-t dash-skeleton" id="t-prod" data-draw="t-prod"></table></div>
+    </section>
+
+    <section class="sa-sec" id="s-prodx" data-tpl="prod" hidden>
+      <h2>형태·라인업 추이</h2>
+      <p class="sa-note">형태(블록·디스크·잉곳)는 제품명과 SIZE 코드로 나눴습니다(C=블록, R=잉곳, 98mm=디스크). 카드마다 '직접 만들기에서 열기'로 기준을 바꿔 볼 수 있습니다.</p>
+      <div class="an-cards" data-draw="cards-prodx"></div>
+    </section>
+
+    <section class="sa-sec" id="s-asp" data-tpl="asp" hidden>
+      <h2>평균단가</h2>
+      <p class="sa-note">평균단가 = 공급가액 ÷ 유상수량(금액이 0인 무상출고 제외), 원 단위입니다. 단위(5개입·EA 등)를 섞지 않습니다.</p>
+      <h3>주요 4개 제품 · 팀별 연도 추이 (5개입)</h3>
+      <div class="sa-grid4">
+        <div class="sa-card" id="asp4-0"><h4>Rosetta SM Block C14</h4><div class="sa-chart sm dash-skeleton" data-draw="c-asp4-0"></div></div>
+        <div class="sa-card" id="asp4-1"><h4>Rosetta SP R10</h4><div class="sa-chart sm dash-skeleton" data-draw="c-asp4-1"></div></div>
+        <div class="sa-card" id="asp4-2"><h4>Amber Mill Block C14</h4><div class="sa-chart sm dash-skeleton" data-draw="c-asp4-2"></div></div>
+        <div class="sa-card" id="asp4-3"><h4>Amber Press R10</h4><div class="sa-chart sm dash-skeleton" data-draw="c-asp4-3"></div></div>
+      </div>
+      <div class="sa-tt"><button type="button" class="sa-tog sa-tbtn" aria-expanded="false" aria-controls="tw-asp4"><span class="o">표 보기</span><span class="c">표 접기</span></button></div>
+      <div class="sa-tw" id="tw-asp4" hidden><table class="sa-t dash-skeleton" id="t-asp4" data-draw="t-asp4"></table></div>
+      <h3 id="asp-pick">선택 제품의 월별 매출과 평균단가 (선택 연도)</h3>
+      <div class="sa-row sa-picks">
+        <label class="sa-ctl"><span class="sa-lab">제품명</span><select class="dash-select" data-p="ap" data-draw="sel-ap" aria-label="평균단가 제품명"></select></label>
+        <label class="sa-ctl"><span class="sa-lab">SIZE</span><select class="dash-select" data-p="as" data-draw="sel-as" aria-label="평균단가 SIZE"></select></label>
+        <label class="sa-ctl"><span class="sa-lab">단위</span><select class="dash-select" data-p="au" data-draw="sel-au" aria-label="평균단가 단위"></select></label>
+      </div>
+      <div class="sa-chart dash-skeleton" id="c-aspt-s" data-draw="c-aspt-s"></div>
+      <div class="sa-chart dash-skeleton" id="c-aspt-p" data-draw="c-aspt-p"></div>
+      <h3 id="asp-reg">권역별 평균단가 (연도 추이)</h3>
+      <div class="sa-tt"><button type="button" class="sa-tog sa-tbtn" aria-expanded="false" aria-controls="tw-aspr"><span class="o">표 보기</span><span class="c">표 접기</span></button></div>
+      <div class="sa-tw" id="tw-aspr" hidden><table class="sa-t dash-skeleton" id="t-aspr" data-draw="t-aspr"></table></div>
+    </section>
+
+    <section class="sa-sec" id="s-scatter" data-tpl="asp" hidden>
+      <h2>국가별 평균단가와 매출 (해외)</h2>
+      <p class="sa-note">이 섹션에서 고른 제품명·SIZE·단위 기준(평균단가 섹션 선택과 별개), 선택 연도 공급가액 1,000만 원 이상 국가입니다. 원 크기는 매출액입니다.</p>
+      <div class="sa-row sa-picks" id="scatter-pick">
+        <label class="sa-ctl"><span class="sa-lab">제품명</span><select class="dash-select" data-p="sp" data-draw="sel-sp" aria-label="국가별 평단 제품명"></select></label>
+        <label class="sa-ctl"><span class="sa-lab">SIZE</span><select class="dash-select" data-p="ss" data-draw="sel-ss" aria-label="국가별 평단 SIZE"></select></label>
+        <label class="sa-ctl"><span class="sa-lab">단위</span><select class="dash-select" data-p="su" data-draw="sel-su" aria-label="국가별 평단 단위"></select></label>
+      </div>
+      <div class="sa-chart dash-skeleton" id="c-scatter" data-draw="c-scatter"></div>
+      <div class="sa-tt"><button type="button" class="sa-tog sa-tbtn" aria-expanded="false" aria-controls="tw-scatter"><span class="o">표 보기</span><span class="c">표 접기</span></button></div>
+      <div class="sa-tw" id="tw-scatter" hidden><table class="sa-t dash-skeleton" id="t-scatter" data-draw="t-scatter"></table></div>
+    </section>
+
+    <section class="sa-sec" id="s-aspx" data-tpl="asp" hidden>
+      <h2>평균단가 대비 매출 규모</h2>
+      <p class="sa-note">점 하나가 거래처입니다(가로 = 평균단가, 세로 = 매출액, 원 크기 = 유상수량). 같은 제품·SIZE·단위끼리만 비교합니다. 카드 위에서 제품을 바꾸거나 '직접 만들기에서 열기'로 기준을 바꿔 보세요.</p>
+      <div class="an-cards" data-draw="cards-aspx"></div>
+    </section>
+
+    <section class="sa-sec" id="s-dealer" data-tpl="geo" hidden>
+      <h2>매출 발생 거래처 수</h2>
+      <p class="sa-note">연도 매출 합계가 0보다 큰 거래처 수를 권역별로 나눠, 전체 연도를 보여 줍니다. 막대를 누르면 그 연도로 바뀝니다.</p>
+      <div class="sa-chart dash-skeleton" id="c-dealer" data-draw="c-dealer"></div>
+      <div class="sa-tt"><button type="button" class="sa-tog sa-tbtn" aria-expanded="false" aria-controls="tw-dealer"><span class="o">국가별 표 보기</span><span class="c">표 접기</span></button></div>
+      <div class="sa-tw tall" id="tw-dealer" hidden><table class="sa-t dash-skeleton" id="t-dealer" data-draw="t-dealer"></table></div>
+    </section>
+
+    <section class="sa-sec" id="s-group" data-tpl="geo" hidden>
+      <h2>권역 그룹 비교</h2>
+      <p class="sa-note">그룹마다 권역을 고르면 전체 기간의 분기 매출을 비교합니다. 왼쪽의 권역·국가 필터 대신 이 선택이 적용됩니다.</p>
+      <div class="sa-row">
+        <div class="ms" data-k="ga"><button type="button" class="ms-b" aria-expanded="false"><span class="ms-l">그룹 A</span><b class="ms-v" data-draw="mv-ga">—</b></button><div class="ms-p" hidden><div class="ms-t"><input type="search" class="ms-q" placeholder="검색" aria-label="그룹 A 검색"><button type="button" class="ms-c">선택 해제</button></div><div class="ms-o" data-draw="mo-ga"></div></div></div>
+        <div class="ms" data-k="gb"><button type="button" class="ms-b" aria-expanded="false"><span class="ms-l">그룹 B</span><b class="ms-v" data-draw="mv-gb">—</b></button><div class="ms-p" hidden><div class="ms-t"><input type="search" class="ms-q" placeholder="검색" aria-label="그룹 B 검색"><button type="button" class="ms-c">선택 해제</button></div><div class="ms-o" data-draw="mo-gb"></div></div></div>
+      </div>
+      <div class="sa-chart dash-skeleton" id="c-group" data-draw="c-group"></div>
+    </section>
+
+    <section class="sa-sec" id="s-pref" data-tpl="pref" hidden>
+      <h2>권역별 선호 (투광도 · 쉐이드 · SIZE)</h2>
+      <p class="sa-note">권역마다 막대 하나를 100%로 놓고 구성비를 보여 줍니다(선택 연도, 제품·상품만). 카드마다 금액/수량을 바꿀 수 있고, 수량은 낱개 환산입니다. 왼쪽에서 제품군·형태를 고르면 그 제품 안에서의 선호를 봅니다.</p>
+      <div class="an-cards" data-draw="cards-pref"></div>
+    </section>
+
+    <section class="sa-sec" id="s-build" data-tpl="build" hidden>
+      <div class="sa-sh"><h2>직접 만들기</h2><span class="sa-lab">왼쪽 필터도 함께 적용됩니다</span></div>
+      <div class="an-builder" id="an-builder">
+        <label><span class="an-bk">무엇을 <b>(측정값)</b></span><select class="dash-select" data-b="m"><option value="s">매출액</option><option value="q">수량</option><option value="asp">평균단가</option><option value="n">거래처 수</option></select></label>
+        <label data-only="q asp"><span class="an-bk">수량 단위</span><select class="dash-select" data-b="qu" data-draw="b-qu"></select></label>
+        <label><span class="an-bk">무엇별로 <b>(행)</b></span><select class="dash-select" data-b="r" data-draw="b-r"></select></label>
+        <label><span class="an-bk">나눠서 <b>(열)</b></span><select class="dash-select" data-b="c" data-draw="b-c"></select></label>
+        <div><span class="an-bk">기간</span><div class="an-yr"><select class="dash-select" data-b="y0" data-draw="b-y0" aria-label="시작 연도"></select><span>~</span><select class="dash-select" data-b="y1" data-draw="b-y1" aria-label="끝 연도"></select></div></div>
+        <label><span class="an-bk">보기</span><select class="dash-select" data-b="chart"><option value="auto">자동</option><option value="bar">세로 막대</option><option value="hbar">가로 막대</option><option value="line">선</option><option value="scatter">평균단가 vs 매출(점)</option><option value="table">표만</option></select></label>
+        <label><span class="an-bk">값</span><select class="dash-select" data-b="pct"><option value="">값 그대로</option><option value="1">구성비(%)</option></select></label>
+        <label><span class="an-bk">보여 줄 개수</span><select class="dash-select" data-b="top"><option value="5">상위 5</option><option value="10">상위 10</option><option value="15">상위 15</option><option value="30">상위 30</option><option value="0">전체</option></select></label>
+      </div>
+      <div class="an-bar">
+        <input type="text" class="an-name" id="an-name" placeholder="보기 이름 (예: 유럽 블록 쉐이드)" maxlength="40" aria-label="보기 이름">
+        <button type="button" class="sa-btn" id="an-save">이 보기 저장</button>
+        <button type="button" class="sa-btn" id="an-csv">표 CSV 내려받기</button>
+        <span class="grow"></span>
+        <button type="button" class="sa-btn" id="an-breset">기본값으로</button>
+      </div>
+      <div class="an-out" data-draw="build-out"></div>
+    </section>
+
+    <section class="sa-sec" id="s-defs">
+      <details class="sa-det" id="an-defs">
+        <summary>정의와 기준</summary>
+        <ul class="sa-defs">
+          <li><b>연도</b>: 왼쪽에서 고른 한 해의 매출입니다. 데이터 최종 연도는 1월 1일부터 데이터 최종일까지의 누계입니다. 연도별 매출, 평균단가 연도 추이, 매출 발생 거래처 수, 권역 그룹 비교는 연도 선택과 관계없이 전체 연도를 보여 줍니다. 직접 만들기는 그 안의 '기간'을 씁니다.</li>
+          <li><b>전년 같은 기간</b>: 선택 연도가 데이터 최종 연도이면 전년 1월 1일부터 데이터 최종일과 같은 날짜까지, 그 밖에는 전년 전체와 비교합니다.</li>
+          <li><b>매출액</b>: 공급가액(VAT 제외), 본사 기준입니다. 국내·해외 거래처와 법인향 매출(Hass Bio America, HASS BIO CHINA)을 포함하고 법인 현지매출은 넣지 않습니다.</li>
+          <li><b>팀</b>: 홈·매출 실적 탭과 같은 규칙(ERP 부서 → 담당자의 CRM 팀 → 권역 추정)으로 유럽 지사·해외영업1팀·해외영업2팀을 정했습니다. 국내 거래처는 국내영업, 법인 권역(중국·미국)은 법인(본사), 생산팀 등은 본부 외입니다.</li>
+          <li><b>제품군(라인업)</b>: DB-제품의 제품군입니다(Amber Mill · Amber Mill H · Amber Mill Direct는 서로 다른 라인업). 색은 허브 공통 제품군 색입니다. <b>형태</b>: 제품명에 Block/Disk가 있으면 그대로, 없으면 SIZE 코드로 나눕니다(C=블록, R=잉곳, 98mm 코드=디스크, 그 밖 기타).</li>
+          <li><b>수량</b>: 출고수량(무상 포함, 반품 차감). 낱개 환산은 n개입=n개, EA=1개로 바꾸고 PKG·BOX·SET 등 개수를 모르는 단위는 뺍니다. 특정 단위를 고르면 그 단위 행만 셉니다. <b>평균단가</b> = 공급가액 ÷ 유상수량(금액 0인 무상 제외).</li>
+          <li><b>제외</b>: ECOUNT 품목그룹 '매출 미반영' 행, 내부 계정((주)하스·(주)하스_해외, 금액 0). 원천 대사는 집계/대사표.md에 있습니다.</li>
+          <li><b>직접 만든 보기</b>는 이 브라우저에만 저장됩니다(다른 PC·다른 사람과 공유되지 않음).</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+</div>
+</div>
+</section>
+
       </div>
       <p class="hub-foot">데이터 기준일 <b id="today">—</b> (한국 시간) · 매출 실적·선적·입금 탭은 매출관리시트(5분 캐시)와 CRM 거래처 매핑을, 매출 실적의 ERP 매출과 리포트는 집계 파일을, CRM 탭은 CRM 시트를 읽습니다.</p>
     </div>
@@ -2176,7 +2658,7 @@ var HUB = (function () {
       b.type = 'button';
       b.setAttribute('role', 'tab');
       // 탭 아이콘. 화면이 아직 없는 탭은 🚧 + '(공사 중)'
-      var ICON = { '홈': '🏠', '매출 실적': '📈', '선적': '✈️', '입금': '💵', '리포트': '📑', 'CRM': '🤝', 'CRM 등록': '📝' };
+      var ICON = { '홈': '🏠', '매출 실적': '📈', '선적': '✈️', '입금': '💵', '리포트': '📑', '매출 분석': '🔎', 'CRM': '🤝', 'CRM 등록': '📝' };
       var done = !!modules[name];
       b.dataset.name = name;
       if (!done) b.classList.add('wip');
@@ -2688,8 +3170,9 @@ HUB.register('홈', (function () {
           bd.append(mk('i', '', sg[1])); if (x.수치) bd.append(mk('b', '', x.수치));
           head.append(bd, mk('b', 'hm-bt', x.제목));
           if (x.관련) head.append(mk('span', 'hm-co', x.관련));
-          var go = mk('button', 'hm-go', (x.탭 || 'CRM') + ' →'); go.type = 'button';
-          go.addEventListener('click', function () { HUB.openTab(x.탭 || 'CRM'); });
+          var tabTo = x.탭 === '리포트' ? '매출 실적' : (x.탭 || 'CRM'); // 12/22: 리포트로는 보내지 않음
+          var go = mk('button', 'hm-go', tabTo + ' →'); go.type = 'button';
+          go.addEventListener('click', function () { HUB.openTab(tabTo); });
           head.append(go);
           li.append(head);
           var sub = mk('ul', 'hm-bs');
@@ -5778,6 +6261,1624 @@ HUB.register('리포트', (function () {
     dash.load();
   }
   return { pane: 'tab-report', init: init, refresh: function () { if (dash) dash.refresh(); } };
+})());
+</script>
+
+  <script>
+/* 매출 분석 탭 (12/22): 원본 아티팩트 'HASS 매출 분석'(lib.js·calcs.js·draw.js)을 거의 그대로 옮기고,
+   원본 dash API는 이 파일 안의 작은 흉내(D)로 대신한다. 데이터는 서버가 한 번 압축해 보내고 계산은 브라우저에서(사용자 승인 12/22).
+   추가: 템플릿(섹션 묶음), 직접 만들기(측정값 × 행 × 열 × 기간 × 보기), 보기 저장(이 브라우저), 팀·형태·쉐이드·투광도 차원, 제품군 고정색(R.FAMCOL).
+   탭을 열기 전에는 아무것도 받거나 계산하지 않는다(허브 첫 화면 속도 영향 없음). */
+HUB.register('매출 분석', (function () {
+  'use strict';
+  let pane = null, A = null, loadingP = null;
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  /* ================= 색 ================= */
+  const FAMX = Object.assign({}, (window.R && R.FAMCOL) || {}, { 'NuSmile': '#9a8a2e' });
+  const TCOL = { '유럽 지사': '#ee7fac', '해외영업1팀': '#f47230', '해외영업2팀': '#257de0', '국내영업': '#3a9466', '법인(본사)': '#8f8d85', '본부 외': '#b9b6ad', '미확인': '#d6d3cb' };
+  const TEAMS4 = ['국내영업', '유럽 지사', '해외영업1팀', '해외영업2팀'];
+
+  /* ================= 원본 dash 흉내 ================= */
+  const KEY = (k) => 'hass_an_' + k + '_' + ((HUB.session() || {}).id || '');
+  const PDEF = () => ({ year: '', seg: '', unit: 'm', ys: 'family', mser: 'family', pm: 'v', ap: 'Rosetta SM Block', as: 'C14', au: '5개입', sp: 'Rosetta SM Block', ss: 'C14', su: '5개입', ga: ['Asia'], gb: ['Europe'],
+    region: [], country: [], team: [], cust: [], family: [], form: [], product: [], size: [], shade: [], trans: [], type: [] });
+  let P = PDEF();
+  const calcs = {}, drawFns = {}, onDataFns = [], drawState = new WeakMap();
+  let memo = {}, raf = 0;
+  const dash = {
+    colors: (window.dash && window.dash.colors) || [],
+    params: () => P,
+    setParams(patch) {
+      Object.keys(patch).forEach((k) => { P[k] = patch[k]; });
+      memo = {};
+      try { localStorage.setItem(KEY('p'), JSON.stringify(P)); } catch (e) { /* 저장 못 하면 무시 */ }
+      render();
+    },
+    resetParams() { const keep = { ys: P.ys, mser: P.mser, unit: P.unit }; P = Object.assign(PDEF(), keep); dash.setParams({}); },
+    data(id) {
+      if (!A) return { status: 'loading', data: [] };
+      if (id === 'info') return { status: 'ok', data: [A.info] };
+      if (id === 'sales') return { status: 'ok', data: A.rows };
+      if (id === 'customers') return { status: 'ok', data: A.C };
+      if (id === 'items') return { status: 'ok', data: A.I };
+      if (!(id in memo)) {
+        try { memo[id] = { status: 'ok', data: calcs[id].fn(A.rows, A.C, A.I, [A.info]) }; } catch (e) { console.error('calc ' + id, e); memo[id] = { status: 'error', data: [] }; }
+      }
+      return memo[id];
+    },
+    calc(id, def) { calcs[id] = def; },
+    draw(name, f) { if (f) drawFns[name] = f; else render(); },
+    onData(f) { onDataFns.push(f); },
+    setLink(id) { const t = document.getElementById(id); if (t) t.scrollIntoView(); },
+  };
+  /* 그리기: 화면에 보이는 칸만(숨긴 템플릿·접힌 표는 건너뜀. 다중 선택 목록은 늘 그림) */
+  function drawEl(el) {
+    const f = drawFns[el.dataset.draw];
+    if (!f) return;
+    try {
+      if (typeof f === 'function') f(el);
+      else { let st = drawState.get(el); if (!st) { st = f.mount(el); drawState.set(el, st); } f.update(el, st); }
+    } catch (e) { console.error('draw ' + el.dataset.draw, e); }
+  }
+  function visible(el) {
+    if (el.closest('.ms-p')) return !el.closest('.sa-sec[hidden]');
+    return !el.closest('[hidden]');
+  }
+  function renderNow() {
+    raf = 0;
+    if (!pane) return;
+    onDataFns.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
+    const prof = window.__anProf;
+    $$('[data-draw]', pane).forEach((el) => { if (!visible(el)) return; const t = prof ? performance.now() : 0; drawEl(el); if (prof) prof[el.dataset.draw] = Math.round(performance.now() - t); });
+  }
+  function render() { if (!raf) raf = requestAnimationFrame(renderNow); }
+  function renderIn(box) { $$('[data-draw]', box).forEach((el) => { if (visible(el)) drawEl(el); }); }
+
+  /* ================= 원본 lib.js (SA) ================= */
+  const SA = {};
+  SA.UNIT = { w: { div: 1, dp: 0, label: '원' }, k: { div: 1e3, dp: 0, label: '천원' }, m: { div: 1e6, dp: 1, label: '백만원' }, e: { div: 1e8, dp: 2, label: '억원' } };
+  SA.u = (p) => SA.UNIT[p && p.unit] || SA.UNIT.m;
+  SA.sc = (x, p) => { const u = SA.u(p); const f = Math.pow(10, u.dp); return Math.round((x / u.div) * f) / f; };
+  SA.nf = (v, dp) => { if (v == null || !isFinite(v)) return '—'; return Number(v).toLocaleString('ko-KR', { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 }); };
+  SA.fa = (v, p) => SA.nf(v, SA.u(p).dp);
+  SA.fq = (v) => { if (v == null || !isFinite(v)) return '—'; const r = Math.round(v * 100) / 100; return SA.nf(r, Number.isInteger(r) ? 0 : 2); };
+  SA.fp = (v) => (v == null || !isFinite(v) ? '—' : (v > 0 ? '+' : '') + SA.nf(v, 1) + '%');
+  SA.r1 = (v) => Math.round(v * 10) / 10;
+  SA.tick = (v) => { const a = Math.abs(v); if (a >= 1e12) return SA.nf(v / 1e12, 1) + '조'; if (a >= 1e8) return SA.nf(v / 1e8, a >= 1e10 ? 0 : 1) + '억'; if (a >= 1e4) return SA.nf(v / 1e4, 0) + '만'; return SA.nf(v, Math.abs(v) < 10 && v % 1 ? 1 : 0); };
+  SA.per = (p, info) => {
+    const L = info[0].latest, F = info[0].first;
+    const LY = +L.slice(0, 4), FY = +F.slice(0, 4), LM = +L.slice(5, 7), LD = +L.slice(8, 10);
+    let Y = +p.year;
+    if (!Y || Y > LY || Y < FY) Y = LY;
+    const partial = Y === LY;
+    return {
+      Y, LY, FY, LM, LD, partial,
+      label: partial ? `${Y}년(1월 1일~${LM}월 ${LD}일)` : `${Y}년`,
+      prevLabel: partial ? `${Y - 1}년 같은 기간` : `${Y - 1}년`,
+      isPrev: (r) => r.y === Y - 1 && (!partial || !!r.cut),
+      isPrevM: (r) => r.y === Y - 1 && (!partial || !!r.cut || r.m > LM),
+    };
+  };
+  SA.allYears = (info) => { const out = []; for (let y = +info[0].first.slice(0, 4); y <= +info[0].latest.slice(0, 4); y++) out.push(y); return out; };
+  SA.chg = (c, p) => (p ? SA.r1(((c - p) / Math.abs(p)) * 100) : null);
+  SA.dims = function (customers, items) {
+    if (SA._d && SA._d.c === customers && SA._d.i === items) return SA._d.v;
+    const C = [], I = [];
+    for (const r of customers) C[r.id] = r;
+    for (const r of items) I[r.id] = r;
+    SA._d = { c: customers, i: items, v: { C, I } };
+    return SA._d.v;
+  };
+  const has = (a) => Array.isArray(a) && a.length > 0;
+  SA.segOk = (p, seg) => !(p.seg === '국내' && seg !== '국내') && !(p.seg === '해외' && seg === '국내');
+  SA.okC = function (p, C, o) {
+    o = o || {};
+    const sets = [];
+    if (!o.noGeo) for (const k of ['region', 'country']) if (has(p[k])) sets.push([k, new Set(p[k])]);
+    if (has(p.team)) sets.push(['team', new Set(p.team)]);
+    const cs = has(p.cust) ? new Set(p.cust.map(Number)) : null;
+    const out = new Uint8Array(C.length);
+    for (let id = 0; id < C.length; id++) {
+      const r = C[id];
+      if (!r || !SA.segOk(p, r.seg)) continue;
+      if (o.overseas && r.seg === '국내') continue;
+      let ok = true;
+      for (const [k, s] of sets) if (!s.has(r[k])) { ok = false; break; }
+      if (!ok || (cs && !cs.has(id))) continue;
+      out[id] = 1;
+    }
+    return out;
+  };
+  SA.okI = function (p, I, o) {
+    o = o || {};
+    const sets = [];
+    if (!o.noItem) for (const k of ['family', 'form', 'product', 'size']) if (has(p[k])) sets.push([k, new Set(p[k])]);
+    for (const k of ['shade', 'trans', 'type']) if (has(p[k])) sets.push([k, new Set(p[k])]);
+    const out = new Uint8Array(I.length);
+    for (let id = 0; id < I.length; id++) {
+      const r = I[id];
+      if (!r) continue;
+      let ok = true;
+      for (const [k, s] of sets) if (!s.has(r[k])) { ok = false; break; }
+      if (ok) out[id] = 1;
+    }
+    return out;
+  };
+  const FKEYS = ['seg', 'region', 'country', 'team', 'cust', 'family', 'form', 'product', 'size', 'shade', 'trans', 'type'];
+  SA.rows = function (sales, customers, items, p, o) {
+    o = o || {};
+    const key = JSON.stringify(FKEYS.map((k) => p[k]).concat([o.noGeo || 0, o.noItem || 0, o.overseas || 0]));
+    if (!SA._rc || SA._rc.s !== sales) SA._rc = { s: sales, m: new Map() };
+    const hit = SA._rc.m.get(key);
+    if (hit) return hit;
+    const { C, I } = SA.dims(customers, items);
+    const okc = SA.okC(p, C, o), oki = SA.okI(p, I, o);
+    const out = [];
+    for (const r of sales) if (okc[r.c] && oki[r.i]) out.push(r);
+    if (SA._rc.m.size > 40) SA._rc.m.clear();
+    SA._rc.m.set(key, out);
+    return out;
+  };
+  SA.val = () => (r) => r.s;
+  SA.order = function (sales, customers, items, kind) {
+    if (!SA._ord || SA._ord.s !== sales) SA._ord = { s: sales, m: {} };
+    if (SA._ord.m[kind]) return SA._ord.m[kind];
+    const { C, I } = SA.dims(customers, items);
+    const t = new Map();
+    for (const r of sales) { const k = SA.keyOf(kind, C[r.c], I[r.i]); t.set(k, (t.get(k) || 0) + r.s); }
+    const arr = [...t.entries()].sort((a, b) => b[1] - a[1]).map((e) => e[0]);
+    SA._ord.m[kind] = arr;
+    return arr;
+  };
+  SA.keyOf = (kind, c, i) => {
+    switch (kind) {
+      case 'seg': return c.seg === '국내' ? '국내' : '해외';
+      case 'region': case 'country': case 'dept': case 'team': return c[kind] || '미지정';
+      case 'cust': return c.id;
+      case 'custn': return c.name;
+      default: return i[kind] || '(없음)';
+    }
+  };
+  SA.OTHER = '기타(소규모 묶음)';
+  /* 색: 제품군·팀은 허브 고정색, 그 밖은 전체 순서 기준 상위 n개만 고유색 */
+  SA.palette = function (order, kind) {
+    const fixed = kind === 'family' ? FAMX : kind === 'team' ? TCOL : null;
+    if (fixed) return { color: (k) => fixed[k] || 'var(--cds-chart-muted)', fold: (k) => (fixed[k] ? k : SA.OTHER), show: (k) => !!fixed[k] };
+    const cols = dash.colors || [];
+    const n = Math.max(1, cols.length - 1);
+    const map = new Map();
+    order.forEach((k, idx) => map.set(k, idx < n ? cols[idx] : null));
+    return {
+      show: (k) => map.has(k) && map.get(k) !== null,
+      color: (k) => (k === SA.OTHER ? 'var(--cds-chart-muted)' : map.get(k) || 'var(--cds-chart-muted)'),
+      fold: (k) => (map.get(k) ? k : SA.OTHER),
+    };
+  };
+  SA.el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  SA.state = function (el, d, msg) {
+    if (d.status === 'ok') { el.classList.remove('dash-skeleton'); return true; }
+    if (d.status === 'loading') return false;
+    el.classList.remove('dash-skeleton');
+    if (d.status === 'error') el.replaceChildren(SA.el('p', 'sa-err', msg || '데이터를 불러오지 못했습니다.'));
+    return false;
+  };
+  SA.empty = (el, msg) => el.replaceChildren(SA.el('p', 'sa-empty', msg || '선택한 조건에 해당하는 데이터가 없습니다.'));
+  SA.table = function (tbl, o) {
+    tbl.replaceChildren();
+    const thead = tbl.createTHead();
+    const hr = thead.insertRow();
+    for (const c of o.cols) { const th = SA.el('th', c.num ? 'num' : '', c.label); th.scope = 'col'; hr.appendChild(th); }
+    const tb = tbl.createTBody();
+    const frag = document.createDocumentFragment();
+    for (const r of o.rows) {
+      const tr = document.createElement('tr');
+      if (o.rowCls) { const rc = o.rowCls(r); if (rc) tr.className = rc; }
+      for (const c of o.cols) {
+        const v = r[c.key];
+        const td = SA.el('td', (c.num ? 'num' : '') + (c.cls ? ' ' + c.cls(r) : ''), c.fmt ? c.fmt(v, r) : v == null ? '' : String(v));
+        if (c.bg) { const b = c.bg(v, r); if (b) td.style.background = b; }
+        tr.appendChild(td);
+      }
+      if (o.onRow) {
+        tr.classList.add('click'); tr.tabIndex = 0;
+        tr.addEventListener('click', () => o.onRow(r));
+        tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') o.onRow(r); });
+      }
+      frag.appendChild(tr);
+    }
+    tb.appendChild(frag);
+  };
+  const TIPW = 260;
+  SA.tip = function (el) {
+    let t = el.querySelector(':scope > .sa-tip');
+    if (!t) { t = SA.el('div', 'sa-tip'); t.hidden = true; el.appendChild(t); }
+    return {
+      show(x, y, rows, title) {
+        t.replaceChildren();
+        if (title) t.appendChild(SA.el('div', 'sa-tip-h', title));
+        for (const r of rows) {
+          const line = SA.el('div', 'sa-tip-r');
+          if (r.color) { const sw = SA.el('i', r.line ? 'ln' : ''); sw.style.background = r.color; line.appendChild(sw); }
+          line.appendChild(SA.el('span', 'k', r.k));
+          line.appendChild(SA.el('b', '', r.v));
+          if (r.strong) line.classList.add('tot');
+          if (r.hi) line.classList.add('hi');
+          if (r.sep) line.classList.add('sep');
+          t.appendChild(line);
+        }
+        t.hidden = false;
+        const W = el.clientWidth;
+        const left = Math.min(Math.max(4, x + 14), Math.max(4, W - TIPW - 4));
+        t.style.left = (x + 14 + TIPW > W ? Math.max(4, x - TIPW - 14) : left) + 'px';
+        t.style.top = Math.max(0, y - 10) + 'px';
+      },
+      hide() { t.hidden = true; },
+    };
+  };
+  SA.hiKey = function (el, key) {
+    el.classList.toggle('hi-on', key != null);
+    for (const x of el.querySelectorAll('.sa-lg-i')) x.classList.toggle('on', key != null && x.dataset.k === key);
+    for (const x of el.querySelectorAll('svg [data-k]')) x.classList.toggle('dim', key != null && x.dataset.k !== key);
+  };
+  SA.legend = function (el, items) {
+    const lg = SA.el('div', 'sa-lg');
+    for (const it of items) {
+      const s = SA.el('span', 'sa-lg-i');
+      s.dataset.k = it.label;
+      s.addEventListener('pointerenter', () => SA.hiKey(el, it.label));
+      s.addEventListener('pointerleave', () => SA.hiKey(el, null));
+      const sw = SA.el('i', it.line ? 'ln' : it.dash ? 'ln dash' : '');
+      sw.style.background = it.color;
+      s.appendChild(sw);
+      s.appendChild(SA.el('span', '', it.label));
+      lg.appendChild(s);
+    }
+    el.appendChild(lg);
+    return lg;
+  };
+  const measure = (labels) => {
+    const c = SA._cv || (SA._cv = document.createElement('canvas').getContext('2d'));
+    c.font = '12px sans-serif';
+    let m = 0;
+    for (const l of labels) m = Math.max(m, c.measureText(String(l)).width);
+    return m;
+  };
+  SA.axisY = function (g, y, w, fmt, ticks) {
+    const tv = y.ticks(ticks || 5);
+    g.append('g').attr('class', 'sa-grid').selectAll('line').data(tv).join('line').attr('x1', 0).attr('x2', w).attr('y1', (d) => y(d)).attr('y2', (d) => y(d));
+    g.append('g').attr('class', 'sa-ax').selectAll('text').data(tv).join('text').attr('x', -8).attr('y', (d) => y(d)).attr('dy', '0.32em').attr('text-anchor', 'end').text((d) => fmt(d));
+  };
+  SA.leftPad = (y, fmt, ticks) => Math.ceil(measure(y.ticks(ticks || 5).map(fmt))) + 14;
+  SA.bars = function (el, o) {
+    el.replaceChildren();
+    const keys = o.keys;
+    const items = keys.map((k) => ({ label: k, color: o.color(k) }));
+    if (o.line) items.push({ label: o.line.label, color: o.line.color, line: true });
+    if (keys.length > 1 || o.line) SA.legend(el, items);
+    const W = Math.max(260, el.clientWidth || 600), H = o.h || 300;
+    const data = o.rows;
+    const st = d3.stack().keys(keys).value((d, k) => d[k] || 0).offset(d3.stackOffsetDiverging)(data);
+    let lo = d3.min(st, (s) => d3.min(s, (d) => d[0])) || 0, hi = d3.max(st, (s) => d3.max(s, (d) => d[1])) || 0;
+    if (o.line) { hi = Math.max(hi, d3.max(data, (d) => d[o.line.key] || 0)); lo = Math.min(lo, d3.min(data, (d) => d[o.line.key] || 0)); }
+    const y0 = d3.scaleLinear().domain([Math.min(0, lo), Math.max(hi, 0) || 1]).nice();
+    const fmt = o.tickFmt || SA.tick;
+    const ml = SA.leftPad(y0, fmt), mr = 8, mt = 8, mb = 26;
+    const w = W - ml - mr, h = H - mt - mb;
+    const y = y0.range([h, 0]);
+    const x = d3.scaleBand().domain(data.map((d) => d[o.x])).range([0, w]).padding(data.length > 40 ? 0.12 : 0.24);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', o.aria || '막대 차트');
+    const g = svg.append('g').attr('transform', `translate(${ml},${mt})`);
+    const bw = x.bandwidth();
+    if (o.hl != null && x(o.hl) != null) g.append('rect').attr('class', 'sa-hlband').attr('x', x(o.hl) - (x.step() - bw) / 2).attr('y', 0).attr('width', x.step()).attr('height', h);
+    SA.axisY(g, y, w, fmt);
+    const gap = bw > 6 ? 1 : 0;
+    g.append('g').selectAll('g').data(st).join('g').attr('fill', (s) => o.color(s.key)).attr('data-k', (s) => s.key)
+      .selectAll('rect').data((s) => s).join('rect')
+      .attr('x', (d) => x(d.data[o.x])).attr('width', bw)
+      .attr('y', (d) => y(Math.max(d[0], d[1])) + (d[1] > d[0] ? gap : 0))
+      .attr('height', (d) => Math.max(0, Math.abs(y(d[0]) - y(d[1])) - gap))
+      .attr('rx', bw > 10 ? 2 : 0);
+    g.append('line').attr('class', 'sa-base').attr('x1', 0).attr('x2', w).attr('y1', y(0)).attr('y2', y(0));
+    if (o.line) {
+      const ln = d3.line().defined((d) => d[o.line.key] != null).x((d) => x(d[o.x]) + bw / 2).y((d) => y(d[o.line.key] || 0));
+      g.append('path').datum(data).attr('class', 'sa-line').attr('stroke', o.line.color).attr('d', ln);
+      g.append('g').selectAll('circle').data(data.filter((d) => d[o.line.key] != null)).join('circle')
+        .attr('class', 'sa-dot').attr('r', 3).attr('cx', (d) => x(d[o.x]) + bw / 2).attr('cy', (d) => y(d[o.line.key])).attr('fill', o.line.color);
+    }
+    const xl = o.xl || ((v) => v);
+    const labs = data.map((d) => xl(d[o.x]));
+    const lw = measure(labs) + 8;
+    const every = Math.max(1, Math.ceil((lw * data.length) / w));
+    g.append('g').attr('class', 'sa-ax').selectAll('text').data(data.filter((d, i) => (o.xTick ? o.xTick(d, i) : i % every === 0))).join('text')
+      .attr('x', (d) => x(d[o.x]) + bw / 2).attr('y', h + 18).attr('text-anchor', 'middle').classed('on', (d) => o.hl != null && d[o.x] === o.hl).text((d) => xl(d[o.x]));
+    const tip = SA.tip(el);
+    const vf = o.fmt || ((v) => SA.nf(v));
+    g.append('g').selectAll('rect').data(data).join('rect').attr('class', 'sa-hit')
+      .attr('x', (d) => x(d[o.x]) - (x.step() - bw) / 2).attr('width', x.step()).attr('y', 0).attr('height', h).classed('click', !!o.onX)
+      .on('pointermove', (ev, d) => {
+        const [mx, my] = d3.pointer(ev, el);
+        const yv = y.invert(d3.pointer(ev, g.node())[1]), i = data.indexOf(d);
+        let hk = null;
+        for (const s of st) { const q = s[i]; if (q && q[0] !== q[1] && yv >= Math.min(q[0], q[1]) && yv <= Math.max(q[0], q[1])) { hk = s.key; break; } }
+        SA.hiKey(el, keys.length > 1 ? hk : null);
+        const rows = keys.filter((k) => d[k]).slice().reverse().map((k) => ({ k, v: vf(d[k], k, d), color: o.color(k), hi: keys.length > 1 && k === hk }));
+        if (o.total !== false && keys.length > 1) rows.push({ k: '합계', v: vf(keys.reduce((a, k) => a + (d[k] || 0), 0)), strong: true });
+        if (o.line && d[o.line.key] != null) rows.push({ k: o.line.label, v: vf(d[o.line.key]), color: o.line.color, line: true });
+        tip.show(mx, my, rows, o.tipTitle ? o.tipTitle(d) : xl(d[o.x]));
+      })
+      .on('pointerleave', () => { tip.hide(); SA.hiKey(el, null); })
+      .on('click', (ev, d) => { if (o.onX) o.onX(d); });
+  };
+  SA.lines = function (el, o) {
+    el.replaceChildren();
+    if (o.keys.length > 1) SA.legend(el, o.keys.map((k) => ({ label: k, color: o.color(k), line: true })));
+    const W = Math.max(240, el.clientWidth || 500), H = o.h || 260;
+    const data = o.rows;
+    const vals = [];
+    for (const d of data) for (const k of o.keys) if (d[k] != null && isFinite(d[k])) vals.push(d[k]);
+    if (!vals.length) { SA.empty(el, o.emptyMsg); return; }
+    let lo = d3.min(vals), hi = d3.max(vals);
+    if (o.zero !== false) lo = Math.min(0, lo);
+    if (lo === hi) { hi = hi + 1; lo = Math.min(lo, 0); }
+    const y0 = d3.scaleLinear().domain([lo, hi]).nice();
+    const fmt = o.tickFmt || SA.tick;
+    const ml = SA.leftPad(y0, fmt), mr = 12, mt = 10, mb = 26;
+    const w = W - ml - mr, h = H - mt - mb;
+    const y = y0.range([h, 0]);
+    const x = d3.scalePoint().domain(data.map((d) => d[o.x])).range([0, w]).padding(0.3);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', o.aria || '선 차트');
+    const g = svg.append('g').attr('transform', `translate(${ml},${mt})`);
+    const st0 = data.length > 1 ? x.step() : w;
+    if (o.hl != null && x(o.hl) != null) g.append('rect').attr('class', 'sa-hlband').attr('x', x(o.hl) - st0 / 2).attr('y', 0).attr('width', st0).attr('height', h);
+    SA.axisY(g, y, w, fmt);
+    for (const k of o.keys) {
+      const ln = d3.line().defined((d) => d[k] != null && isFinite(d[k])).x((d) => x(d[o.x])).y((d) => y(d[k]));
+      g.append('path').datum(data).attr('class', 'sa-line').attr('stroke', o.color(k)).attr('data-k', k).attr('d', ln);
+      g.append('g').attr('data-k', k).selectAll('circle').data(data.filter((d) => d[k] != null && isFinite(d[k]))).join('circle')
+        .attr('class', 'sa-dot').attr('r', data.length > 40 ? 0 : 3).attr('cx', (d) => x(d[o.x])).attr('cy', (d) => y(d[k])).attr('fill', o.color(k));
+    }
+    const xl = o.xl || ((v) => v);
+    const labs = data.map((d) => xl(d[o.x]));
+    const every = Math.max(1, Math.ceil(((measure(labs) + 10) * data.length) / w));
+    g.append('g').attr('class', 'sa-ax').selectAll('text').data(data.filter((d, i) => (o.xTick ? o.xTick(d, i) : i % every === 0))).join('text')
+      .attr('x', (d) => x(d[o.x])).attr('y', h + 18).attr('text-anchor', 'middle').classed('on', (d) => o.hl != null && d[o.x] === o.hl).text((d) => xl(d[o.x]));
+    const tip = SA.tip(el);
+    const vf = o.fmt || ((v) => SA.nf(v));
+    const cross = g.append('line').attr('class', 'sa-cross').attr('y1', 0).attr('y2', h).style('display', 'none');
+    const step = data.length > 1 ? x.step() : w;
+    g.append('g').selectAll('rect').data(data).join('rect').attr('class', 'sa-hit')
+      .attr('x', (d) => x(d[o.x]) - step / 2).attr('width', step).attr('y', 0).attr('height', h)
+      .on('pointermove', (ev, d) => {
+        const [mx, my] = d3.pointer(ev, el);
+        cross.style('display', null).attr('x1', x(d[o.x])).attr('x2', x(d[o.x]));
+        const rows = o.keys.filter((k) => d[k] != null && isFinite(d[k])).sort((a, b) => d[b] - d[a]).map((k) => ({ k, v: vf(d[k], k), color: o.color(k), line: true }));
+        tip.show(mx, my, rows, xl(d[o.x]));
+      })
+      .on('pointerleave', () => { tip.hide(); cross.style('display', 'none'); });
+  };
+  SA.hbars = function (el, o) {
+    el.replaceChildren();
+    const data = o.rows;
+    if (!data.length) { SA.empty(el, o.emptyMsg); return; }
+    const keys = o.keys && o.mix ? o.keys : null;
+    if (keys && keys.length > 1) SA.legend(el, keys.map((k) => ({ label: k, color: o.color(k) })));
+    const segs = (d) => { let acc = 0; return keys.filter((k) => d[o.mix] && d[o.mix][k] > 0).map((k) => { const v = d[o.mix][k], sg = { k, v, x0: acc }; acc += v; return sg; }); };
+    const len = (d) => (keys ? segs(d).reduce((a, sg) => a + sg.v, 0) : Math.max(0, d[o.value]));
+    const W = Math.max(240, el.clientWidth || 400);
+    const bh = o.barH || 18, gapY = 8;
+    const fmt = o.fmt || SA.nf;
+    const lab = (d) => { const s = String(d[o.label]); return s.length > 28 ? s.slice(0, 27) + '…' : s; };
+    const stx = (d) => (o.sub ? o.sub(d) : '');
+    const labW = Math.min(W * 0.42, measure(data.map(lab)) + 12);
+    const valW = measure(data.map((d) => fmt(d[o.value]) + (stx(d) ? '   ' + stx(d) : ''))) + 14;
+    const H = data.length * (bh + gapY) + 6;
+    const w = Math.max(40, W - labW - valW - 8);
+    const mx = d3.max(data, len) || 1;
+    const x = d3.scaleLinear().domain([0, mx]).range([0, w]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', o.aria || '가로 막대 차트');
+    const g = svg.selectAll('g').data(data).join('g').attr('class', 'sa-hrow').classed('click', !!o.onClick).attr('transform', (d, i) => `translate(0,${i * (bh + gapY) + 3})`);
+    g.append('rect').attr('class', 'sa-hhit').attr('x', 0).attr('y', -gapY / 2).attr('width', W).attr('height', bh + gapY);
+    g.append('text').attr('class', 'sa-hl').attr('x', labW - 8).attr('y', bh / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text(lab);
+    if (keys) {
+      g.each(function (d) {
+        d3.select(this).selectAll('rect.sa-seg').data(segs(d)).join('rect').attr('class', 'sa-seg').attr('data-k', (sg) => sg.k)
+          .attr('x', (sg) => labW + x(sg.x0)).attr('y', 0).attr('height', bh)
+          .attr('width', (sg) => { const wd = x(sg.x0 + sg.v) - x(sg.x0); return Math.max(0.5, wd > 4 ? wd - 1 : wd); })
+          .attr('fill', (sg) => o.color(sg.k));
+      });
+    } else {
+      g.append('rect').attr('x', labW).attr('y', 0).attr('height', bh).attr('rx', 3).attr('width', (d) => Math.max(1, x(len(d))))
+        .attr('fill', (d) => (o.barColor ? o.barColor(d) : (dash.colors || [])[0]));
+    }
+    const vt = g.append('text').attr('class', 'sa-hv').attr('x', (d) => labW + x(len(d)) + 6).attr('y', bh / 2).attr('dy', '0.32em').text((d) => fmt(d[o.value]));
+    if (o.sub) vt.append('tspan').attr('dx', '0.7em').attr('class', (d) => 'sa-hs ' + (o.subCls ? o.subCls(d) : '')).text(stx);
+    if (o.onClick) g.on('click', (ev, d) => o.onClick(d));
+    if (o.tipRows || keys) {
+      const tip = SA.tip(el);
+      const mf = o.mixFmt || fmt;
+      g.on('pointermove', (ev, d) => {
+        const [px, py] = d3.pointer(ev, el);
+        const hk = keys && ev.target && ev.target.dataset ? ev.target.dataset.k || null : null;
+        if (keys) SA.hiKey(el, hk);
+        const rows = o.tipRows ? o.tipRows(d).slice() : [];
+        if (keys) {
+          const ss = segs(d).sort((a, b) => b.v - a.v);
+          ss.forEach((sg, j) => rows.push({ k: sg.k, v: mf(sg.v, sg.k, d), color: o.color(sg.k), hi: sg.k === hk, sep: j === 0 && rows.length > 0 }));
+        }
+        tip.show(px, py, rows, String(d[o.label]));
+      }).on('pointerleave', () => { tip.hide(); if (keys) SA.hiKey(el, null); });
+    }
+  };
+  SA.scatter = function (el, o) {
+    el.replaceChildren();
+    const data = o.rows;
+    if (!data.length) { SA.empty(el, o.emptyMsg); return; }
+    const W = Math.max(260, el.clientWidth || 600), H = o.h || 380;
+    const xs = d3.scaleLinear().domain(d3.extent(data, (d) => d[o.x])).nice();
+    const ys0 = d3.scaleLinear().domain([0, d3.max(data, (d) => d[o.y]) || 1]).nice();
+    const ml = SA.leftPad(ys0, o.tickY || SA.tick), mr = 24, mt = 14, mb = 40;
+    const w = W - ml - mr, h = H - mt - mb;
+    xs.range([0, w]);
+    const ys = ys0.range([h, 0]);
+    const rs = d3.scaleSqrt().domain([0, d3.max(data, (d) => d[o.r]) || 1]).range([4, 22]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', o.aria || '산점도');
+    const g = svg.append('g').attr('transform', `translate(${ml},${mt})`);
+    SA.axisY(g, ys, w, o.tickY || SA.tick);
+    const xt = xs.ticks(6);
+    g.append('g').attr('class', 'sa-ax').selectAll('text').data(xt).join('text').attr('x', (d) => xs(d)).attr('y', h + 18).attr('text-anchor', 'middle').text((d) => (o.tickX || SA.tick)(d));
+    g.append('text').attr('class', 'sa-axt').attr('x', w).attr('y', h + 34).attr('text-anchor', 'end').text(o.xTitle || '');
+    const col = o.color || (() => (dash.colors || [])[0]);
+    const dots = g.append('g').selectAll('g').data(data.slice().sort((a, b) => b[o.r] - a[o.r])).join('g');
+    dots.append('circle').attr('class', 'sa-bub').attr('cx', (d) => xs(d[o.x])).attr('cy', (d) => ys(d[o.y])).attr('r', (d) => rs(Math.max(0, d[o.r]))).attr('fill', (d) => col(d));
+    const lab = data.slice().sort((a, b) => b[o.y] - a[o.y]).slice(0, o.labelTop || 10);
+    g.append('g').selectAll('text').data(lab).join('text').attr('class', 'sa-bl').attr('x', (d) => xs(d[o.x]) + rs(d[o.r]) + 3).attr('y', (d) => ys(d[o.y])).attr('dy', '0.32em').text((d) => d[o.label]);
+    const tip = SA.tip(el);
+    dots.on('pointermove', (ev, d) => { const [mx, my] = d3.pointer(ev, el); tip.show(mx, my, o.tipRows(d), d[o.label]); }).on('pointerleave', () => tip.hide());
+  };
+
+  /* ================= 원본 calcs.js ================= */
+  const SAVE = (v) => Math.round(v * 100) / 100;
+  dash.calc('kpi', { fn: (sales, customers, items, info) => {
+    const p = dash.params();
+    const P2 = SA.per(p, info), val = SA.val(p);
+    const { C } = SA.dims(customers, items);
+    let cur = 0, prev = 0, qty = 0;
+    const byC = new Map();
+    for (const r of SA.rows(sales, customers, items, p)) {
+      if (r.y === P2.Y) { const v = val(r); cur += v; qty += r.pc; byC.set(r.c, (byC.get(r.c) || 0) + v); }
+      else if (P2.isPrev(r)) prev += val(r);
+    }
+    const cs = new Set(), ks = new Set();
+    for (const [c, v] of byC) if (v > 0) { cs.add(c); ks.add(C[c].country); }
+    return [{ year: P2.Y, sales: SA.sc(cur, p), prev: SA.sc(prev, p), yoy: SA.chg(cur, prev), qty: Math.round(qty), customers: cs.size, countries: ks.size }];
+  } });
+  dash.calc('yearly', { fn: (sales, customers, items, info) => {
+    const p = dash.params();
+    const val = SA.val(p), kind = p.ys || 'family', ys = SA.allYears(info);
+    const { C, I } = SA.dims(customers, items);
+    const m = new Map(), tot = {};
+    for (const r of SA.rows(sales, customers, items, p)) {
+      const k = SA.keyOf(kind, C[r.c], I[r.i]), v = val(r);
+      let o = m.get(k); if (!o) m.set(k, (o = {}));
+      o[r.y] = (o[r.y] || 0) + v; tot[r.y] = (tot[r.y] || 0) + v;
+    }
+    const mk = (series, o) => { const row = { series }; let t = 0; for (const y of ys) { row[y] = SA.sc(o[y] || 0, p); t += o[y] || 0; } row['합계'] = SA.sc(t, p); return [t, row]; };
+    const out = [...m.entries()].map(([k, o]) => mk(k, o)).sort((a, b) => b[0] - a[0]).map((e) => e[1]);
+    out.push(mk('합계', tot)[1]);
+    return out;
+  } });
+  dash.calc('yearly_chart', { fn: (sales, customers, items, info) => {
+    const p = dash.params();
+    const val = SA.val(p), kind = p.ys || 'family';
+    const { C, I } = SA.dims(customers, items);
+    const pal = SA.palette(SA.order(sales, customers, items, kind), kind);
+    const m = new Map();
+    for (const r of SA.rows(sales, customers, items, p)) {
+      const k = pal.fold(SA.keyOf(kind, C[r.c], I[r.i]));
+      let o = m.get(r.y); if (!o) m.set(r.y, (o = {}));
+      o[k] = (o[k] || 0) + val(r);
+    }
+    return SA.allYears(info).map((y) => { const o = m.get(y) || {}; const row = { year: String(y) }; let t = 0; for (const k in o) { row[k] = SA.sc(o[k], p); t += o[k]; } row['합계'] = SA.sc(t, p); return row; });
+  } });
+  dash.calc('monthly', { fn: (sales, customers, items, info) => {
+    const p = dash.params();
+    const P2 = SA.per(p, info), val = SA.val(p), kind = p.mser || 'family';
+    const { C, I } = SA.dims(customers, items);
+    const pal = SA.palette(SA.order(sales, customers, items, kind), kind);
+    const cur = Array.from({ length: 13 }, () => ({}));
+    const tot = new Array(13).fill(0), prev = new Array(13).fill(0);
+    for (const r of SA.rows(sales, customers, items, p)) {
+      if (r.y === P2.Y) { const k = pal.fold(SA.keyOf(kind, C[r.c], I[r.i])), v = val(r); cur[r.m][k] = (cur[r.m][k] || 0) + v; tot[r.m] += v; }
+      else if (P2.isPrevM(r)) prev[r.m] += val(r);
+    }
+    const out = [];
+    let ct = 0, pt = 0;
+    for (let mo = 1; mo <= 12; mo++) {
+      const future = P2.partial && mo > P2.LM;
+      const row = { month: mo + '월' };
+      for (const k in cur[mo]) row[k] = SA.sc(cur[mo][k], p);
+      row['합계'] = future ? null : SA.sc(tot[mo], p);
+      row['전년'] = SA.sc(prev[mo], p);
+      row['증감'] = future ? null : SA.chg(tot[mo], prev[mo]);
+      if (!future) { ct += tot[mo]; pt += prev[mo]; }
+      out.push(row);
+    }
+    out.push({ month: '누계', '합계': SA.sc(ct, p), '전년': SA.sc(pt, p), '증감': SA.chg(ct, pt) });
+    return out;
+  } });
+  dash.calc('geo', { fn: (sales, customers, items, info) => {
+    const p = dash.params();
+    const P2 = SA.per(p, info), val = SA.val(p);
+    const { C, I } = SA.dims(customers, items);
+    const pal = SA.palette(SA.order(sales, customers, items, 'family'), 'family');
+    const add = (o, k, v) => { o.mx[k] = (o.mx[k] || 0) + v; };
+    const reg = new Map();
+    let gc = 0, gp = 0;
+    for (const r of SA.rows(sales, customers, items, p)) {
+      const isC = r.y === P2.Y;
+      if (!isC && !P2.isPrev(r)) continue;
+      const c = C[r.c], v = val(r);
+      const rg = c.region || '미지정', ct = c.country || '미지정';
+      let R0 = reg.get(rg); if (!R0) reg.set(rg, (R0 = { c: 0, p: 0, m: new Map(), mx: {} }));
+      let K = R0.m.get(ct); if (!K) R0.m.set(ct, (K = { c: 0, p: 0, mx: {} }));
+      if (isC) { const f = pal.fold(I[r.i].family); R0.c += v; K.c += v; gc += v; add(R0, f, v); add(K, f, v); } else { R0.p += v; K.p += v; gp += v; }
+    }
+    const mix = (o) => { const out = {}; for (const k in o.mx || {}) out[k] = SA.sc(o.mx[k], p); return out; };
+    const mk = (region, country, o, lvl) => ({ region, country, lvl, cur: SA.sc(o.c, p), prev: SA.sc(o.p, p), chg: SA.chg(o.c, o.p), share: gc ? SA.r1((o.c / gc) * 100) : null, mix: mix(o) });
+    const by = (a, b) => b[1].c - a[1].c || b[1].p - a[1].p;
+    const out = [];
+    for (const [rg, R0] of [...reg.entries()].sort(by)) { out.push(mk(rg, '(권역 합계)', R0, 1)); for (const [ct, K] of [...R0.m.entries()].sort(by)) out.push(mk(rg, ct, K, 2)); }
+    out.push(mk('합계', '(전체)', { c: gc, p: gp }, 0));
+    return out;
+  } });
+  dash.calc('custs', { fn: (sales, customers, items, info) => {
+    const p = dash.params();
+    const P2 = SA.per(p, info), val = SA.val(p);
+    const { C, I } = SA.dims(customers, items);
+    const pal = SA.palette(SA.order(sales, customers, items, 'family'), 'family');
+    const m = new Map();
+    for (const r of SA.rows(sales, customers, items, p)) {
+      const isC = r.y === P2.Y;
+      if (!isC && !P2.isPrev(r)) continue;
+      let o = m.get(r.c); if (!o) m.set(r.c, (o = { q: [0, 0, 0, 0], c: 0, p: 0, mx: {} }));
+      const v = val(r);
+      if (isC) { const f = pal.fold(I[r.i].family); o.q[Math.ceil(r.m / 3) - 1] += v; o.c += v; o.mx[f] = (o.mx[f] || 0) + v; } else o.p += v;
+    }
+    const out = [];
+    for (const [cid, o] of m) {
+      if (!o.c && !o.p) continue;
+      const c = C[cid];
+      out.push([o.c, o.p, { id: cid, customer: c.name, country: c.country, region: c.region, team: c.team,
+        Q1: SA.sc(o.q[0], p), Q2: SA.sc(o.q[1], p), Q3: SA.sc(o.q[2], p), Q4: SA.sc(o.q[3], p),
+        cur: SA.sc(o.c, p), prev: SA.sc(o.p, p), chg: SA.chg(o.c, o.p), mix: Object.fromEntries(Object.entries(o.mx).map(([k, x]) => [k, SA.sc(x, p)])) }]);
+    }
+    return out.sort((a, b) => b[0] - a[0] || b[1] - a[1]).map((e) => e[2]);
+  } });
+  dash.calc('products', { fn: (sales, customers, items, info) => {
+    const p = dash.params();
+    const P2 = SA.per(p, info), isQ = p.pm === 'q';
+    const val = isQ ? (r) => r.pc : SA.val(p);
+    const sc = isQ ? SAVE : (v) => SA.sc(v, p);
+    const { C, I } = SA.dims(customers, items);
+    const pal = SA.palette(SA.order(sales, customers, items, 'region'), 'region');
+    const m = new Map();
+    let tc = 0, tp = 0;
+    for (const r of SA.rows(sales, customers, items, p)) {
+      const isC = r.y === P2.Y;
+      if (!isC && !P2.isPrev(r)) continue;
+      const it = I[r.i];
+      let o = m.get(it.product); if (!o) m.set(it.product, (o = { family: it.family, form: it.form, c: 0, p: 0, mx: {} }));
+      const v = val(r);
+      if (isC) { const g = pal.fold(C[r.c].region || '미지정'); o.c += v; tc += v; o.mx[g] = (o.mx[g] || 0) + v; } else { o.p += v; tp += v; }
+    }
+    const out = [...m.entries()].filter(([, o]) => o.c || o.p).sort((a, b) => b[1].c - a[1].c || b[1].p - a[1].p)
+      .map(([k, o]) => ({ product: k, family: o.family, form: o.form, cur: sc(o.c), prev: sc(o.p), chg: SA.chg(o.c, o.p), mix: Object.fromEntries(Object.entries(o.mx).map(([g, x]) => [g, sc(x)])) }));
+    out.push({ product: '합계', family: '', form: '', cur: sc(tc), prev: sc(tp), chg: SA.chg(tc, tp) });
+    return out;
+  } });
+  const COMBOS = [['Rosetta SM Block', 'C14'], ['Rosetta SP', 'R10'], ['Amber Mill Block', 'C14'], ['Amber Press', 'R10']];
+  dash.calc('asp4', { fn: (sales, customers, items, info) => {
+    const p = dash.params();
+    const ys = SA.allYears(info);
+    const { C, I } = SA.dims(customers, items);
+    const m = new Map();
+    for (const r of SA.rows(sales, customers, items, p, { noItem: true })) {
+      if (r.u !== '5개입' || !r.qp) continue;
+      const it = I[r.i], team = C[r.c].team;
+      if (!TEAMS4.includes(team)) continue;
+      const combo = COMBOS.find((cb) => cb[0] === it.product && cb[1] === it.size);
+      if (!combo) continue;
+      const key = `${combo[0]} ${combo[1]}|${team}`;
+      let o = m.get(key); if (!o) m.set(key, (o = { s: {}, q: {}, ts: 0, tq: 0 }));
+      o.s[r.y] = (o.s[r.y] || 0) + r.s; o.q[r.y] = (o.q[r.y] || 0) + r.qp; o.ts += r.s; o.tq += r.qp;
+    }
+    const out = [];
+    for (const cb of COMBOS) for (const team of TEAMS4) {
+      const o = m.get(`${cb[0]} ${cb[1]}|${team}`);
+      const row = { key: `${cb[0]} ${cb[1]} · ${team}`, combo: `${cb[0]} ${cb[1]}`, dept: team };
+      for (const y of ys) row[y] = o && o.q[y] ? Math.round(o.s[y] / o.q[y]) : null;
+      row['전체 평균'] = o && o.tq ? Math.round(o.ts / o.tq) : null;
+      out.push(row);
+    }
+    return out;
+  } });
+  dash.calc('asp_trend', { fn: (sales, customers, items, info) => {
+    const p = dash.params();
+    const P2 = SA.per(p, info);
+    const { I } = SA.dims(customers, items);
+    const cur = Array.from({ length: 13 }, () => ({ s: 0, q: 0 })), prev = Array.from({ length: 13 }, () => ({ s: 0, q: 0 }));
+    for (const r of SA.rows(sales, customers, items, p, { noItem: true })) {
+      if (r.y !== P2.Y && r.y !== P2.Y - 1) continue;
+      const it = I[r.i];
+      if (it.product !== p.ap || (p.as && it.size !== p.as) || r.u !== p.au) continue;
+      const o = (r.y === P2.Y ? cur : prev)[r.m];
+      o.s += r.s; o.q += r.qp;
+    }
+    const out = [];
+    for (let mo = 1; mo <= 12; mo++) {
+      const future = P2.partial && mo > P2.LM, c = cur[mo], pv = prev[mo];
+      out.push({ month: mo + '월', sales: future ? null : SA.sc(c.s, p), qty: future ? null : SAVE(c.q), asp: !future && c.q ? Math.round(c.s / c.q) : null, asp_prev: pv.q ? Math.round(pv.s / pv.q) : null });
+    }
+    return out;
+  } });
+  dash.calc('asp_region', { fn: (sales, customers, items, info) => {
+    const p = dash.params();
+    const ys = SA.allYears(info);
+    const { C, I } = SA.dims(customers, items);
+    const m = new Map();
+    for (const r of SA.rows(sales, customers, items, p, { noItem: true })) {
+      const it = I[r.i];
+      if (it.product !== p.ap || (p.as && it.size !== p.as) || r.u !== p.au || !r.qp) continue;
+      const k = C[r.c].region || '미지정';
+      let o = m.get(k); if (!o) m.set(k, (o = { s: {}, q: {}, ts: 0, tq: 0 }));
+      o.s[r.y] = (o.s[r.y] || 0) + r.s; o.q[r.y] = (o.q[r.y] || 0) + r.qp; o.ts += r.s; o.tq += r.qp;
+    }
+    return [...m.entries()].sort((a, b) => b[1].ts - a[1].ts).map(([k, o]) => {
+      const row = { region: k };
+      for (const y of ys) row[y] = o.q[y] ? Math.round(o.s[y] / o.q[y]) : null;
+      row['전체 평균'] = o.tq ? Math.round(o.ts / o.tq) : null;
+      row['유상수량'] = SAVE(o.tq);
+      return row;
+    });
+  } });
+  dash.calc('scatter', { fn: (sales, customers, items, info) => {
+    const p = dash.params();
+    const P2 = SA.per(p, info);
+    const { C, I } = SA.dims(customers, items);
+    const m = new Map();
+    for (const r of SA.rows(sales, customers, items, p, { noItem: true, overseas: true })) {
+      if (r.y !== P2.Y) continue;
+      const it = I[r.i];
+      if (it.product !== p.sp || (p.ss && it.size !== p.ss) || r.u !== p.su) continue;
+      const c = C[r.c];
+      let o = m.get(c.country); if (!o) m.set(c.country, (o = { region: c.region, s: 0, q: 0 }));
+      o.s += r.s; o.q += r.qp;
+    }
+    return [...m.entries()].filter(([, o]) => o.s >= 1e7 && o.q > 0)
+      .map(([k, o]) => ({ country: k, region: o.region, sales: SA.sc(o.s, p), qty: SAVE(o.q), asp: Math.round(o.s / o.q) }))
+      .sort((a, b) => b.sales - a.sales);
+  } });
+  dash.calc('dealers', { fn: (sales, customers, items, info) => {
+    const p = dash.params();
+    const val = SA.val(p), ys = SA.allYears(info);
+    const { C } = SA.dims(customers, items);
+    const cy = new Map();
+    for (const r of SA.rows(sales, customers, items, p)) { const k = r.c * 10000 + r.y; cy.set(k, (cy.get(k) || 0) + val(r)); }
+    const byCountry = new Map(), all = {}, allSet = new Set();
+    for (const [k, v] of cy) {
+      if (v <= 0) continue;
+      const cid = Math.floor(k / 10000), y = k % 10000, c = C[cid];
+      let o = byCountry.get(c.country); if (!o) byCountry.set(c.country, (o = { region: c.region, y: {}, set: new Set() }));
+      o.y[y] = (o.y[y] || 0) + 1; o.set.add(cid);
+      all[y] = (all[y] || 0) + 1; allSet.add(cid);
+    }
+    const out = [...byCountry.entries()].sort((a, b) => b[1].set.size - a[1].set.size || String(a[0]).localeCompare(String(b[0])))
+      .map(([k, o]) => { const row = { country: k, region: o.region }; for (const y of ys) row[y] = o.y[y] || 0; row['전체 기간'] = o.set.size; return row; });
+    const tr = { country: '전체', region: '' };
+    for (const y of ys) tr[y] = all[y] || 0;
+    tr['전체 기간'] = allSet.size;
+    out.unshift(tr);
+    return out;
+  } });
+  dash.calc('groups', { fn: (sales, customers, items, info) => {
+    const p = dash.params();
+    const val = SA.val(p);
+    const { C } = SA.dims(customers, items);
+    const GA = new Set(p.ga || []), GB = new Set(p.gb || []);
+    const m = new Map();
+    for (const r of SA.rows(sales, customers, items, p, { noGeo: true })) {
+      const rg = C[r.c].region;
+      const inA = GA.has(rg), inB = GB.has(rg);
+      if (!inA && !inB) continue;
+      const k = `${r.y}-Q${Math.ceil(r.m / 3)}`;
+      let o = m.get(k); if (!o) m.set(k, (o = { a: 0, b: 0 }));
+      if (inA) o.a += val(r);
+      if (inB) o.b += val(r);
+    }
+    const FY = +info[0].first.slice(0, 4), LY = +info[0].latest.slice(0, 4), LQ = Math.ceil(+info[0].latest.slice(5, 7) / 3);
+    const out = [];
+    for (let y = FY; y <= LY; y++) for (let q = 1; q <= 4; q++) {
+      if (y === LY && q > LQ) break;
+      const o = m.get(`${y}-Q${q}`) || { a: 0, b: 0 };
+      out.push({ yq: `${y}-Q${q}`, '그룹 A': SA.sc(o.a, p), '그룹 B': SA.sc(o.b, p) });
+    }
+    return out;
+  } });
+
+  /* ================= 직접 만들기(피벗) 엔진 ================= */
+  const DIMS = [['family', '제품군(라인업)'], ['form', '형태(블록·디스크·잉곳)'], ['product', '제품명'], ['size', 'SIZE'], ['shade', '쉐이드'], ['trans', '투광도'],
+    ['region', '권역'], ['country', '국가'], ['team', '팀'], ['seg', '국내/해외'], ['custn', '거래처'], ['type', '매출유형']];
+  const DIML = Object.fromEntries(DIMS);
+  const TIMES = [['y', '연도'], ['q', '분기'], ['m', '월']];
+  const ML = { s: '매출액', q: '수량', asp: '평균단가', n: '거래처 수' };
+  const BDEF = () => { const LY = A ? +A.info.latest.slice(0, 4) : 2026; return { m: 's', qu: 'pcs', r: 'family', c: 'y', y0: LY - 4, y1: LY, chart: 'auto', pct: '', top: 10 }; };
+  let B = null; // 직접 만들기 설정
+  const isTime = (c) => c === 'y' || c === 'q' || c === 'm';
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const yrOf = (v, per) => (v === 'sel' ? per.Y : +v);
+
+  /** cfg → { rk[], ck[], cell(rk,ck), rowT(rk), colT(ck), grand, fmt, note } */
+  function pivot(cfg) {
+    const per = SA.per(P, [A.info]);
+    const y0 = Math.max(per.FY, Math.min(yrOf(cfg.y0, per), yrOf(cfg.y1, per))), y1 = Math.min(per.LY, Math.max(yrOf(cfg.y0, per), yrOf(cfg.y1, per)));
+    const pp = Object.assign({}, P, cfg.f || {});
+    const { C, I } = SA.dims(A.C, A.I);
+    const m = cfg.m, qu = cfg.qu || 'pcs';
+    const useQ = m === 'q' || m === 'asp' || cfg.chart === 'scatter';
+    const qOf = (r) => (qu === 'pcs' ? r.pc : r.q), qpOf = (r) => (qu === 'pcs' ? r.pcp : r.qp);
+    const qOk = (r) => (qu === 'pcs' ? r.f > 0 : r.u === qu);
+    const rKey = cfg.r ? (r) => SA.keyOf(cfg.r, C[r.c], I[r.i]) : () => '합계';
+    let cKey;
+    if (cfg.c === 'y') cKey = (r) => String(r.y);
+    else if (cfg.c === 'q') cKey = (r) => `${r.y}-Q${Math.ceil(r.m / 3)}`;
+    else if (cfg.c === 'm') cKey = (r) => `${r.y}-${pad2(r.m)}`;
+    else if (cfg.c) cKey = (r) => SA.keyOf(cfg.c, C[r.c], I[r.i]);
+    else cKey = () => '합계';
+    const cells = new Map(), rows = new Map(), cols = new Map();
+    const tot = { s: 0, q: 0, qp: 0, cu: new Map() };
+    const add = (o, r) => { o.s += r.s; if (useQ) { o.q += qOf(r); o.qp += qpOf(r); } if (m === 'n') o.cu.set(r.c, (o.cu.get(r.c) || 0) + r.s); };
+    const mk = () => ({ s: 0, q: 0, qp: 0, cu: new Map() });
+    let dropped = 0, noAttr = 0;
+    // 쉐이드·투광도·SIZE로 나눌 때는 그 값이 없는 품목(부자재·NuSmile 등)을 뺀다
+    const ATTR = ['shade', 'trans', 'size'], skipE = ATTR.includes(cfg.r) || ATTR.includes(cfg.c);
+    for (const r of SA.rows(A.rows, A.C, A.I, pp)) {
+      if (r.y < y0 || r.y > y1) continue;
+      if (useQ && !qOk(r)) { dropped += r.s; continue; }
+      const rk = rKey(r), ck = cKey(r);
+      if ((skipE || cfg.skipEmpty) && (rk === '(없음)' || ck === '(없음)')) { noAttr += r.s; continue; }
+      const k = rk + '\u0001' + ck;
+      let o = cells.get(k); if (!o) cells.set(k, (o = mk())); add(o, r);
+      let ro = rows.get(rk); if (!ro) rows.set(rk, (ro = mk())); add(ro, r);
+      let co = cols.get(ck); if (!co) cols.set(ck, (co = mk())); add(co, r);
+      add(tot, r);
+    }
+    const val = (o) => {
+      if (!o) return null;
+      if (m === 's') return o.s;
+      if (m === 'q') return o.q;
+      if (m === 'asp') return o.qp ? o.s / o.qp : null;
+      let n = 0; for (const v of o.cu.values()) if (v > 0) n++; return n;
+    };
+    const rank = (mp) => [...mp.entries()].sort((a, b) => (m === 's' || m === 'asp' ? b[1].s - a[1].s : (val(b[1]) || 0) - (val(a[1]) || 0)) || String(a[0]).localeCompare(String(b[0]))).map((e) => e[0]);
+    // 행: 상위 N + 기타
+    let rk = rank(rows);
+    const top = +cfg.top || 0;
+    const merge = (dst, src) => { dst.s += src.s; dst.q += src.q; dst.qp += src.qp; for (const [c, v] of src.cu) dst.cu.set(c, (dst.cu.get(c) || 0) + v); };
+    const OTH = (n) => `기타 ${n}개`;
+    const fold = (keys, limit, isRow) => {
+      if (!limit || keys.length <= limit + 1) return keys;
+      const keep = keys.slice(0, limit), rest = keys.slice(limit), name = OTH(rest.length);
+      const restSet = new Set(rest);
+      const agg = mk();
+      for (const k of rest) merge(agg, (isRow ? rows : cols).get(k));
+      (isRow ? rows : cols).set(name, agg);
+      for (const [k, o] of [...cells.entries()]) {
+        const [a, b] = k.split('\u0001');
+        if (isRow ? restSet.has(a) : restSet.has(b)) {
+          const nk = isRow ? name + '\u0001' + b : a + '\u0001' + name;
+          let t = cells.get(nk); if (!t) cells.set(nk, (t = mk())); merge(t, o);
+        }
+      }
+      return keep.concat([name]);
+    };
+    rk = fold(rk, top, true);
+    // 열: 시간이면 빈 기간도 채워 순서대로, 차원이면 상위 10 + 기타
+    let ck;
+    if (cfg.c === 'y') { ck = []; for (let y = y0; y <= y1; y++) ck.push(String(y)); }
+    else if (cfg.c === 'q') { ck = []; for (let y = y0; y <= y1; y++) for (let q = 1; q <= 4; q++) { if (y === per.LY && q > Math.ceil(per.LM / 3)) break; ck.push(`${y}-Q${q}`); } }
+    else if (cfg.c === 'm') { ck = []; for (let y = y0; y <= y1; y++) for (let mo = 1; mo <= 12; mo++) { if (y === per.LY && mo > per.LM) break; ck.push(`${y}-${pad2(mo)}`); } }
+    else if (cfg.c) ck = fold(rank(cols), cfg.ctop || 8, false);
+    else ck = ['합계'];
+    const cell = (r, c) => val(cells.get(r + '\u0001' + c));
+    const rowT = (r) => val(rows.get(r)), colT = (c) => val(cols.get(c)), grand = val(tot);
+    return { rk, ck, cell, rowT, colT, grand, y0, y1, per, dropped, noAttr, skipE, totS: tot.s, rowS: (r) => (rows.get(r) || {}).s || 0, rowQP: (r) => (rows.get(r) || {}).qp || 0 };
+  }
+  const mFmt = (cfg) => {
+    if (cfg.pct) return (v) => (v == null ? '—' : SA.nf(v, 1) + '%');
+    if (cfg.m === 's') return (v) => SA.fa(v == null ? null : SA.sc(v, P), P);
+    if (cfg.m === 'q') return (v) => SA.fq(v);
+    if (cfg.m === 'asp') return (v) => (v == null ? '—' : SA.nf(Math.round(v)) + '원');
+    return (v) => (v == null ? '—' : SA.nf(v) + '곳');
+  };
+  const mUnit = (cfg) => (cfg.pct ? '%' : cfg.m === 's' ? SA.u(P).label : cfg.m === 'q' ? (cfg.qu === 'pcs' ? '개(낱개)' : cfg.qu) : cfg.m === 'asp' ? '원/' + (cfg.qu === 'pcs' ? '개' : cfg.qu) : '곳');
+  /* 색: 제품군·팀은 고정색, 그 밖은 지금 차트에 나온 순서대로 8색(겹치지 않게), 넘치거나 '기타'는 회색 */
+  const isOther = (k) => k === SA.OTHER || k === '기타' || k === '(없음)' || /^기타 \d+개$/.test(String(k));
+  const dimColor = (kind, keys) => {
+    if (kind === 'family' || kind === 'team') return SA.palette([], kind).color;
+    const cols = (dash.colors || []).slice(0, 8), map = new Map();
+    (keys || []).filter((k) => !isOther(k)).forEach((k, i) => map.set(k, cols[i] || 'var(--cds-chart-muted)'));
+    return (k) => map.get(k) || 'var(--cds-chart-muted)';
+  };
+  /** 보기 종류 자동 결정 */
+  function chartOf(cfg) {
+    if (cfg.chart && cfg.chart !== 'auto') return cfg.chart;
+    if (isTime(cfg.c)) return cfg.m === 'asp' || cfg.m === 'n' ? 'line' : cfg.c === 'm' && (cfg.y1 - cfg.y0) >= 2 ? 'line' : 'bar';
+    if (cfg.c && cfg.r) return cfg.m === 'asp' ? 'table' : 'hbar';
+    return 'hbar';
+  }
+  /** 피벗 결과를 차트·표로 그림. box: 그릴 곳, o: {table:'show'|'toggle'|'none', h} */
+  function drawPivot(box, cfg, o) {
+    o = o || {};
+    box.replaceChildren();
+    if (!A) return;
+    const pv = pivot(cfg);
+    const fmt = mFmt(cfg), unit = mUnit(cfg);
+    const kind = chartOf(cfg);
+    if (!pv.rk.length || pv.grand == null || (!pv.totS && cfg.m !== 'q')) { SA.empty(box, '선택한 조건에 해당하는 데이터가 없습니다.'); return; }
+    // 값(구성비면 %로 바꿈): 시간 열이면 열(막대) 안 비중, 그 밖엔 행 안 비중
+    const byCol = isTime(cfg.c) || !cfg.c;
+    const V = (r, c) => {
+      const v = pv.cell(r, c);
+      if (!cfg.pct || v == null) return v;
+      const t = byCol ? pv.colT(c) : pv.rowT(r);
+      return t ? (v / t) * 100 : null;
+    };
+    const sv = (v) => (v == null ? null : !cfg.pct && cfg.m === 's' ? SA.sc(v, P) : Math.round(v * 100) / 100);
+    const rCol = dimColor(cfg.r, pv.rk), cCol = dimColor(isTime(cfg.c) ? '' : cfg.c, pv.ck);
+    const rIdx = new Map(pv.rk.map((k, i) => [k, i])), cIdx = new Map(pv.ck.map((k, i) => [k, i]));
+    // 요약 문장
+    const top1 = pv.rk.filter((k) => !String(k).startsWith('기타 '))[0];
+    const sum = SA.el('p', 'an-sum');
+    const per = pv.y0 === pv.y1 ? `${pv.y0}년${pv.y0 === pv.per.LY ? `(~${pv.per.LM}월 ${pv.per.LD}일)` : ''}` : `${pv.y0}~${pv.y1}년`;
+    const gtxt = cfg.m === 's' ? `${SA.fa(SA.sc(pv.grand, P), P)} ${SA.u(P).label}` : cfg.m === 'q' ? `${SA.fq(pv.grand)} ${mUnit(Object.assign({}, cfg, { pct: '' }))}` : cfg.m === 'asp' ? `${SA.nf(Math.round(pv.grand))}원` : `${SA.nf(pv.grand)}곳`;
+    sum.append(`${per} ${cfg.r ? DIML[cfg.r] + '별 ' : ''}${ML[cfg.m]}: 전체 `);
+    sum.appendChild(SA.el('b', '', gtxt));
+    if (cfg.r && top1 != null && cfg.m !== 'asp' && pv.grand) sum.append(` · 1위 ${top1} (${SA.nf((pv.rowT(top1) / pv.grand) * 100, 1)}%)`);
+    sum.append(` · 단위 ${unit}`);
+    box.appendChild(sum);
+    if (pv.skipE && pv.noAttr > 0) box.appendChild(SA.el('p', 'an-warn', `${[cfg.r, cfg.c].filter((k) => ['shade', 'trans', 'size'].includes(k)).map((k) => DIML[k]).join('·')} 값이 없는 품목의 매출 ${SA.fa(SA.sc(pv.noAttr, P), P)} ${SA.u(P).label}은 뺐습니다.`));
+    if ((cfg.m === 'q' || cfg.m === 'asp') && pv.dropped > 0) box.appendChild(SA.el('p', 'an-warn', `수량 단위가 맞지 않는 매출 ${SA.fa(SA.sc(pv.dropped, P), P)} ${SA.u(P).label}은 빠졌습니다(${cfg.qu === 'pcs' ? 'PKG·BOX·SET 등 개수를 모르는 단위' : cfg.qu + ' 아닌 단위'}).`));
+    if (cfg.m === 'asp' && !cfg.f?.product && !(P.product || []).length && !(cfg.r === 'product')) box.appendChild(SA.el('p', 'an-warn', '평균단가는 같은 제품끼리 비교해야 의미가 있습니다. 왼쪽에서 제품명(필요하면 SIZE)을 고르세요.'));
+    // 차트
+    if (kind !== 'table') {
+      const ch = SA.el('div', 'sa-chart');
+      ch.style.minHeight = (o.h || 300) + 'px';
+      box.appendChild(ch);
+      const tf = cfg.pct ? (v) => SA.nf(v) + '%' : cfg.m === 's' ? (P.unit === 'w' ? SA.tick : (v) => SA.nf(v)) : SA.tick;
+      const vf = (v) => (v == null ? '—' : cfg.pct ? SA.nf(v, 1) + '%' : cfg.m === 's' ? `${SA.fa(v, P)} ${SA.u(P).label}` : cfg.m === 'asp' ? SA.nf(v) + '원' : cfg.m === 'n' ? SA.nf(v) + '곳' : SA.fq(v));
+      if (kind === 'scatter') {
+        const data = pv.rk.filter((k) => !String(k).startsWith('기타 ')).map((k) => ({ name: k, asp: pv.rowQP(k) ? Math.round(pv.rowS(k) / pv.rowQP(k)) : null, sales: SA.sc(pv.rowS(k), P), qty: Math.round(pv.rowQP(k) * 100) / 100 })).filter((d) => d.asp != null && d.sales > 0);
+        SA.scatter(ch, { rows: data, x: 'asp', y: 'sales', r: 'qty', label: 'name', h: o.h || 380, xTitle: `평균단가(원/${cfg.qu === 'pcs' ? '개' : cfg.qu}) →`, tickX: SA.tick, tickY: tf,
+          color: cfg.r === 'family' || cfg.r === 'team' ? (d) => rCol(d.name) : null, labelTop: 8, emptyMsg: '평균단가를 낼 유상 판매가 없습니다.',
+          tipRows: (d) => [{ k: '평균단가', v: SA.nf(d.asp) + '원' }, { k: '매출', v: `${SA.fa(d.sales, P)} ${SA.u(P).label}` }, { k: '유상수량', v: SA.fq(d.qty) }] });
+      } else if (kind === 'hbar') {
+        const segKeys = cfg.c && !isTime(cfg.c) ? pv.ck : null;
+        const data = pv.rk.map((r) => {
+          const d = { name: r, val: sv(cfg.pct && segKeys ? 100 : cfg.pct ? V(r, '합계') : pv.rowT(r)) };
+          if (cfg.pct && !segKeys) d.val = sv(pv.grand ? (pv.rowT(r) / pv.grand) * 100 : null);
+          if (segKeys) { d.mix = {}; for (const c of segKeys) { const v = V(r, c); if (v) d.mix[c] = sv(v); } }
+          return d;
+        });
+        // 100% 막대는 길이가 다 같으니 옆에 그 행의 실제 규모(금액·수량)를 적는다
+        const base = mFmt(Object.assign({}, cfg, { pct: '' }));
+        const bu = cfg.m === 's' ? ' ' + SA.u(P).label : cfg.m === 'q' ? (cfg.qu === 'pcs' || !cfg.qu ? '개' : cfg.qu) : '';
+        const pctMix = cfg.pct && segKeys;
+        if (pctMix) data.forEach((d) => { d.tot = pv.rowT(d.name); });
+        SA.hbars(ch, { rows: data, label: 'name', value: pctMix ? 'tot' : 'val', fmt: pctMix ? (v) => base(v) + bu : vf, keys: segKeys, mix: segKeys ? 'mix' : null,
+          color: segKeys ? (k) => cCol(k) : null, barColor: (d) => (cfg.r === 'family' || cfg.r === 'team' ? rCol(d.name) : (dash.colors || [])[0]),
+          mixFmt: vf, tipRows: segKeys ? (d) => [{ k: '합계', v: base(pv.rowT(d.name)) + bu, strong: true }] : null, aria: `${DIML[cfg.r] || ''} ${ML[cfg.m]} 가로 막대` });
+      } else {
+        // 세로 막대·선: x = 열(없으면 행), 계열 = 행
+        const xs = cfg.c ? pv.ck : pv.rk, keys = cfg.c ? pv.rk : ['값'];
+        const data = xs.map((c) => { const d = { x: c }; if (cfg.c) for (const r of pv.rk) { const v = V(r, c); if (v != null) d[r] = sv(v); } else d['값'] = sv(cfg.pct ? (pv.grand ? (pv.rowT(c) / pv.grand) * 100 : null) : pv.rowT(c)); return d; });
+        const col = cfg.c ? (k) => rCol(k, rIdx.get(k)) : () => (dash.colors || [])[0];
+        const xl = cfg.c === 'm' ? (v) => (v.endsWith('-01') ? v.slice(0, 4) : v.slice(5) + '월') : cfg.c === 'q' ? (v) => (v.endsWith('Q1') ? v.slice(0, 4) : v.slice(5)) : null;
+        const xTick = cfg.c === 'm' && xs.length > 24 ? (d) => d.x.endsWith('-01') : null;
+        if (kind === 'line') SA.lines(ch, { rows: data, x: 'x', keys, color: col, fmt: vf, tickFmt: tf, h: o.h || 300, zero: cfg.m !== 'asp', xl, xTick, aria: '선 차트' });
+        else SA.bars(ch, { rows: data, x: 'x', keys, color: col, fmt: vf, tickFmt: tf, h: o.h || 300, total: !cfg.pct && cfg.m !== 'asp' && cfg.m !== 'n', xl, xTick, aria: '세로 막대 차트' });
+      }
+    }
+    // 표
+    if (o.table === 'none') return;
+    const wrap = SA.el('div', 'sa-tw');
+    const tbl = SA.el('table', 'sa-t');
+    wrap.appendChild(tbl);
+    const trow = cfg.c ? pv.ck : ['합계'];
+    let mx = 0;
+    for (const r of pv.rk) for (const c of trow) { const v = cfg.c ? V(r, c) : null; if (v != null && v > mx) mx = v; }
+    const heat = (v) => (cfg.c && trow.length > 1 && v != null && mx > 0 ? `rgba(47,109,181,${(0.04 + 0.32 * (v / mx)).toFixed(3)})` : '');
+    const showTot = !cfg.pct || !byCol;
+    const cols = [{ key: '_r', label: cfg.r ? DIML[cfg.r] : '' }].concat(cfg.c ? trow.map((c) => ({ key: c, label: isTime(cfg.c) ? c : c, num: true, fmt: (v) => (v == null ? '' : fmt(v)), bg: (v) => heat(v) })) : [])
+      .concat(cfg.pct && !byCol ? [] : [{ key: '_t', label: cfg.c ? '합계' : ML[cfg.m] + ' (' + unit + ')', num: true, fmt: (v) => (v == null ? '' : mFmt(Object.assign({}, cfg, { pct: '' }))(v)) }])
+      .concat(cfg.m === 's' || cfg.m === 'q' ? [{ key: '_p', label: '비중', num: true, fmt: (v) => (v == null ? '' : SA.nf(v, 1) + '%') }] : []);
+    const trs = pv.rk.map((r) => { const d = { _r: r, _t: pv.rowT(r), _p: pv.grand ? (pv.rowT(r) / pv.grand) * 100 : null }; for (const c of trow) d[c] = V(r, c); return d; });
+    if (showTot && cfg.r) { const d = { _r: '합계', _t: pv.grand, _p: pv.grand ? 100 : null, tot: true }; for (const c of trow) d[c] = cfg.pct ? 100 : pv.colT(c); trs.push(d); }
+    SA.table(tbl, { cols, rows: trs, rowCls: (r) => (r.tot ? 'tot' : '') });
+    if (o.table === 'toggle') {
+      const id = 'an-tw-' + Math.random().toString(36).slice(2, 8);
+      wrap.id = id; wrap.hidden = true;
+      const tt = SA.el('div', 'sa-tt');
+      const b = SA.el('button', 'sa-tog sa-tbtn');
+      b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id);
+      b.append(SA.el('span', 'o', '표 보기'), SA.el('span', 'c', '표 접기'));
+      tt.appendChild(b);
+      box.appendChild(tt);
+    }
+    box.appendChild(wrap);
+    box._pv = { pv, cfg, trs, cols, V };
+  }
+  /** 표 CSV */
+  function csvOf(box) {
+    const x = box._pv; if (!x) return '';
+    const q = (s) => { s = s == null ? '' : String(s); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const lines = [x.cols.map((c) => q(c.label)).join(',')];
+    for (const r of x.trs) lines.push(x.cols.map((c) => { const v = r[c.key]; return q(typeof v === 'number' ? (c.key === '_r' ? v : Math.round((x.cfg.m === 's' && !x.cfg.pct && c.key !== '_p' ? SA.sc(v, P) : v) * 100) / 100) : v); }).join(','));
+    return '\ufeff' + lines.join('\r\n');
+  }
+
+  /* ---------- 템플릿 카드(직접 만들기 엔진으로 그림) ---------- */
+  const CARDS = {
+    'cards-prodx': [
+      { id: 'px-form', title: '형태(블록·디스크·잉곳)별 연도 매출', cfg: { m: 's', r: 'form', c: 'y', y0: 'first', y1: 'last', chart: 'bar', top: 0 }, mt: true },
+      { id: 'px-fam-q', title: '라인업(제품군)별 연도 수량', cfg: { m: 'q', qu: 'pcs', r: 'family', c: 'y', y0: 'first', y1: 'last', chart: 'bar', top: 0 }, mt: true },
+      { id: 'px-fam-form', title: '라인업 × 형태 구성 (선택 연도)', cfg: { m: 's', r: 'family', c: 'form', y0: 'sel', y1: 'sel', chart: 'hbar', top: 0, pct: '1' }, mt: true },
+    ],
+    'cards-aspx': [
+      { id: 'ax-cust', title: '거래처별 평균단가와 매출 (선택 연도)', cfg: { m: 'asp', qu: '5개입', r: 'custn', c: '', y0: 'sel', y1: 'sel', chart: 'scatter', top: 40, f: { product: ['Rosetta SP'], size: ['R10'] } }, pick: true, h: 380 },
+    ],
+    'cards-pref': [
+      { id: 'pf-trans', title: '권역별 투광도 (LT·MT·HT·HT+·MO·LO)', cfg: { m: 'q', qu: 'pcs', r: 'region', c: 'trans', y0: 'sel', y1: 'sel', chart: 'hbar', pct: '1', top: 0, skipEmpty: true, f: { type: ['제품·상품'], trans: ['LT', 'MT', 'HT', 'HT+', 'MO', 'LO'] } }, mt: true },
+      { id: 'pf-shade', title: '권역별 쉐이드 (상위 8 + 기타)', cfg: { m: 'q', qu: 'pcs', r: 'region', c: 'shade', y0: 'sel', y1: 'sel', chart: 'hbar', pct: '1', top: 0, skipEmpty: true, f: { type: ['제품·상품'] } }, mt: true },
+      { id: 'pf-size', title: '권역별 SIZE (블록·디스크·잉곳, 상위 8 + 기타)', cfg: { m: 'q', qu: 'pcs', r: 'region', c: 'size', y0: 'sel', y1: 'sel', chart: 'hbar', pct: '1', top: 0, skipEmpty: true, f: { type: ['제품·상품'], form: ['블록', '디스크', '잉곳'] } }, mt: true },
+      { id: 'pf-form', title: '권역별 형태(블록·디스크·잉곳)', cfg: { m: 's', r: 'region', c: 'form', y0: 'sel', y1: 'sel', chart: 'hbar', pct: '1', top: 0, f: { type: ['제품·상품'] } }, mt: true },
+    ],
+  };
+  const cardState = {}; // 카드별 측정값·제품 선택
+  function resolveCfg(cfg) {
+    const per = SA.per(P, [A.info]);
+    const r = Object.assign({}, cfg);
+    const yy = (v) => (v === 'sel' ? per.Y : v === 'first' ? per.FY : v === 'last' ? per.LY : +v);
+    r.y0 = yy(cfg.y0); r.y1 = yy(cfg.y1);
+    return r;
+  }
+  function cardsDraw(name) {
+    return {
+      mount: (el) => {
+        const st = { boxes: {} };
+        for (const c of CARDS[name]) {
+          const card = SA.el('div', 'an-card'); card.id = c.id;
+          const h = SA.el('div', 'an-card-h');
+          h.appendChild(SA.el('h3', '', c.title));
+          const tools = SA.el('div', 'sa-row'); tools.style.paddingBottom = '0';
+          if (c.mt) {
+            const seg = SA.el('div', 'sa-seg sm'); seg.dataset.card = c.id;
+            [['s', '금액'], ['q', '수량']].forEach(([v, l]) => { const b = SA.el('button', '', l); b.type = 'button'; b.dataset.cm = v; seg.appendChild(b); });
+            tools.appendChild(seg);
+          }
+          if (c.pick) {
+            const sel = SA.el('select', 'dash-select'); sel.dataset.cardProd = c.id; sel.setAttribute('aria-label', '제품·SIZE·단위');
+            tools.appendChild(sel);
+          }
+          const ob = SA.el('button', 'sa-btn', '직접 만들기에서 열기'); ob.type = 'button'; ob.dataset.openCard = c.id;
+          tools.appendChild(ob);
+          h.appendChild(tools);
+          card.appendChild(h);
+          const out = SA.el('div', 'an-out'); card.appendChild(out);
+          st.boxes[c.id] = out;
+          el.appendChild(card);
+        }
+        return st;
+      },
+      update: (el, st) => {
+        if (!A) return;
+        for (const c of CARDS[name]) {
+          const cs = cardState[c.id] || (cardState[c.id] = {});
+          const cfg = cardCfg(c);
+          $$(`[data-card="${c.id}"] [data-cm]`, el).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cm === cfg.m)));
+          if (c.pick) fillPick(el.querySelector(`[data-card-prod="${c.id}"]`), cs, cfg);
+          drawPivot(st.boxes[c.id], resolveCfg(cfg), { table: 'toggle', h: c.h || (cfg.chart === 'hbar' ? 0 : 260) });
+        }
+      },
+    };
+  }
+  function cardCfg(c) {
+    const cs = cardState[c.id] || {};
+    const cfg = Object.assign({}, c.cfg, cs.m ? { m: cs.m } : {});
+    if (c.pick && cs.prod) { const [pr, sz, un] = cs.prod.split('|'); cfg.f = Object.assign({}, cfg.f, { product: [pr], size: sz ? [sz] : [] }); cfg.qu = un; }
+    return cfg;
+  }
+  /* 평균단가 카드: 판매 많은 제품·SIZE·단위 조합 상위 30 */
+  let pickOpts = null;
+  function fillPick(sel, cs, cfg) {
+    if (!pickOpts) {
+      const { I } = SA.dims(A.C, A.I);
+      const t = new Map();
+      for (const r of A.rows) { const it = I[r.i]; if (it.type !== '제품·상품' || !r.qp || !it.size) continue; const k = `${it.product}|${it.size}|${r.u}`; t.set(k, (t.get(k) || 0) + r.s); }
+      pickOpts = [...t.entries()].sort((a, b) => b[1] - a[1]).slice(0, 30).map((e) => e[0]);
+    }
+    if (sel.options.length !== pickOpts.length) sel.replaceChildren(...pickOpts.map((k) => new Option(k.split('|').join(' · '), k)));
+    sel.value = cs.prod || `${cfg.f.product[0]}|${cfg.f.size[0] || ''}|${cfg.qu}`;
+  }
+  dash.draw('cards-prodx', cardsDraw('cards-prodx'));
+  dash.draw('cards-aspx', cardsDraw('cards-aspx'));
+  dash.draw('cards-pref', cardsDraw('cards-pref'));
+
+  /* ---------- 직접 만들기 화면 ---------- */
+  function saveB() { try { localStorage.setItem(KEY('b'), JSON.stringify(B)); } catch (e) { /* 무시 */ } }
+  function setB(patch) { Object.assign(B, patch); saveB(); render(); }
+  dash.draw('build-out', (el) => {
+    if (!A) return;
+    for (const s of $$('#an-builder [data-b]', pane)) {
+      if (s.dataset.draw) continue;
+      s.value = String(B[s.dataset.b] == null ? '' : B[s.dataset.b]);
+    }
+    $$('#an-builder [data-only]', pane).forEach((x) => { x.hidden = !x.dataset.only.split(' ').includes(B.m) && B.chart !== 'scatter'; });
+    drawPivot(el, B, { table: 'show', h: chartOf(B) === 'scatter' ? 420 : 320 });
+  });
+  const opt = (v, l) => new Option(l, v);
+  dash.draw('b-r', (el) => { if (!B) return; el.replaceChildren(opt('', '(없음 · 전체 합계)'), ...DIMS.map(([k, l]) => opt(k, l))); el.value = B.r; });
+  dash.draw('b-c', (el) => { if (!B) return; el.replaceChildren(opt('', '(나누지 않음)'), ...TIMES.map(([k, l]) => opt(k, '시간 · ' + l)), ...DIMS.filter(([k]) => k !== B.r).map(([k, l]) => opt(k, l))); el.value = B.c; });
+  const yearsOpts = (el, v) => { if (!A) return; const per = SA.per(P, [A.info]); const ys = []; for (let y = per.LY; y >= per.FY; y--) ys.push(opt(String(y), String(y))); el.replaceChildren(...ys); el.value = String(v); };
+  dash.draw('b-y0', (el) => { if (B) yearsOpts(el, B.y0); });
+  dash.draw('b-y1', (el) => { if (B) yearsOpts(el, B.y1); });
+  dash.draw('b-qu', (el) => {
+    if (!A || !B) return;
+    if (!el.options.length) {
+      const t = new Map(); for (const r of A.rows) if (r.u) t.set(r.u, (t.get(r.u) || 0) + r.s);
+      el.replaceChildren(opt('pcs', '낱개 환산 (n개입=n, EA=1)'), ...[...t.entries()].sort((a, b) => b[1] - a[1]).map(([u]) => opt(u, u + '만')));
+    }
+    el.value = B.qu;
+  });
+
+  /* ---------- 저장한 보기 ---------- */
+  const views = () => { try { return JSON.parse(localStorage.getItem(KEY('views')) || '[]'); } catch (e) { return []; } };
+  const putViews = (v) => { try { localStorage.setItem(KEY('views'), JSON.stringify(v)); } catch (e) { HUB.toast('브라우저에 저장하지 못했습니다.', 'bad'); } };
+  let activeView = '';
+  dash.draw('saved', (el) => {
+    el.replaceChildren();
+    for (const v of views()) {
+      const w = SA.el('span', 'an-saved' + (activeView === v.name && mode === 'build' ? ' on' : ''));
+      const b = SA.el('button', '', '★ ' + v.name); b.type = 'button'; b.dataset.anView = v.name; b.title = '저장한 보기 열기';
+      const x = SA.el('button', 'x', '×'); x.type = 'button'; x.dataset.anDel = v.name; x.title = '이 보기 지우기'; x.setAttribute('aria-label', v.name + ' 지우기');
+      w.append(b, x);
+      el.appendChild(w);
+    }
+  });
+  const FILTER_KEYS = ['year', 'seg', 'region', 'country', 'team', 'cust', 'family', 'form', 'product', 'size', 'shade', 'trans', 'type'];
+
+  /* ---------- 템플릿 전환 ---------- */
+  let mode = 'ov';
+  function setMode(m) {
+    mode = m;
+    try { localStorage.setItem(KEY('mode'), m); } catch (e) { /* 무시 */ }
+    $$('.an-mode', pane).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tpl === m)));
+    $$('.sa-sec[data-tpl]', pane).forEach((s) => { s.hidden = !s.dataset.tpl.split(' ').includes(m); });
+    $$('#takeaway', pane).forEach((t) => { t.hidden = m === 'build' || m === 'pref' || m === 'asp'; });
+    render();
+  }
+
+  /* ================= 원본 draw.js ================= */
+  const P0 = () => dash.params();
+  const ok = (id) => dash.data(id).status === 'ok';
+  const D = (id) => dash.data(id).data;
+  const per = () => (ok('info') ? SA.per(P0(), D('info')) : null);
+  const LBL = { family: '제품군', form: '형태', brand: '브랜드', region: '권역', team: '팀', seg: '국내/해외', product: '제품명' };
+  function wire() {
+    const narrow = () => !!(window.matchMedia && window.matchMedia('(max-width: 860px)').matches);
+    const sideShown = () => { const s = document.getElementById('an-filters'); return !!s && getComputedStyle(s).display !== 'none'; };
+    const syncSide = () => { const on = sideShown(); $$('#sa-root [aria-controls="an-filters"]').forEach((b) => b.setAttribute('aria-expanded', String(on))); };
+    try { if (localStorage.getItem('sa-side') === 'off') $$('#sa-layout').forEach((l) => l.classList.add('side-off')); } catch (e) { /* 기본 열림 */ }
+    const toggleSide = () => {
+      const show = !sideShown(), nar = narrow();
+      $$('#sa-layout').forEach((l) => {
+        if (nar) l.classList.toggle('side-on', show);
+        else { l.classList.toggle('side-off', !show); try { localStorage.setItem('sa-side', show ? 'on' : 'off'); } catch (e) { /* 무시 */ } }
+      });
+      syncSide();
+      if (nar && show) { const s = document.getElementById('an-filters'); if (s) s.scrollIntoView({ block: 'start' }); }
+      render();
+    };
+    const closeAll = () => { $$('#sa-root .ms-p').forEach((x) => { x.hidden = true; }); $$('#sa-root .ms-b').forEach((x) => x.setAttribute('aria-expanded', 'false')); };
+    document.addEventListener('click', (e) => {
+      const root = e.target.closest && e.target.closest('#sa-root');
+      if (!root) return;
+      if (e.target.closest('[aria-controls="an-filters"]')) { toggleSide(); return; }
+      const more = e.target.closest('#sa-more');
+      if (more) { const box = document.getElementById('f-more'); box.hidden = !box.hidden; more.setAttribute('aria-expanded', String(!box.hidden)); render(); return; }
+      const tg = e.target.closest('.sa-tog');
+      if (tg) {
+        const box = document.getElementById(tg.getAttribute('aria-controls'));
+        if (box) { box.hidden = !box.hidden; tg.setAttribute('aria-expanded', String(!box.hidden)); if (!box.hidden) renderIn(box); }
+        return;
+      }
+      const md = e.target.closest('.an-mode[data-tpl]');
+      if (md) { activeView = ''; setMode(md.dataset.tpl); return; }
+      const cm = e.target.closest('[data-card] [data-cm]');
+      if (cm) { const id = cm.parentElement.dataset.card; (cardState[id] || (cardState[id] = {})).m = cm.dataset.cm; render(); return; }
+      const oc = e.target.closest('[data-open-card]');
+      if (oc) {
+        const c = Object.values(CARDS).flat().find((x) => x.id === oc.dataset.openCard);
+        if (c) {
+          const cfg = resolveCfg(cardCfg(c));
+          if (cfg.f) { const patch = {}; for (const k in cfg.f) patch[k] = cfg.f[k]; delete cfg.f; Object.assign(P, patch); memo = {}; }
+          B = Object.assign(BDEF(), cfg); delete B.skipEmpty; saveB(); activeView = '';
+          setMode('build');
+          document.getElementById('s-build').scrollIntoView({ block: 'start' });
+        }
+        return;
+      }
+      const vw = e.target.closest('[data-an-view]');
+      if (vw) {
+        const v = views().find((x) => x.name === vw.dataset.anView);
+        if (v) { B = Object.assign(BDEF(), v.cfg); saveB(); activeView = v.name; const patch = {}; FILTER_KEYS.forEach((k) => { if (k in v.p) patch[k] = v.p[k]; }); setMode('build'); dash.setParams(patch); }
+        return;
+      }
+      const dv = e.target.closest('[data-an-del]');
+      if (dv) {
+        const name = dv.dataset.anDel;
+        HUB.ask({ title: '보기 지우기', body: `'${name}' 보기를 이 브라우저에서 지웁니다.`, ok: '지우기' }).then((yes) => { if (yes) { putViews(views().filter((x) => x.name !== name)); if (activeView === name) activeView = ''; render(); } });
+        return;
+      }
+      if (e.target.closest('#an-save')) {
+        const inp = document.getElementById('an-name'), name = (inp.value || '').trim();
+        if (!name) { HUB.toast('보기 이름을 적어 주세요.'); inp.focus(); return; }
+        const p = {}; FILTER_KEYS.forEach((k) => { p[k] = P[k]; });
+        const list = views().filter((x) => x.name !== name);
+        list.push({ name, cfg: Object.assign({}, B), p });
+        putViews(list); activeView = name; inp.value = '';
+        HUB.toast(`'${name}' 저장 · 위쪽 ★ 단추로 다시 엽니다(이 브라우저에만 저장).`);
+        render();
+        return;
+      }
+      if (e.target.closest('#an-csv')) {
+        const box = pane.querySelector('[data-draw="build-out"]');
+        const csv = csvOf(box);
+        if (!csv) return;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        a.download = `매출 분석 - ${activeView || (B.r ? DIML[B.r] + '별 ' : '') + ML[B.m]} - ${A.info.latest}.csv`;
+        document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        return;
+      }
+      if (e.target.closest('#an-breset')) { B = BDEF(); saveB(); activeView = ''; render(); return; }
+      const b = e.target.closest('.sa-seg[data-p] [data-v]');
+      if (b) { dash.setParams({ [b.closest('.sa-seg').dataset.p]: b.dataset.v }); return; }
+      const mb = e.target.closest('.ms-b');
+      if (mb) {
+        const pop = mb.closest('.ms').querySelector('.ms-p');
+        const open = pop.hidden;
+        closeAll();
+        pop.hidden = !open;
+        mb.setAttribute('aria-expanded', String(open));
+        if (open) { renderIn(pop); const q = pop.querySelector('.ms-q'); if (q) q.focus(); }
+        return;
+      }
+      const mc = e.target.closest('.ms-c');
+      if (mc) { dash.setParams({ [mc.closest('.ms').dataset.k]: [] }); return; }
+      if (!e.target.closest('.ms-p')) closeAll();
+      if (e.target.closest('#sa-reset')) { dash.resetParams(); return; }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+    document.addEventListener('change', (e) => {
+      const t = e.target;
+      if (!t.closest || !t.closest('#sa-root')) return;
+      if (t.matches('select[data-b]')) {
+        const k = t.dataset.b, v = t.value;
+        const patch = { [k]: k === 'y0' || k === 'y1' || k === 'top' ? Number(v) : v };
+        if (k === 'r' && v && v === B.c) patch.c = '';
+        if (k === 'm' && (v === 'q' || v === 'asp') && B.chart === 'scatter') patch.chart = 'auto';
+        activeView = '';
+        setB(patch);
+        return;
+      }
+      if (t.matches('select[data-card-prod]')) { (cardState[t.dataset.cardProd] || (cardState[t.dataset.cardProd] = {})).prod = t.value; render(); return; }
+      if (t.matches('select[data-p]')) {
+        const k = t.dataset.p;
+        if (k === 'year') dash.setParams({ year: Number(t.value) });
+        else if (k === 'ap') dash.setParams({ ap: t.value, as: '', au: '' });
+        else if (k === 'as') dash.setParams({ as: t.value, au: '' });
+        else if (k === 'sp') dash.setParams({ sp: t.value, ss: '', su: '' });
+        else if (k === 'ss') dash.setParams({ ss: t.value, su: '' });
+        else dash.setParams({ [k]: t.value });
+        return;
+      }
+      if (t.matches('.ms-o input[type=checkbox]')) {
+        const ms = t.closest('.ms'), k = ms.dataset.k;
+        const vals = $$('.ms-o input[type=checkbox]', ms).filter((x) => x.checked).map((x) => (k === 'cust' ? Number(x.value) : x.value));
+        dash.setParams({ [k]: vals });
+      }
+    });
+    const applySearch = (ms) => {
+      const q = (ms.querySelector('.ms-q') || {}).value;
+      const s = (q || '').trim().toLowerCase();
+      $$('.ms-o label', ms).forEach((l) => { l.hidden = !!s && !l.textContent.toLowerCase().includes(s); });
+    };
+    wire.applySearch = applySearch;
+    document.addEventListener('input', (e) => {
+      const t = e.target;
+      if (t.matches && t.matches('#sa-root .ms-q')) applySearch(t.closest('.ms'));
+      if (t.id === 'cust-q') renderIn(document.getElementById('tw-cust'));
+    });
+    let rz = 0;
+    window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (pane && !pane.hidden) render(); }, 200); });
+    dash.onData(() => {
+      const p = P0();
+      $$('#sa-root .sa-seg[data-p]').forEach((g) => { const v = String(p[g.dataset.p] == null ? '' : p[g.dataset.p]); $$('[data-v]', g).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v))); });
+      $$('#sa-root select[data-p]').forEach((s) => { if (!s.hasAttribute('data-draw') && document.activeElement !== s) s.value = String(p[s.dataset.p] == null ? '' : p[s.dataset.p]); });
+      const k = dash.data('kpi');
+      const noPrev = k.status === 'ok' && !!k.data[0] && k.data[0].yoy == null;
+      $$('#takeaway .tk-a').forEach((x) => { x.hidden = noPrev; });
+      $$('#takeaway .tk-b').forEach((x) => { x.hidden = !noPrev; });
+      syncSide();
+    });
+  }
+
+  /* ---------- 머리말·KPI ---------- */
+  const one = (name, src, f) => dash.draw(name, (el) => {
+    const d = dash.data(src);
+    if (d.status !== 'ok' || !d.data || !d.data.length) { if (d.status !== 'loading') el.classList.remove('dash-skeleton'); el.textContent = '—'; return; }
+    el.classList.remove('dash-skeleton');
+    f(el, d.data[0], P0());
+  });
+  const txt = (f) => (el, r, p) => { el.textContent = f(r, p); };
+  const updn = (el, v) => { el.classList.toggle('up', v > 0); el.classList.toggle('down', v < 0); };
+  one('hd-latest', 'info', txt((r) => r.latest));
+  one('k-sales', 'kpi', txt((r, p) => SA.fa(r.sales, p)));
+  one('k-prev', 'kpi', txt((r, p) => SA.fa(r.prev, p)));
+  one('k-qty', 'kpi', txt((r) => SA.nf(r.qty)));
+  one('k-cust', 'kpi', txt((r) => SA.nf(r.customers)));
+  one('k-ctry', 'kpi', txt((r) => SA.nf(r.countries)));
+  one('tk-sales', 'kpi', txt((r, p) => SA.fa(r.sales, p)));
+  one('tk-sales2', 'kpi', txt((r, p) => SA.fa(r.sales, p)));
+  one('k-yoy', 'kpi', (el, r) => { el.textContent = SA.fp(r.yoy); updn(el, r.yoy); });
+  one('tk-yoy', 'kpi', (el, r) => { el.textContent = r.yoy ? SA.nf(Math.abs(r.yoy), 1) + '%' : ''; updn(el, r.yoy); });
+  one('tk-dir', 'kpi', txt((r) => (r.yoy > 0 ? '늘었습니다' : r.yoy < 0 ? '줄었습니다' : '변동이 없습니다')));
+  const plain = (name, f) => dash.draw(name, (el) => { el.classList.remove('dash-skeleton'); const q = per(); el.textContent = q ? f(P0(), q) : '—'; });
+  const unitD = (name) => dash.draw(name, (el) => { el.textContent = SA.u(P0()).label; });
+  ['k-unit', 'k-unit2', 'tk-unit', 'tk-unit2'].forEach(unitD);
+  plain('k-period', (p, q) => q.label);
+  plain('k-prevl', (p, q) => q.prevLabel);
+  plain('tk-period', (p, q) => q.label);
+  plain('tk-period2', (p, q) => q.label);
+  plain('year-note', (p, q) => (q.partial ? `1월 1일~${q.LM}월 ${q.LD}일 누계 (데이터 최종일)` : '1~12월 연간'));
+  plain('yr-note', (p, q) => `${q.LY}년은 ${q.LM}월 ${q.LD}일까지입니다.`);
+  plain('m-note', (p, q) => (q.partial ? `${q.LM}월은 ${q.LD}일까지이고, 전년 ${q.LM}월도 ${q.LD}일까지로 맞췄습니다.` : ''));
+  dash.draw('more-n', (el) => { const n = ['size', 'shade', 'trans', 'type'].reduce((a, k) => a + ((P[k] || []).length ? 1 : 0), 0); el.textContent = n ? ` ${n}개 적용` : ''; });
+
+  /* ---------- 필터 선택지 ---------- */
+  const dimsReady = () => ok('customers') && ok('items');
+  const ord = (kind) => (ok('sales') && dimsReady() ? SA.order(D('sales'), D('customers'), D('items'), kind) : []);
+  const byOrder = (vals, kind) => { const o = ord(kind), idx = new Map(o.map((k, i) => [k, i])); return vals.sort((a, b) => (idx.has(a) ? idx.get(a) : 1e9) - (idx.has(b) ? idx.get(b) : 1e9) || String(a).localeCompare(String(b))); };
+  const custOk = (p, c, skip) => {
+    if (!SA.segOk(p, c.seg)) return false;
+    for (const k of ['region', 'country', 'team']) {
+      if (k === skip || (skip === 'region' && k === 'country')) continue;
+      if ((p[k] || []).length && !p[k].includes(c[k])) return false;
+    }
+    return true;
+  };
+  const itemOk = (p, it, upto) => {
+    const order = ['family', 'form', 'product', 'size', 'shade', 'trans'];
+    for (const k of order.slice(0, order.indexOf(upto))) if ((p[k] || []).length && !p[k].includes(it[k])) return false;
+    return true;
+  };
+  const uniq = (arr) => [...new Set(arr)];
+  const OPT = {
+    region: (p) => byOrder(uniq(D('customers').filter((c) => custOk(p, c, 'region')).map((c) => c.region || '미지정')), 'region').map((v) => ({ v, l: v })),
+    country: (p) => byOrder(uniq(D('customers').filter((c) => custOk(p, c, 'country')).map((c) => c.country || '미지정')), 'country').map((v) => ({ v, l: v })),
+    team: (p) => byOrder(uniq(D('customers').filter((c) => custOk(p, c, 'team')).map((c) => c.team || '미확인')), 'team').map((v) => ({ v, l: v })),
+    cust: (p) => {
+      const o = ord('cust'), idx = new Map(o.map((k, i) => [k, i]));
+      return D('customers').filter((c) => custOk(p, c, null) && idx.has(c.id))
+        .sort((a, b) => idx.get(a.id) - idx.get(b.id)).map((c) => ({ v: c.id, l: `${c.name} · ${c.country}` }));
+    },
+    family: (p) => byOrder(uniq(D('items').map((i) => i.family)), 'family').map((v) => ({ v, l: v })),
+    form: (p) => byOrder(uniq(D('items').filter((i) => itemOk(p, i, 'form')).map((i) => i.form)), 'form').map((v) => ({ v, l: v })),
+    product: (p) => byOrder(uniq(D('items').filter((i) => itemOk(p, i, 'product')).map((i) => i.product)), 'product').map((v) => ({ v, l: v })),
+    size: (p) => byOrder(uniq(D('items').filter((i) => itemOk(p, i, 'size') && i.size).map((i) => i.size)), 'size').map((v) => ({ v, l: v })),
+    shade: (p) => byOrder(uniq(D('items').filter((i) => itemOk(p, i, 'shade') && i.shade).map((i) => i.shade)), 'shade').map((v) => ({ v, l: v })),
+    trans: (p) => byOrder(uniq(D('items').filter((i) => itemOk(p, i, 'trans') && i.trans).map((i) => i.trans)), 'trans').map((v) => ({ v, l: v })),
+    type: () => byOrder(uniq(D('items').map((i) => i.type)), 'type').map((v) => ({ v, l: v })),
+    ga: (p) => byOrder(uniq(D('customers').filter((c) => SA.segOk(p, c.seg)).map((c) => c.region || '미지정')), 'region').map((v) => ({ v, l: v })),
+  };
+  OPT.gb = OPT.ga;
+  const labelOf = (k, v) => { if (k === 'cust' && dimsReady()) { const c = SA.dims(D('customers'), D('items')).C[Number(v)]; return c ? c.name : String(v); } return String(v); };
+  for (const k of Object.keys(OPT)) {
+    dash.draw('mo-' + k, {
+      mount: () => ({ sig: null }),
+      update: (el, st) => {
+        if (!dimsReady()) return;
+        const p = P0();
+        const opts = OPT[k](p);
+        const sig = opts.map((o) => o.v).join('\u0001');
+        if (sig !== st.sig) {
+          st.sig = sig;
+          el.replaceChildren();
+          if (!opts.length) { el.appendChild(SA.el('p', 'sa-empty', '선택지 없음')); return; }
+          const frag = document.createDocumentFragment();
+          for (const o of opts) {
+            const lab = SA.el('label', 'ms-i');
+            const cb = document.createElement('input'); cb.type = 'checkbox'; cb.value = String(o.v);
+            lab.appendChild(cb);
+            if (k === 'family' && FAMX[o.v]) { const sw = SA.el('i'); sw.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:2px;background:${FAMX[o.v]}`; lab.appendChild(sw); }
+            if (k === 'team' && TCOL[o.v]) { const sw = SA.el('i'); sw.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:2px;background:${TCOL[o.v]}`; lab.appendChild(sw); }
+            lab.appendChild(SA.el('span', '', o.l));
+            frag.appendChild(lab);
+          }
+          el.appendChild(frag);
+          if (wire.applySearch) wire.applySearch(el.closest('.ms'));
+        }
+        const sel = new Set((p[k] || []).map(String));
+        for (const cb of el.querySelectorAll('input[type=checkbox]')) cb.checked = sel.has(cb.value);
+      },
+    });
+    dash.draw('mv-' + k, (el) => {
+      el.classList.remove('dash-skeleton');
+      const v = P0()[k] || [];
+      el.classList.toggle('on', v.length > 0);
+      if (!v.length) { el.textContent = k === 'ga' || k === 'gb' ? '선택 없음' : '전체'; return; }
+      const l = labelOf(k, v[0]);
+      el.textContent = v.length === 1 ? l : `${l} 외 ${v.length - 1}`;
+    });
+  }
+  dash.draw('sel-year', (el) => {
+    const q = per();
+    if (!q) return;
+    const ys = [];
+    for (let y = q.LY; y >= q.FY; y--) ys.push(y);
+    if (el.options.length !== ys.length) el.replaceChildren(...ys.map((y) => new Option(y === q.LY ? `${y} (최신)` : String(y), String(y))));
+    el.value = String(q.Y);
+  });
+  dash.draw('applied', (el) => {
+    el.classList.remove('dash-skeleton');
+    const p = P0(), q = per();
+    const parts = [mode === 'build' ? '직접 만들기 기간은 아래 설정' : q ? q.label : '—', '공급가액', `단위 ${SA.u(p).label}`];
+    if (p.seg) parts.push(p.seg);
+    const names = { region: '권역', country: '국가', team: '팀', cust: '거래처', family: '제품군', form: '형태', product: '제품명', size: 'SIZE', shade: '쉐이드', trans: '투광도', type: '매출유형' };
+    for (const k in names) {
+      const v = p[k] || [];
+      if (!v.length) continue;
+      const ls = v.map((x) => labelOf(k, x));
+      parts.push(`${names[k]}: ${ls.length > 3 ? ls.slice(0, 3).join(', ') + ` 외 ${ls.length - 3}` : ls.join(', ')}`);
+    }
+    el.textContent = parts.join(' · ');
+  });
+
+  /* ---------- 차트·표 도우미 ---------- */
+  const keysOf = (rows, skip, kind) => {
+    const ks = new Set();
+    for (const r of rows) for (const k in r) if (!skip.includes(k) && r[k]) ks.add(k);
+    const o = ord(kind), idx = new Map(o.map((k, i) => [k, i]));
+    return [...ks].sort((a, b) => (a === SA.OTHER) - (b === SA.OTHER) || (idx.has(a) ? idx.get(a) : 1e9) - (idx.has(b) ? idx.get(b) : 1e9));
+  };
+  const amtFmt = (p) => (v) => `${SA.fa(v, p)} ${SA.u(p).label}`;
+  const tickFmt = (p) => (p.unit === 'w' ? SA.tick : (v) => SA.nf(v));
+  const yrKeys = (row) => Object.keys(row || {}).filter((k) => /^\d{4}$/.test(k)).sort();
+  const updnCls = (k) => (r) => (r[k] > 0 ? 'up' : r[k] < 0 ? 'down' : '');
+  const curLabel = (q) => (q ? `${q.Y}년${q.partial ? ' 누계' : ''}` : '선택 연도');
+  const cmpCols = (f) => { const q = per(); return [{ key: 'cur', label: curLabel(q), num: true, fmt: f }, { key: 'prev', label: '전년 같은 기간', num: true, fmt: f }, { key: 'chg', label: '증감(%)', num: true, fmt: (v) => SA.fp(v), cls: updnCls('chg') }]; };
+  const chgSub = { sub: (d) => (d.chg == null ? '' : SA.fp(d.chg)), subCls: (d) => (d.chg > 0 ? 'up' : d.chg < 0 ? 'down' : '') };
+  const cmpTip = (f) => (d) => [{ k: curLabel(per()), v: f(d.cur) }, { k: '전년 같은 기간', v: f(d.prev) }, { k: '증감', v: SA.fp(d.chg) }];
+  const table = (name, src, build) => dash.draw(name, (el) => {
+    const d = dash.data(src);
+    if (!SA.state(el, d)) return;
+    if (!d.data.length) { el.replaceChildren(); const tb = el.createTBody(); const tr = tb.insertRow(); const td = tr.insertCell(); td.className = 'sa-empty'; td.textContent = '선택한 조건에 해당하는 데이터가 없습니다.'; return; }
+    SA.table(el, build(d.data, P0()));
+  });
+  const chart = (name, src, f) => dash.draw(name, (el) => { const d = dash.data(src); if (!SA.state(el, d)) return; f(el, d.data, P0()); });
+  const mixOpt = (rows, kind) => { const keys = keysOf(rows.map((r) => r.mix || {}), [], kind); return { keys, mix: 'mix', color: SA.palette(ord(kind), kind).color }; };
+  const hlYear = () => { const q = per(); return q ? String(q.Y) : null; };
+
+  chart('c-year', 'yearly_chart', (el, rows, p) => {
+    if (!rows.some((r) => r['합계'])) return SA.empty(el);
+    const kind = p.ys || 'family';
+    const pal = SA.palette(ord(kind), kind);
+    SA.bars(el, { rows, x: 'year', keys: keysOf(rows, ['year', '합계'], kind), color: pal.color, fmt: amtFmt(p), tickFmt: tickFmt(p), h: 300, hl: hlYear(), onX: (d) => dash.setParams({ year: Number(d.year) }), tipTitle: (d) => `${d.year}년`, aria: `연도별 ${LBL[kind]} 매출 누적 막대` });
+  });
+  table('t-year', 'yearly', (rows, p) => ({
+    cols: [{ key: 'series', label: LBL[p.ys || 'family'] }].concat(yrKeys(rows[0]).map((y) => ({ key: y, label: y, num: true, fmt: (v) => SA.fa(v, p) }))).concat([{ key: '합계', label: '합계', num: true, fmt: (v) => SA.fa(v, p) }]),
+    rows, rowCls: (r) => (r.series === '합계' ? 'tot' : ''),
+  }));
+  chart('c-month', 'monthly', (el, rows, p) => {
+    const data = rows.filter((r) => r.month !== '누계');
+    if (!data.some((r) => r['합계'] || r['전년'])) return SA.empty(el);
+    const kind = p.mser || 'family', q = per();
+    const pal = SA.palette(ord(kind), kind);
+    SA.bars(el, { rows: data, x: 'month', keys: keysOf(data, ['month', '합계', '전년', '증감'], kind), color: pal.color, fmt: amtFmt(p), tickFmt: tickFmt(p), h: 300,
+      line: { key: '전년', label: q ? `${q.Y - 1}년 같은 달` : '전년 같은 달', color: 'var(--cds-chart-reference)' }, tipTitle: (d) => (q ? `${q.Y}년 ${d.month}` : d.month), aria: '선택 연도 월별 매출 누적 막대와 전년 같은 달 합계 선' });
+  });
+  table('t-month', 'monthly', (rows, p) => {
+    const q = per(), f = (v) => SA.fa(v, p);
+    return { cols: [{ key: 'month', label: '월' }, { key: '합계', label: q ? `${q.Y}년` : '선택 연도', num: true, fmt: f }, { key: '전년', label: q ? `${q.Y - 1}년` : '전년', num: true, fmt: f }, { key: '증감', label: '증감(%)', num: true, fmt: (v) => SA.fp(v), cls: updnCls('증감') }],
+      rows, rowCls: (r) => (r.month === '누계' ? 'tot' : '') };
+  });
+  chart('c-geo-r', 'geo', (el, rows, p) => {
+    const f = (v) => SA.fa(v, p);
+    const data = rows.filter((r) => r.lvl === 1 && r.cur > 0);
+    SA.hbars(el, Object.assign({ rows: data, label: 'region', value: 'cur', fmt: f, tipRows: cmpTip(f), onClick: (d) => dash.setParams({ region: [d.region], country: [] }), aria: '권역별 매출 가로 막대, 제품군 구성' }, chgSub, mixOpt(data, 'family')));
+  });
+  chart('c-geo-c', 'geo', (el, rows, p) => {
+    const f = (v) => SA.fa(v, p);
+    const data = rows.filter((r) => r.lvl === 2 && r.cur > 0).sort((a, b) => b.cur - a.cur).slice(0, 15);
+    SA.hbars(el, Object.assign({ rows: data, label: 'country', value: 'cur', fmt: f, tipRows: cmpTip(f), onClick: (d) => dash.setParams({ country: [d.country] }), aria: '국가별 매출 상위 15 가로 막대, 제품군 구성' }, chgSub, mixOpt(data, 'family')));
+  });
+  table('t-geo', 'geo', (rows, p) => ({
+    cols: [{ key: 'region', label: '권역' }, { key: 'country', label: '국가' }].concat(cmpCols((v) => SA.fa(v, p))).concat([{ key: 'share', label: '비중(%)', num: true, fmt: (v) => (v == null ? '—' : SA.nf(v, 1)) }]),
+    rows, rowCls: (r) => (r.lvl === 0 ? 'tot' : r.lvl === 1 ? 'grp' : 'sub'),
+    onRow: (r) => { if (r.lvl === 0) dash.setParams({ region: [], country: [] }); else if (r.lvl === 1) dash.setParams({ region: [r.region], country: [] }); else dash.setParams({ country: [r.country] }); },
+  }));
+  const pickCust = (id) => { const cur = P0().cust || []; dash.setParams({ cust: cur.length === 1 && cur[0] === id ? [] : [id] }); };
+  chart('c-cust', 'custs', (el, rows, p) => {
+    const f = (v) => SA.fa(v, p);
+    const data = rows.filter((r) => r.cur > 0).slice(0, 15);
+    SA.hbars(el, Object.assign({ rows: data, label: 'customer', value: 'cur', fmt: f, tipRows: cmpTip(f), onClick: (d) => pickCust(d.id), aria: '거래처별 매출 상위 15 가로 막대, 제품군 구성' }, chgSub, mixOpt(data, 'family')));
+  });
+  table('t-cust', 'custs', (rows, p) => {
+    const q = ((document.getElementById('cust-q') || {}).value || '').trim().toLowerCase();
+    const shown = q ? rows.filter((r) => `${r.customer} ${r.country} ${r.region} ${r.team}`.toLowerCase().includes(q)) : rows;
+    const f = (v) => SA.fa(v, p);
+    return { cols: [{ key: 'customer', label: '거래처' }, { key: 'country', label: '국가' }, { key: 'region', label: '권역' }, { key: 'team', label: '팀' }].concat(['Q1', 'Q2', 'Q3', 'Q4'].map((k) => ({ key: k, label: k, num: true, fmt: f }))).concat(cmpCols(f)),
+      rows: shown, onRow: (r) => pickCust(r.id) };
+  });
+  chart('c-prod', 'products', (el, rows, p) => {
+    const f = p.pm === 'q' ? (v) => SA.fq(v) : (v) => SA.fa(v, p);
+    const data = rows.filter((r) => r.product !== '합계' && r.cur > 0).slice(0, 15);
+    SA.hbars(el, Object.assign({ rows: data, label: 'product', value: 'cur', fmt: f, tipRows: cmpTip(f), onClick: (d) => dash.setParams({ product: [d.product] }), aria: '제품별 상위 15 가로 막대, 권역 구성' }, chgSub, mixOpt(data, 'region')));
+  });
+  table('t-prod', 'products', (rows, p) => {
+    const f = p.pm === 'q' ? (v) => SA.fq(v) : (v) => SA.fa(v, p);
+    return { cols: [{ key: 'product', label: '제품명' }, { key: 'family', label: '제품군' }, { key: 'form', label: '형태' }].concat(cmpCols(f)),
+      rows, rowCls: (r) => (r.product === '합계' ? 'tot' : ''), onRow: (r) => { if (r.product !== '합계') dash.setParams({ product: [r.product] }); } };
+  });
+  const COMBO = ['Rosetta SM Block C14', 'Rosetta SP R10', 'Amber Mill Block C14', 'Amber Press R10'];
+  COMBO.forEach((cb, k) => chart('c-asp4-' + k, 'asp4', (el, rows) => {
+    const sub = rows.filter((r) => r.combo === cb);
+    const data = yrKeys(sub[0]).map((y) => { const o = { year: y }; for (const r of sub) o[r.dept] = r[y]; return o; });
+    SA.lines(el, { rows: data, x: 'year', keys: TEAMS4, color: (d) => TCOL[d], fmt: (v) => `${SA.nf(v)}원`, tickFmt: SA.tick, zero: false, h: 220, hl: hlYear(), aria: `${cb} 팀별 평균단가 연도 추이`, emptyMsg: '판매 없음' });
+  }));
+  table('t-asp4', 'asp4', (rows) => ({
+    cols: [{ key: 'combo', label: '제품·SIZE' }, { key: 'dept', label: '팀' }].concat(yrKeys(rows[0]).map((y) => ({ key: y, label: y, num: true, fmt: (v) => SA.nf(v) }))).concat([{ key: '전체 평균', label: '전체 평균', num: true, fmt: (v) => SA.nf(v) }]),
+    rows,
+  }));
+  const prodSel = (pk, sk, uk) => {
+    dash.draw('sel-' + pk, (el) => {
+      if (!dimsReady()) return;
+      const p = P0();
+      const prods = byOrder(uniq(D('items').filter((i) => i.type === '제품·상품').map((i) => i.product)), 'product');
+      if (el.options.length !== prods.length) el.replaceChildren(...prods.map((v) => new Option(v, v)));
+      el.value = p[pk];
+    });
+    dash.draw('sel-' + sk, (el) => {
+      if (!dimsReady()) return;
+      const p = P0();
+      const sizes = byOrder(uniq(D('items').filter((i) => i.product === p[pk] && i.size).map((i) => i.size)), 'size');
+      el.replaceChildren(new Option('전체', ''), ...sizes.map((v) => new Option(v, v)));
+      el.value = sizes.includes(p[sk]) ? p[sk] : '';
+    });
+    dash.draw('sel-' + uk, (el) => {
+      if (!ok('sales') || !dimsReady()) return;
+      const p = P0();
+      const { I } = SA.dims(D('customers'), D('items'));
+      const t = new Map();
+      for (const r of D('sales')) { const it = I[r.i]; if (it.product !== p[pk] || (p[sk] && it.size !== p[sk]) || !r.qp) continue; t.set(r.u, (t.get(r.u) || 0) + r.qp); }
+      const units = [...t.entries()].sort((a, b) => b[1] - a[1]).map((e) => e[0]);
+      el.replaceChildren(...units.map((v) => new Option(v, v)));
+      if (units.length && !units.includes(p[uk])) { dash.setParams({ [uk]: units[0] }); return; }
+      el.value = p[uk];
+    });
+  };
+  prodSel('ap', 'as', 'au');
+  prodSel('sp', 'ss', 'su');
+  chart('c-aspt-s', 'asp_trend', (el, rows, p) => {
+    if (!rows.some((r) => r.sales)) return SA.empty(el, '선택 연도에 선택한 제품·SIZE·단위의 판매가 없습니다.');
+    const q = per();
+    const data = rows.map((r) => ({ month: r.month, '매출': r.sales }));
+    SA.bars(el, { rows: data, x: 'month', keys: ['매출'], color: () => dash.colors[0], fmt: amtFmt(p), tickFmt: tickFmt(p), h: 220, total: false, tipTitle: (d) => `${q ? q.Y + '년 ' : ''}${d.month}`, aria: '선택 제품 월별 매출' });
+  });
+  chart('c-aspt-p', 'asp_trend', (el, rows) => {
+    const q = per();
+    const a = q ? `${q.Y}년` : '선택 연도', b = q ? `${q.Y - 1}년` : '전년';
+    const data = rows.map((r) => ({ month: r.month, [a]: r.asp, [b]: r.asp_prev }));
+    SA.lines(el, { rows: data, x: 'month', keys: [a, b], color: (k) => (k === a ? dash.colors[0] : 'var(--cds-chart-muted)'), fmt: (v) => `${SA.nf(v)}원`, tickFmt: SA.tick, zero: false, h: 220, aria: '선택 제품 월별 평균단가, 선택 연도와 전년', emptyMsg: '평균단가를 낼 유상 판매가 없습니다.' });
+  });
+  table('t-aspr', 'asp_region', (rows) => ({
+    cols: [{ key: 'region', label: '권역' }].concat(yrKeys(rows[0]).map((y) => ({ key: y, label: y, num: true, fmt: (v) => SA.nf(v) }))).concat([{ key: '전체 평균', label: '전체 평균(원)', num: true, fmt: (v) => SA.nf(v) }, { key: '유상수량', label: '유상수량', num: true, fmt: (v) => SA.fq(v) }]),
+    rows,
+  }));
+  chart('c-scatter', 'scatter', (el, rows, p) => {
+    SA.scatter(el, { rows, x: 'asp', y: 'sales', r: 'sales', label: 'country', h: 400, xTitle: '평균단가(원) →', tickX: SA.tick, tickY: tickFmt(p), aria: '국가별 평균단가와 매출 산점도', emptyMsg: '조건에 맞는 국가가 없습니다(선택 연도 공급가액 1,000만 원 이상).',
+      tipRows: (d) => [{ k: '평균단가', v: `${SA.nf(d.asp)}원` }, { k: '매출', v: amtFmt(p)(d.sales) }, { k: '유상수량', v: SA.fq(d.qty) }, { k: '권역', v: d.region }] });
+  });
+  table('t-scatter', 'scatter', (rows, p) => ({
+    cols: [{ key: 'country', label: '국가' }, { key: 'region', label: '권역' }, { key: 'sales', label: `매출(${SA.u(p).label})`, num: true, fmt: (v) => SA.fa(v, p) }, { key: 'qty', label: '유상수량', num: true, fmt: (v) => SA.fq(v) }, { key: 'asp', label: '평균단가(원)', num: true, fmt: (v) => SA.nf(v) }],
+    rows,
+  }));
+  chart('c-dealer', 'dealers', (el, rows) => {
+    const all = rows.find((r) => r.country === '전체');
+    if (!all) return SA.empty(el);
+    const pal = SA.palette(ord('region'), 'region');
+    const ys = yrKeys(all);
+    const data = ys.map((y) => { const o = { year: y }; for (const r of rows) { if (r.country === '전체' || !r[y]) continue; const k = pal.fold(r.region || '미지정'); o[k] = (o[k] || 0) + r[y]; } return o; });
+    SA.bars(el, { rows: data, x: 'year', keys: keysOf(data, ['year'], 'region'), color: pal.color, fmt: (v) => `${SA.nf(v)}곳`, tickFmt: (v) => SA.nf(v), h: 280, hl: hlYear(), onX: (d) => dash.setParams({ year: Number(d.year) }), tipTitle: (d) => `${d.year}년`, aria: '연도별 매출 발생 거래처 수, 권역별 누적 막대' });
+  });
+  table('t-dealer', 'dealers', (rows) => ({
+    cols: [{ key: 'country', label: '국가' }, { key: 'region', label: '권역' }].concat(yrKeys(rows[0]).map((y) => ({ key: y, label: y, num: true, fmt: (v) => SA.nf(v) }))).concat([{ key: '전체 기간', label: '전체 기간', num: true, fmt: (v) => SA.nf(v) }]),
+    rows, rowCls: (r) => (r.country === '전체' ? 'tot' : ''),
+  }));
+  chart('c-group', 'groups', (el, rows, p) => {
+    if (!(p.ga || []).length && !(p.gb || []).length) return SA.empty(el, '그룹 A·B에 권역을 고르세요.');
+    SA.lines(el, { rows, x: 'yq', keys: ['그룹 A', '그룹 B'], color: (k) => dash.colors[k === '그룹 A' ? 0 : 1], fmt: amtFmt(p), tickFmt: tickFmt(p), h: 300, xl: (v) => (v.endsWith('Q1') ? v.slice(0, 4) : v.slice(5)), aria: '권역 그룹 분기 매출 비교' });
+  });
+
+  /* ================= 데이터 받기 ================= */
+  async function unzip(b64) {
+    const bin = atob(b64), u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const ds = new DecompressionStream('gzip');
+    return JSON.parse(await new Response(new Blob([u8]).stream().pipeThrough(ds)).text());
+  }
+  /** 묶음 → 원본 행 모양 {ym,y,m,c,i,u,s,q,qp,cut} + 낱개 환산(f: 1개 단위당 낱개 수, pc·pcp) */
+  function build(raw, teams) {
+    const t0 = performance.now();
+    const units = raw.units, R0 = raw.R, n = R0.ym.length;
+    const fac = units.map((u) => { const m = /^(\d+)개입$/.exec(u || ''); return m ? +m[1] : u === 'EA' ? 1 : 0; });
+    const rows = new Array(n);
+    for (let k = 0; k < n; k++) {
+      const ym = R0.ym[k], f = fac[R0.u[k]];
+      rows[k] = { ym, y: Math.floor(ym / 100), m: ym % 100, c: R0.c[k], i: R0.i[k], u: units[R0.u[k]], s: R0.s[k], q: R0.q[k], qp: R0.qp[k], cut: R0.cut[k], f, pc: R0.q[k] * f, pcp: R0.qp[k] * f };
+    }
+    const C = raw.C.map((c) => ({ id: c[0], name: c[1], country: c[2], region: c[3], dept: c[4], seg: c[5] === '국내' ? '국내' : '해외', owner: c[6], team: (teams && teams[c[0]]) || (c[5] === '국내' ? '국내영업' : '미확인') }));
+    const I = raw.I.map((a, id) => ({ id, family: a[0], product: a[1], form: a[2], size: a[3], shade: a[4], trans: a[5], type: a[6], brand: a[7] }));
+    const out = { ver: raw.ver, info: raw.info, rows, C, I, ms: Math.round(performance.now() - t0) };
+    return out;
+  }
+  function load(force) {
+    if (loadingP) return loadingP;
+    const lg = document.getElementById('an-loading');
+    if (lg) { lg.hidden = false; lg.textContent = force ? 'ERP 집계를 다시 읽는 중…' : 'ERP 집계를 불러오는 중… (처음 한 번, 몇 초 걸립니다)'; }
+    const t0 = performance.now();
+    loadingP = HUB.call('apiAnalysis', HUB.token(), A && !force ? A.ver : null, force === true).then(async (res) => {
+      const t1 = performance.now();
+      if (res.same && A) { A.C.forEach((c) => { if (res.teams && res.teams[c.id]) c.team = res.teams[c.id]; }); }
+      else { const raw = await unzip(res.z); A = build(raw, res.teams); }
+      SA._d = null; SA._rc = null; SA._ord = null; memo = {}; pickOpts = null;
+      if (!B) { try { B = Object.assign(BDEF(), JSON.parse(localStorage.getItem(KEY('b')) || 'null') || {}); } catch (e) { B = BDEF(); } }
+      if (window.console) console.log(`[허브 속도] 매출 분석 받기 ${Math.round(t1 - t0)}ms · 풀기·행 만들기 ${Math.round(performance.now() - t1)}ms · ${A.rows.length.toLocaleString()}행 (${res.z ? Math.round(res.z.length / 1024) + 'KB' : '그대로'})`);
+      if (!res.teams) HUB.toast('CRM을 읽지 못해 팀 구분이 비어 있습니다(새로고침으로 다시 시도).', 'bad');
+      if (lg) lg.hidden = true;
+      const t2 = performance.now();
+      renderNow();
+      if (window.console) console.log(`[허브 속도] 매출 분석 첫 그리기 ${Math.round(performance.now() - t2)}ms`);
+    }).catch((err) => {
+      if (HUB.sessionErr(err)) return;
+      if (lg) { lg.hidden = false; lg.textContent = '불러오지 못했습니다: ' + HUB.errMsg(err); }
+      HUB.toast(HUB.errMsg(err), 'bad');
+    }).then(() => { loadingP = null; });
+    return loadingP;
+  }
+  function setTop() { const t = document.getElementById('tabs'); if (t && pane) pane.style.setProperty('--an-top', t.offsetHeight + 'px'); }
+
+  function init(el) {
+    pane = el;
+    try { const s = JSON.parse(localStorage.getItem(KEY('p')) || 'null'); if (s) P = Object.assign(PDEF(), s); } catch (e) { /* 기본값 */ }
+    wire();
+    let m0 = 'ov'; try { m0 = localStorage.getItem(KEY('mode')) || 'ov'; } catch (e) { /* 무시 */ }
+    setTop();
+    setMode(m0);
+    load(false);
+  }
+  return { pane: 'tab-analysis', init, show: () => { setTop(); render(); }, refresh: () => load(true) };
 })());
 </script>
 
