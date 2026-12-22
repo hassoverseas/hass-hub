@@ -2847,18 +2847,22 @@ HUB.register('홈', (function () {
     // 12/22: 팀이면 권역별 누계·전년 같은 기간 대비 (제품군 목록과 같은 모양)
     dash.draw('hmrlegend', function (el) {
       var d = dash.raw() || {}, sc = scope(), s = mseries(); el.replaceChildren();
-      var RG = sc !== '해외영업본부' && (((d.month_series || {}).regions || {})[sc] || []);
-      if (!s || !RG || !RG.length || !d.today) return;
+      var HQ = sc === '해외영업본부';
+      var RG = !HQ && (((d.month_series || {}).regions || {})[sc] || []);
+      if (!s || !d.today || (!HQ && (!RG || !RG.length))) return;
       var M = Number(d.today.slice(5, 7)), sum = function (a) { var t = 0; for (var i = 0; i < M; i++) t += (a[i] || 0); return t; };
-      var rows = RG.map(function (g) { return { 이름: g.권역, a: sum(g.v), b: sum(g.p || []) }; });
+      // 12/22: 본부면 팀별(같은 모양). 팀 색·짧은 이름은 차트 범례와 같게
+      var rows = HQ ? TEAMS.map(function (t) { var x = mseries(t); return x && { 이름: TSHORT[t], 색: TCOL[t], a: sum(x.map(function (v) { return v[2]; })), b: sum(x.map(function (v) { return v[0]; })) }; }).filter(Boolean)
+        : RG.map(function (g) { return { 이름: g.권역, a: sum(g.v), b: sum(g.p || []) }; });
       var ta = 0, tb = 0; for (var i = 0; i < M; i++) { ta += s[i][2] || 0; tb += s[i][0] || 0; }
       var ra = rows.reduce(function (t, x) { return t + x.a; }, 0), rb = rows.reduce(function (t, x) { return t + x.b; }, 0);
       if (ta - ra > 0.5 || tb - rb > 0.5) rows.push({ 이름: '기타', a: Math.max(0, ta - ra), b: Math.max(0, tb - rb), 기타: true });
       rows = rows.filter(function (x) { return x.a || x.b; }).sort(function (x, y) { return (x.기타 ? 1 : 0) - (y.기타 ? 1 : 0) || y.a - x.a; });
-      el.append(mk('div', 'hm-plh', '1~' + M + '월 권역별 누계 · 전년 같은 기간 대비'));
+      if (HQ) rows.sort(function (x, y) { return y.a - x.a; });
+      el.append(mk('div', 'hm-plh', '1~' + M + '월 ' + (HQ ? '팀별' : '권역별') + ' 누계 · 전년 같은 기간 대비'));
       var trs = rows.map(function (f) {
         var tr = mk('tr'), g = f.b ? Math.round((f.a - f.b) / f.b * 100) : null;
-        var n = mk('td', 'n'), sw = mk('i', 'sw'); sw.style.background = RCOL[f.이름] || '#c9c6bb'; n.append(sw, mk('span', '', f.이름));
+        var n = mk('td', 'n'), sw = mk('i', 'sw'); sw.style.background = f.색 || RCOL[f.이름] || '#c9c6bb'; n.append(sw, mk('span', '', f.이름));
         tr.append(n, mk('td', 'num', f0(f.a)), mk('td', 'num ' + (g == null ? '' : g >= 0 ? 'ok' : 'warn'), g == null ? '신규' : (g > 0 ? '+' : '') + g + '%'));
         return tr;
       });
