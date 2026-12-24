@@ -435,39 +435,11 @@
   .erp-notice { display: inline-block; margin-top: 4px; color: #a35a00; font-size: 12.5px; }
   /* CRM 등록 탭 */
   .rg { max-width: 1100px; }
-  .rg-lab { display: block; margin: 14px 0 6px; font-size: 13px; color: var(--color-fg-muted); }
-  .rg-text { width: 100%; box-sizing: border-box; font: inherit; font-size: 13px; line-height: 1.5; padding: 10px 12px; border: 1px solid var(--color-border-line); border-radius: 8px; resize: vertical; }
-  .rg-bar { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
-  .rg-count { font-size: 12px; color: var(--color-fg-muted); }
-  .rg-h { font-size: 15px; margin: 18px 0 8px; }
-  .rg-card { border: 1px solid var(--color-border-line); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; background: #fff; }
-  .rg-card.off { opacity: .55; }
-  .rg-card.done { background: #f3faf5; border-color: #cfe8d7; }
-  .rg-card.done .rg-head, .rg-card.off .rg-head { font-size: 13px; }
-  .rg-end { justify-content: flex-end; }
-  .hub-ask-list .rg-ask-text { margin-top: 4px; }
-  .rg-cardbar { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
-  .rg-ask-text { margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: #f6f6f4; color: var(--color-fg); white-space: pre-line; font-size: 13px; }
-  .rg-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .rg-badge { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: var(--color-bg-subtle, #f3f3f1); }
-  .rg-cur { font-size: 12px; color: var(--color-fg-muted); margin-left: auto; }
-  .rg-warn { margin-top: 6px; font-size: 12.5px; color: #a35a00; }
-  .rg-dup { margin-top: 4px; font-size: 12px; color: var(--color-fg-muted); }
-  .rg-err { margin: 10px 0; padding: 10px 12px; border-radius: 8px; background: #fdecec; color: #a12a2a; font-size: 13px; }
-  .rg-done { margin: 14px 0; padding: 12px 14px; border-radius: 8px; background: #eaf6ee; font-size: 13.5px; }
-  .rg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 12px; margin-top: 10px; }
-  .rg-f { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--color-fg-muted); min-width: 0; }
-  .rg-f.wide { grid-column: span 2; }
-  .rg-f input, .rg-f select, .rg-f textarea, .rg-ct input, .rg-ct select { font: inherit; font-size: 13px; color: var(--color-fg); padding: 5px 8px; border: 1px solid var(--color-border-line); border-radius: 6px; min-width: 0; box-sizing: border-box; width: 100%; }
-  .rg-stack { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .rg-f textarea { line-height: 1.45; }
-  .rg-chk { display: flex; align-items: flex-end; gap: 4px; font-size: 12.5px; }
-  .rg-cts { margin-top: 10px; }
+  .rg-ask-text { margin-top: 4px; padding: 8px 10px; border-radius: 6px; background: #f1efe8; color: var(--color-fg); white-space: pre-line; font-size: 13px; }
+  .rg-warn { margin-top: 6px; font-size: 12.5px; }
+  .rg-err { margin: 10px 0; padding: 10px 12px; font-size: 13px; }
+  .rg-done { margin: 10px 0; padding: 10px 12px; font-size: 13px; }
   .rg-sub { font-size: 12px; color: var(--color-fg-muted); margin-bottom: 4px; }
-  .rg-ct { display: grid; grid-template-columns: auto 80px 1fr 1fr 1.4fr 1fr; gap: 6px; align-items: center; margin-bottom: 4px; }
-  .rg-help { margin-top: 18px; font-size: 12.5px; color: var(--color-fg-muted); }
-  .rg-help li { margin: 3px 0; }
-  @media (max-width: 760px) { .rg-grid { grid-template-columns: 1fr 1fr; } .rg-ct { grid-template-columns: auto 1fr 1fr; } }
   /* 허브 확인 창 */
   .hub-ask { border: 0; border-radius: 12px; padding: 20px 22px 16px; width: min(440px, 92vw); box-shadow: 0 12px 40px rgba(0,0,0,.18); font: inherit; color: var(--color-fg); }
   .hub-ask::backdrop { background: rgba(20,20,20,.28); }
@@ -552,43 +524,54 @@
   .rg-only { display: none; }
   .cv-on-rg .rg-only { display: block; }
   .cv-on-rg .fu-only, .cv-on-rg #filters, .cv-on-rg .nrg { display: none !important; }
-  .rg2 { display: grid; grid-template-columns: minmax(300px, 5fr) minmax(0, 7fr); gap: 18px; align-items: start; margin-top: 6px; }
-  .rg2-left { position: sticky; top: 8px; }
-  .rg2-left .rg-text { min-height: 320px; resize: vertical; }
-  .rg2-note { margin: 4px 0 8px; line-height: 1.5; }
-  .rg2-aikey { border: 1.5px solid #8a63c4; border-radius: 4px; padding: 0 4px; background: #f6f1fb; }
-  .rg2-h { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-  .rg2-h .no { font-weight: 700; color: #5a3286; }
-  .rg2-h b { font-size: 14.5px; }
-  .rg2-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-  .rg2-top .btn { margin-left: auto; }
-  .rg2-warn { margin: 0 0 10px; padding: 8px 10px; border-radius: 8px; background: #fff6e8; }
-  .rg2-card { border: 1px solid var(--color-border-line, #e2e0d8); border-radius: var(--hp-r, 10px); background: #fff; padding: 12px 14px; margin-bottom: 12px; }
-  .rg2-card.on { border-color: #b79bdc; background: #fbf9fd; }
-  .rg2-card .rg-grid { margin-top: 4px; }
-  .rg-f.wide2 { grid-column: span 2; } .rg-f.full { grid-column: 1 / -1; }
-  .rg2-cur { grid-column: span 1; display: flex; align-items: flex-end; flex-wrap: wrap; gap: 4px; font-size: 12.5px; padding-bottom: 6px; }
-  .rg2-sub { margin-top: 6px; padding-top: 8px; border-top: 1px dashed #e2e0d8; }
-  .rg2-act { position: relative; padding: 8px 30px 8px 0; border-top: 1px dashed #e2e0d8; }
-  .rg2-act:first-of-type { border-top: 0; }
-  .rg2-x { position: absolute; right: 0; top: 10px; border: 0; background: none; color: var(--color-fg-muted); cursor: pointer; font-size: 13px; padding: 4px 6px; border-radius: 6px; }
-  .rg2-x:hover { background: #f1efe8; color: #b02a21; }
-  .rg2-ctrow { position: relative; grid-template-columns: 80px 1fr 1fr 1.4fr 1fr 28px; }
-  .rg2-ctrow .rg2-x { position: static; }
-  .rg2-ctrow input, .rg2-ctrow select { font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid #d6d3c9; border-radius: 6px; min-width: 0; }
-  .rg2-add { margin-top: 6px; }
-  .rg2-ctk { margin-bottom: 8px; align-items: center; }
-  .rg2-go { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin: 4px 0 18px; }
-  .is-ai-row input:not([type=checkbox]), .is-ai-row select, .is-ai-row textarea,
-  .is-ai { border-color: #8a63c4 !important; box-shadow: 0 0 0 1px #8a63c4 inset; background: #fbf9fd; }
-  .rg-okmsg { margin: 8px 0; padding: 8px 10px; border-radius: 8px; background: #f6f1fb; color: #5a3286; font-size: 13px; }
-  @media (max-width: 900px) { .rg2 { grid-template-columns: 1fr; } .rg2-left { position: static; } .rg2-left .rg-text { min-height: 160px; } .rg2-ctrow { grid-template-columns: 1fr 1fr; } }
+  /* 12/23 정리: 양쪽 머리·상자·버튼 줄을 맞추고, 오른쪽은 한 판에 이름 열 + 4칸 격자 */
+  .rg3 { display: grid; grid-template-columns: minmax(280px, 4fr) minmax(0, 8fr); gap: 20px; margin-top: 14px; }
+  .rg3-src, .rg3-form { display: flex; flex-direction: column; min-width: 0; }
+  .rg3-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 32px; margin-bottom: 8px; }
+  .rg3-text { flex: 1 1 auto; width: 100%; min-height: 260px; max-height: 720px; box-sizing: border-box; resize: none; font: inherit; font-size: 13px; line-height: 1.55; padding: 12px 14px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius, 10px); background: #fff; }
+  .rg3-panel { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius, 10px); background: #fff; padding: 0 16px; }
+  .rg3-warn { margin: 12px 0 0; padding: 8px 10px; border-radius: 8px; background: #fff6e8; color: #95510f; font-size: 12.5px; }
+  .rg3-sec { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 0 12px; padding: 14px 0; }
+  .rg3-sec + .rg3-sec { border-top: 1px solid var(--color-border-line); }
+  .rg3-l { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 13.5px; }
+  .rg3-link { border: 0; background: none; padding: 2px 0; font: inherit; font-size: 12.5px; color: #5a3286; cursor: pointer; }
+  .rg3-link:hover { text-decoration: underline; }
+  .rg3-link[hidden], .rg-f[hidden] { display: none; }
+  .rg3-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 12px; }
+  .rg3-g.rg3-p { grid-template-columns: 76px 1.2fr 1fr 1.7fr 1.2fr; }
+  .rg3-g > .s2 { grid-column: span 2; } .rg3-g > .s3 { grid-column: span 3; } .rg3-g > .full { grid-column: 1 / -1; }
+  .rg-f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--color-fg-muted); min-width: 0; }
+  .rg-f > span { display: flex; align-items: baseline; gap: 6px; min-width: 0; white-space: nowrap; }
+  .rg3-now { font-style: normal; color: #5a3286; min-width: 0; overflow: hidden; text-overflow: ellipsis; margin-left: auto; }
+  .rg-f input, .rg-f select, .rg-f textarea { font: inherit; font-size: 13px; color: var(--color-fg); width: 100%; min-width: 0; height: 32px; padding: 5px 8px; box-sizing: border-box; border: 1px solid #d6d3c9; border-radius: 6px; background: #fff; }
+  .rg-f textarea { height: auto; line-height: 1.5; resize: vertical; }
+  .rg3-cur { grid-column: span 2; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; align-self: end; min-height: 32px; }
+  .rg3-row { position: relative; }
+  .rg3-row + .rg3-row { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--color-border-line); }
+  .rg3-row + .rg3-row.more { margin-top: 8px; padding-top: 0; border-top: 0; }
+  .rg3-row:has(> .rg3-x) { padding-right: 28px; }
+  .rg3-x { position: absolute; right: -6px; bottom: 3px; border: 0; background: none; color: var(--color-fg-muted); cursor: pointer; font-size: 13px; padding: 4px 6px; border-radius: 6px; }
+  .rg3-x:hover { background: #f1efe8; color: #b02a21; }
+  .rg3-foot { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .rg3-foot .hp-sub { flex: 1; text-align: right; }
+  #rg-count.over { color: #b02a21; font-weight: 600; }
+  .rg-f .is-ai { border-color: #8a63c4; background: #fbf9fd; }
+  .rg-okmsg { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #f6f1fb; color: #5a3286; font-size: 13px; }
+  @media (min-width: 761px) { .rg3-row.more .rg-f > span { display: none; } }
+  @media (max-width: 900px) { .rg3 { grid-template-columns: minmax(0, 1fr); } .rg3-text { min-height: 150px; } }
+  @media (max-width: 760px) {
+    .rg3-sec { grid-template-columns: minmax(0, 1fr); gap: 8px; } .rg3-l { flex-direction: row; justify-content: space-between; align-items: center; }
+    .rg3-g, .rg3-g.rg3-p { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .rg3-g > .s3 { grid-column: 1 / -1; }
+    .rg3-row + .rg3-row.more { padding-top: 10px; border-top: 1px dashed var(--color-border-line); }
+    .rg3-cur:empty { display: none; }
+    .rg3-p > .rg-f:nth-child(4) { order: 1; grid-column: 1 / -1; }
+    .rg-f input, .rg-f select, .rg-f textarea { font-size: 16px; } .rg-f input, .rg-f select { height: 38px; }
+  }
 
   /* ---- 12/22 파이프라인 보드 표: 더보기, 다음 스텝, CRM 기록 ---- */
   .fu-last .hp-txt.open { -webkit-line-clamp: unset; display: block; overflow: visible; white-space: pre-line; }
   .fu-more { border: 0; background: none; padding: 2px 0; font-size: 12px; color: #2f6db5; cursor: pointer; }
   .fu-more:hover { text-decoration: underline; }
-  .fu-nx { font-weight: 600; color: #5a3286; margin-right: 2px; }
   .fu-pi { display: block; margin-top: 2px; font-size: 11.5px; color: #5a3286; }
   .fu-rec { text-align: right; }
   .fu-form > td { background: #faf9f5; padding: 8px 12px 12px !important; }
@@ -931,15 +914,9 @@
   .hp-col[hidden] { display: none; }
   .hp-rl { white-space: nowrap; width: auto; min-width: 52px; }
   /* 4차 홈·CRM 등록 색·간격 (12/21): 상태색은 .hp-tag 와 같은 값, 모서리는 --hp-r */
-  .rg-text { border-radius: var(--hp-r); padding: 12px 14px; }
-  .rg-card { border-radius: var(--hp-r); padding: 12px 16px; margin-bottom: 12px; }
-  .rg-card.done { background: #e8f3ec; border-color: #cfe3d6; }
   .rg-warn, .erp-notice { color: #95510f; }
   .rg-err { background: #fbeceb; color: #b02a21; border-radius: var(--hp-r); }
   .rg-done { background: #e8f3ec; color: #1f6a3f; border-radius: var(--hp-r); }
-  .rg-badge { background: #f1efe8; color: #3d3d3a; }
-  .rg-ask-text { background: #f1efe8; }
-  .rg-h { margin: 22px 0 10px; }
   .ai-running { background: #fbf0e4; border-color: #f0dcc4; color: #95510f; }
   .hm-alert { border-color: #f3d6d3; background: #fbeceb; }
   /* 데이터 안내문 맨 아래 (12/21) */
@@ -1079,14 +1056,6 @@
   .pl-bar td { padding: 0; }
   .pl-t td { padding-top: 5px; padding-bottom: 5px; }
   .pl-more summary { cursor: pointer; font-size: 12.5px; color: var(--color-fg-muted); padding: 4px 0; }
-  /* CRM 등록 · 계약 제안 (12/21) */
-  .rg-ct-box { margin-top: 10px; padding: 10px 12px; border: 1px dashed #c9c6bb; border-radius: 10px; background: #fbfaf6; }
-  .rg-ct-box.on { border: 1px solid #5a3286; background: #f6f1fb; }
-  .rg-ct-top { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; }
-  .rg-ct-t { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .rg-ct-t th { text-align: left; font-weight: 600; color: var(--color-fg-muted); font-size: 12px; padding: 3px 6px; }
-  .rg-ct-t td { padding: 3px 6px; vertical-align: middle; }
-  .rg-ct-t td input, .rg-ct-t td select { width: 100%; box-sizing: border-box; }
   /* 회사 히스토리 · 연도별·월별 그래프 (12/21) */
   .co-charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px; margin-top: 12px; }
   @media (max-width: 720px) { .co-charts { grid-template-columns: 1fr; } }
@@ -1698,32 +1667,20 @@
 </details>
 </section>
 
-<!-- 12/22: CRM 탭 안 '등록' 화면 (crm_js가 열 때 CRM 탭 안으로 옮김). 왼쪽 원문 · 오른쪽 빈칸 폼 -->
+<!-- CRM 탭 안 '등록' 화면 (crm_js가 열 때 CRM 탭 안으로 옮김). 왼쪽 원문 · 오른쪽 입력 칸 -->
 <section class='rg-view rg-only' id='sec-rg' aria-label='CRM 등록'>
-<div class='rg2'>
-  <div class='rg2-left'>
-    <div class='rg2-h'><span class='no'>①</span><b>원문</b><span class='hp-sub'>선택 · 붙여 넣고 'AI로 채우기'를 누르면 오른쪽 빈칸을 채웁니다</span></div>
-    <textarea id='rg-text' class='rg-text' rows='16' placeholder='한 회사의 메일 스레드, 와츠앱 대화, 한 줄 메모 등 (글자만 · 30,000자까지)&#10;&#10;원문 없이 오른쪽 칸을 직접 채워 등록해도 됩니다.'></textarea>
-    <div class='rg-bar'>
-      <button type='button' class='btn primary' id='rg-analyze'>AI로 채우기</button>
-      <button type='button' class='btn' id='rg-clear'>원문 지우기</button>
-      <span class='rg-count' id='rg-count'>0자</span>
-    </div>
-    <p class='hp-sub rg2-note'>AI(<span class='ai-model' data-use='reg'>Gemini</span>)는 <b>비어 있는 칸만</b> 채우고, 직접 적은 칸은 건드리지 않습니다. AI가 채운 칸은 <span class='rg2-aikey'>보라색 테두리</span>로 표시됩니다. 등록 전에는 아무것도 시트에 쓰지 않습니다.</p>
+<div class='rg3'>
+  <div class='rg3-src'>
+    <div class='rg3-top'><b>원문</b><span class='hp-sub'>없으면 오른쪽 칸에 바로 입력하세요</span></div>
+    <textarea id='rg-text' class='rg3-text' aria-label='원문' placeholder='메일이나 와츠앱 대화를 통째로 긁어서 붙여 넣으세요. (한 번에 한 회사, 글자만)&#10;&#10;AI가 읽고 오른쪽 빈칸을 채웁니다.&#10;틀리거나 빠진 곳은 직접 고친 뒤 등록하세요.'></textarea>
     <div id='rg-msg'></div>
-    <details class='rg-help'><summary>기록 규칙</summary>
-      <ul>
-        <li>기존 회사: Activity 행을 추가하고, 상태 변경이 있으면 Company 상태도 바꿉니다(가장 늦은 날짜의 상태).</li>
-        <li>신규 회사: Company → Contact → Activity 순서로 추가합니다. 회사명·이메일·도메인이 이미 있으면 아무것도 쓰지 않고 멈춥니다.</li>
-        <li>연락처: 이미 Contact에 있는 이메일이면 멈춥니다(그 줄을 지우고 다시 등록).</li>
-        <li>계약: 'Contract 탭에도 반영'을 켠 경우만. 기존 행은 바꾼 칸만 고치고 메모는 비고 뒤에 덧붙입니다.</li>
-        <li>엔드유저(치과·개인 기공사): Contact만 추가하고 내용은 메모 열에. 이미 있는 이메일이면 그 행 메모 뒤에 덧붙입니다.</li>
-        <li>수신 거부·반송: Company 상태는 그대로 두고 '일괄 상태 변경 폼'에 넣습니다(시트 스크립트가 처리).</li>
-        <li>담당자·국가·권역 등 수식 열은 시트에 있는 수식을 그대로 새 행에 넣습니다. 기존 행은 고치지 않습니다.</li>
-      </ul>
-    </details>
+    <div class='rg3-foot'>
+      <button type='button' class='btn' id='rg-clear' hidden>지우기</button>
+      <span class='hp-sub' id='rg-count'>0 / 30,000자</span>
+      <button type='button' class='btn primary' id='rg-analyze'>AI로 빈칸 채우기</button>
+    </div>
   </div>
-  <div class='rg2-right' id='rg-form'></div>
+  <div class='rg3-form' id='rg-form'></div>
 </div>
 </section>
 
@@ -4327,7 +4284,7 @@ HUB.register('CRM', (function () {
           var tr = mk('tr');
           var ag = mk('td', 'nw'); ag.append(mk('span', 'fu-age ' + tone(r.경과일, stale), r.경과일 == null ? '기록 없음' : r.경과일 + '일 전'));
           var last = mk('td', 'fu-last'); if (r.최근활동) { var tx = mk('span', 'hp-txt'); tx.append(mk('span', 'd', fmtD(r.최근활동일)), document.createTextNode(r.최근활동)); last.append(tx); moreBtn(last, tx); } else last.append(mk('span', 'mut', '—'));
-          if (todo[r.회사명]) { var nx = mk('div', 'hp-do'); nx.append(mk('b', 'fu-nx', '다음 스텝 '), document.createTextNode(todo[r.회사명])); last.append(nx); }
+          if (todo[r.회사명]) last.append(mk('div', 'hp-do', todo[r.회사명]));
           var co = coTd(r.회사명, '');
           // 사업 논의 중: 파이프라인 시트 '사업 논의 중 PI' 표에 금액이 있으면 진행 중 PI로 봄
           if (st === '사업 논의 중' && r.PI금액 > 0) { var pi = mk('span', 'fu-pi'); pi.append(mk('span', 'k', '진행 중 PI'), mk('b', '', '₩' + comma(r.PI금액))); if (r.PI상태) pi.append(mk('span', 's', r.PI상태)); co.append(pi); }
@@ -4668,10 +4625,12 @@ HUB.register('CRM', (function () {
 </script>
 
 <script>
-/* CRM 등록 (12/22 개편): CRM 탭 안 '등록' 화면. 왼쪽 원문 → 'AI로 채우기' → 오른쪽 빈칸 폼(처음부터 보임, 직접 입력 가능) → 등록(apiRegCommit).
+/* CRM 등록 (12/22 개편, 12/23 화면 정리): CRM 탭 안 '등록' 화면. 왼쪽 원문 → 'AI로 빈칸 채우기' → 오른쪽 빈칸 폼(처음부터 보임, 직접 입력 가능) → 등록(apiRegCommit).
    AI는 빈칸만 채우고 사람이 적은 칸은 덮어쓰지 않는다. AI가 채운 칸은 보라색 테두리. */
 window.CRMREG = (function () {
   var root, meta = null, F = null, inited = false;
+  var cnt = null; // 글자 수 표시
+  var note = null; // 등록 결과·오류 (등록 버튼 바로 위)
   var $ = function (sel) { return root.querySelector(sel); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function sel(opts, val, blank) {
@@ -4690,11 +4649,10 @@ window.CRMREG = (function () {
   function blankAct() { return { 일자: meta ? meta.today : '', 상대이름: '', 활동내용: '', 상태변경: '', 종결사유: '', 드라이밀: '' }; }
   function blankCt() { return { 호칭: '', 이름: '', 직책: '', 이메일: '', 연락처: '' }; }
   function blankF() {
-    return { 종류: '활동', 회사: '', 신규: false, 현재: null, ai: {}, warns: [],
+    return { 회사: '', 신규: false, 현재: null, ai: {}, warns: [],
       신규정보: { 국가: '', 구분: '', 리드소스: '', 리드소스디테일: '', 홈페이지: '', 도시: '', 브랜드: '' },
       acts: [blankAct()], contacts: [blankCt()],
-      계약: { 반영: false, 값: { 단계: '', 외화: '', 시작연도: '', 금액1: '', 금액2: '', 금액3: '' }, 메모: '' },
-      폼이메일: '', 엔드: { 국가: '' } };
+      계약: { 값: { 단계: '', 외화: '', 시작연도: '', 금액1: '', 금액2: '', 금액3: '' }, 메모: '' } };
   }
   var emptyAct = function (a) { return !String(a.활동내용 || '').trim() && !String(a.상대이름 || '').trim(); };
   var emptyCt = function (c) { return !['이름', '이메일', '연락처', '직책'].some(function (k) { return String(c[k] || '').trim(); }); };
@@ -4722,7 +4680,12 @@ window.CRMREG = (function () {
           o.addEventListener('mousedown', function (e) { e.preventDefault(); pick(x); });
           sug.append(o);
         });
-        if (!hits.length) sug.append(el('div', 'co-opt mut', 'CRM에 없는 회사입니다. 새 회사면 \'신규 회사\'를 켜세요.'));
+        if (!hits.length) {
+          if (F.신규) { hide(); return; }
+          var nx = el('div', 'co-opt', 'CRM에 없는 회사입니다 → 신규 회사로 입력');
+          nx.addEventListener('mousedown', function (e) { e.preventDefault(); hide(); setMode(true); });
+          sug.append(nx);
+        }
         else if (hits.length > 12) sug.append(el('div', 'co-opt mut', '외 ' + (hits.length - 12) + '곳 · 더 입력해 좁히세요'));
         sug.hidden = false;
       }).catch(function (e) { HUB.sessionErr(e) || HUB.toast(HUB.errMsg(e), 'bad'); });
@@ -4742,7 +4705,7 @@ window.CRMREG = (function () {
   }
   /** 기존 회사를 고르면 지금 상태·Contract 행을 받아 '지금' 칸에 보여 줌 */
   function pickCompany(name) {
-    F.회사 = name; F.신규 = false; F.현재 = { 불러오는중: true };
+    F.회사 = name; F.신규 = false; F.현재 = { 불러오는중: true }; note = null;
     F.acts.forEach(function (a, i) { if (i === 0 && a.상태변경 === 'New') a.상태변경 = ''; });
     F.warns = F.warns.filter(function (w) { return !/골랐습니다|국가를 골라|구분을 골라/.test(w); });
     renderForm();
@@ -4754,16 +4717,17 @@ window.CRMREG = (function () {
   function init(r) {
     root = r; if (inited) return; inited = true;
     var ta = $('#rg-text');
-    var cnt = function () { $('#rg-count').textContent = ta.value.length.toLocaleString() + '자'; };
+    cnt = function () { var n = ta.value.length, c = $('#rg-count'); c.textContent = n.toLocaleString() + ' / 30,000자'; c.classList.toggle('over', n > 30000); $('#rg-clear').hidden = !n; };
+    cnt();
     ta.addEventListener('input', cnt);
     ta.addEventListener('paste', function (e) {
       var t = e.clipboardData && e.clipboardData.getData('text/plain');
       if (e.clipboardData && !t && e.clipboardData.files && e.clipboardData.files.length) { e.preventDefault(); HUB.toast('이미지·파일은 넣을 수 없습니다. 글자만 붙여 넣어 주세요.', 'bad'); }
     });
     ta.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) { e.preventDefault(); HUB.toast('파일은 넣을 수 없습니다. 글자만 붙여 넣어 주세요.', 'bad'); } });
-    $('#rg-clear').addEventListener('click', function () { ta.value = ''; cnt(); ta.focus(); });
+    $('#rg-clear').addEventListener('click', function () { ta.value = ''; cnt(); msg(null); ta.focus(); });
     $('#rg-analyze').addEventListener('click', analyze);
-    $('#rg-form').replaceChildren(el('div', 'hub-empty', '입력 칸을 준비하는 중…'));
+    $('#rg-form').replaceChildren(el('div', 'hub-empty', '불러오는 중…'));
     HUB.call('apiRegMeta', HUB.token()).then(function (m) { meta = m; F = blankF(); renderForm(); })
       .catch(function (e) { $('#rg-form').replaceChildren(el('div', 'rg-err', HUB.errMsg(e))); HUB.sessionErr(e); });
   }
@@ -4775,14 +4739,13 @@ window.CRMREG = (function () {
     var t = $('#rg-text').value.trim();
     if (!t) { HUB.toast('붙여 넣은 글자가 없습니다.', 'bad'); return; }
     if (!meta) return;
-    var b = $('#rg-analyze'); b.disabled = true; b.textContent = 'AI가 읽는 중… (10~60초)';
-    msg(el('div', 'hub-empty', '원문을 읽고 회사를 찾는 중입니다. 오른쪽 칸은 그대로 두고 기다리세요.'));
+    var b = $('#rg-analyze'); b.disabled = true; b.textContent = 'AI가 읽는 중… (10~60초)'; note = null; msg(null);
     HUB.call('apiRegAnalyze', HUB.token(), t).then(function (res) {
       var n = fill(res); renderForm();
-      msg(el('div', 'rg-okmsg', n ? 'AI가 빈칸을 채웠습니다(보라색 테두리). 확인·수정한 뒤 등록하세요.' : 'AI가 새로 채울 칸이 없었습니다.'));
+      msg(el('div', 'rg-okmsg', n ? '보라색 테두리가 AI가 채운 칸입니다. 틀리거나 빠진 곳은 직접 고친 뒤 등록하세요.' : 'AI가 새로 채울 칸이 없었습니다.'));
       if (F.회사 && !F.신규) pickCompany(F.회사);
     }).catch(function (e) { msg(el('div', 'rg-err', '분석 실패: ' + HUB.errMsg(e))); })
-      .then(function () { b.disabled = false; b.textContent = 'AI로 채우기'; });
+      .then(function () { b.disabled = false; b.textContent = 'AI로 빈칸 채우기'; });
   }
 
   /** 분석 결과 → 폼. 비어 있는 칸만 채움. 채운 칸 수를 돌려줌 */
@@ -4790,27 +4753,15 @@ window.CRMREG = (function () {
     var items = res.items || [], n = 0;
     if (!items.length) { F.warns = ['CRM에 남길 건을 찾지 못했습니다.']; return 0; }
     var put = function (obj, k, v, tag) { if (v == null || v === '' || String(obj[k] || '').trim()) return; obj[k] = v; F.ai[tag || k] = true; n++; };
-    var first = items[0];
-    var kind = first.종류;
-    if (F.종류 !== kind && isBlankForm()) F.종류 = kind;
     F.warns = [];
     items.forEach(function (r) { (r.경고 || []).forEach(function (w) { if (F.warns.indexOf(w) < 0) F.warns.push(w); }); if (r.중복) F.warns.push('같은 날 기록 있음 — ' + r.중복.join(' | ')); });
-    if (F.종류 === '수신 거부' || F.종류 === '발송 실패') {
-      var em = []; items.forEach(function (r) { (r.폼이메일 || r.이메일 || []).forEach(function (e) { if (em.indexOf(e) < 0) em.push(e); }); });
-      if (!F.폼이메일.trim() && em.length) { F.폼이메일 = em.join(', '); F.ai.폼이메일 = true; n++; }
-      return n;
-    }
-    if (F.종류 === '엔드유저') {
-      put(F, '회사', first.회사, 'co'); put(F.엔드, '국가', first.신규정보 && first.신규정보.국가, 'end.국가');
-      var a0 = F.acts[0]; if (first.일자) a0.일자 = first.일자; put(a0, '활동내용', first.활동내용, 'a0.활동내용');
-      var c0 = F.contacts[0], src = (first.연락처 || [])[0] || {};
-      put(c0, '이름', first.상대이름 || src.이름, 'c0.이름'); put(c0, '호칭', src.호칭, 'c0.호칭'); put(c0, '직책', src.직책, 'c0.직책');
-      put(c0, '이메일', (first.이메일 || [])[0] || src.이메일, 'c0.이메일'); put(c0, '연락처', src.연락처, 'c0.연락처');
-      return n;
-    }
+    // 12/23: 이 화면은 회사 활동만 등록. 엔드유저·수신 거부·반송 메일이면 알리기만 함
+    var etc = []; items.forEach(function (r) { if (r.종류 !== '활동' && etc.indexOf(r.종류) < 0) etc.push(r.종류); });
+    if (etc.length) F.warns.push(etc.join('·') + ' 메일로 보이는 내용은 채우지 않았습니다. 필요하면 CRM 시트에 직접 적어 주세요.');
     // 활동
     var acts = items.filter(function (r) { return r.종류 === '활동'; });
-    var lead = acts[0] || first;
+    if (!acts.length) return 0;
+    var lead = acts[0];
     if (!F.회사.trim() && lead.회사) { F.회사 = lead.회사; F.신규 = !!lead.신규; F.ai.co = true; n++; }
     if (F.신규 && lead.신규정보) { var ni = lead.신규정보; ['국가', '구분', '리드소스', '리드소스디테일', '홈페이지', '도시', '브랜드'].forEach(function (k) { put(F.신규정보, k, ni[k], 'ni.' + k); }); }
     var mapped = acts.map(function (r) { return { 일자: r.일자, 상대이름: r.상대이름 || '', 활동내용: r.활동내용 || '', 상태변경: r.상태변경 || '', 종결사유: r.종결사유 || '', 드라이밀: r.드라이밀 || '', ai: true }; });
@@ -4824,189 +4775,152 @@ window.CRMREG = (function () {
       var K = withCt.계약, V = F.계약.값;
       ['단계', '외화', '시작연도', '금액1', '금액2', '금액3'].forEach(function (k) { put(V, k, K.값[k], 'ct.' + k); });
       put(F.계약, '메모', K.메모, 'ct.메모');
-      F.계약.반영 = true;
     }
     return n;
   }
-  function isBlankForm() { return !F.회사.trim() && F.acts.every(emptyAct) && F.contacts.every(emptyCt) && !F.폼이메일.trim(); }
 
-  // ---------- 오른쪽 폼 ----------
-  function card(no, title, sub) { var c = el('section', 'rg2-card'); var h = el('div', 'rg2-h'); h.append(el('span', 'no', no), el('b', null, title)); if (sub) h.append(el('span', 'hp-sub', sub)); c.append(h); return c; }
+  // ---------- 오른쪽 입력 칸 (12/23 정리: 한 판에 회사·활동·연락처·계약 줄, 설명 문구 최소) ----------
+  /** 한 줄: 왼쪽 이름(+ 버튼), 오른쪽 칸 */
+  function sec(title, act) {
+    var s = el('section', 'rg3-sec'), h = el('div', 'rg3-l'), b = el('div', 'rg3-b');
+    h.append(el('b', null, title)); if (act) h.append(act);
+    s.append(h, b); s.body = b; return s;
+  }
+  function link(text, fn) { var b = el('button', 'rg3-link', text); b.type = 'button'; b.addEventListener('click', fn); return b; }
+  function xBtn(label, fn) { var x = el('button', 'rg3-x', '✕'); x.type = 'button'; x.title = label; x.setAttribute('aria-label', label); x.addEventListener('click', fn); return x; }
+  /** AI가 만든 줄: 값이 있는 칸만 보라색 */
+  function markAi(g) { Array.prototype.forEach.call(g.querySelectorAll('input,select,textarea'), function (x) { if (x.value) x.classList.add('is-ai'); }); }
+  function setMode(isNew) {
+    var a = F.acts[0]; note = null;
+    if (isNew && !F.신규) { F.신규 = true; F.현재 = null; if (!a.상태변경) a.상태변경 = 'New'; }
+    if (!isNew && F.신규) { F.신규 = false; F.현재 = null; if (a.상태변경 === 'New') a.상태변경 = ''; }
+    renderForm();
+  }
   function renderForm() {
     var box = $('#rg-form'); box.replaceChildren(); if (!F) return;
-    // 위: 종류 + 작성자 + 비우기
-    var top = el('div', 'rg2-top');
-    var seg = el('div', 'hp-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '기록 종류');
-    [['활동', '회사 활동'], ['엔드유저', '엔드유저'], ['수신 거부', '수신 거부·반송']].forEach(function (k) {
-      var b = el('button', null, k[1]); b.type = 'button';
-      var on = k[0] === '수신 거부' ? (F.종류 === '수신 거부' || F.종류 === '발송 실패') : F.종류 === k[0];
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.addEventListener('click', function () { if (!on) { F.종류 = k[0]; renderForm(); } });
+    var top = el('div', 'rg3-top'), seg = el('div', 'hp-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '기록 종류');
+    [[false, '기존 회사'], [true, '신규 회사']].forEach(function (k) {
+      var b = el('button', null, k[1]); b.type = 'button'; b.setAttribute('aria-pressed', F.신규 === k[0] ? 'true' : 'false');
+      b.addEventListener('click', function () { if (F.신규 !== k[0]) setMode(k[0]); });
       seg.append(b);
     });
-    var reset = el('button', 'btn small', '모두 비우기'); reset.type = 'button';
-    reset.addEventListener('click', function () { HUB.ask({ title: '오른쪽 칸을 모두 비울까요?', body: el('div', null, '원문은 그대로 둡니다.'), ok: '비우기' }).then(function (y) { if (y) { F = blankF(); renderForm(); msg(null); } }); });
-    top.append(seg, el('span', 'hp-sub', '작성자 ' + meta.me), reset);
-    box.append(top);
-    if (F.warns.length) { var w = el('div', 'rg-warn rg2-warn'); w.textContent = '⚠ ' + F.warns.join(' / '); box.append(w); }
-    if (F.종류 === '활동') formActivity(box);
-    else if (F.종류 === '엔드유저') formEnd(box);
-    else formOptout(box);
-    var bar = el('div', 'rg2-go');
-    var go = el('button', 'btn primary', 'HASS_CRM에 등록'); go.type = 'button';
+    top.append(seg); box.append(top);
+    var p = el('div', 'rg3-panel'); box.append(p);
+    if (F.warns.length) p.append(el('div', 'rg3-warn', '⚠ ' + F.warns.join(' / ')));
+    formActivity(p);
+    if (note) box.append(note);
+    var bar = el('div', 'rg3-foot'), reset = el('button', 'btn', '모두 비우기'), go = el('button', 'btn primary', '등록'); reset.type = go.type = 'button';
+    reset.addEventListener('click', function () { HUB.ask({ title: '입력 칸을 모두 비울까요?', body: el('div', null, '왼쪽 원문은 그대로 둡니다.'), ok: '비우기' }).then(function (y) { if (y) { F = blankF(); note = null; msg(null); renderForm(); } }); });
     go.addEventListener('click', function () { commit(go); });
-    bar.append(el('span', 'hp-sub', '빈 줄(활동·연락처)은 건너뜁니다. 등록 전 확인 창이 한 번 더 뜹니다.'), go);
+    bar.append(reset, el('span', 'hp-sub'), go);
     box.append(bar);
   }
 
-  function formActivity(box) {
-    var ai = F.ai;
-    // ② 회사
-    var c1 = card('②', '회사', F.신규 ? '신규 회사 → Company·Contact·Activity에 추가' : '기존 회사 → Activity에 추가');
-    var g = el('div', 'rg-grid');
-    var coIn = bind(inp(F.회사, '회사명 일부를 치면 CRM에서 찾습니다'), function (v) { F.회사 = v; if (F.현재 && F.현재.있음 !== undefined) { F.현재 = null; } });
+  function formActivity(p) {
+    var ai = F.ai, isNew = F.신규;
+    // 회사
+    var s1 = sec('회사'), g = el('div', 'rg3-g');
+    var cur = el('div', 'rg3-cur');
+    var drawCur = function () {
+      var C = F.현재; cur.replaceChildren(); if (!C || isNew) return;
+      if (C.불러오는중) cur.append(el('span', 'hp-sub', '불러오는 중…'));
+      else if (C.있음) cur.append(HUB.chip(C.상태 || '—', true), el('span', 'hp-sub', [C.국가, C.담당자].filter(Boolean).join(' · ')));
+      else cur.append(el('span', 'rg-warn', 'CRM에 없는 이름입니다'));
+    };
+    var coIn = bind(inp(F.회사, isNew ? '공식 표기 (나중에 바꾸지 않음)' : '일부만 입력해 검색'), function (v) {
+      F.회사 = v;
+      if (F.현재) { F.현재 = null; drawCur(); Array.prototype.forEach.call(p.querySelectorAll('.rg3-now'), function (x) { x.textContent = ''; }); }
+    });
     if (ai.co) coIn.classList.add('is-ai');
-    var coBox = coSearch(coIn, function (x) { pickCompany(x[0]); });
-    g.append(field(F.신규 ? '새 회사명 (공식 표기, 이후 바꾸지 않음)' : '회사 (검색해서 고르기)', coBox, 'wide2'));
-    var nw = el('input'); nw.type = 'checkbox'; nw.checked = F.신규;
-    var nwl = el('label', 'rg-chk'); nwl.append(nw, document.createTextNode(' 신규 회사'));
-    nw.addEventListener('change', function () { F.신규 = nw.checked; F.현재 = null; if (F.신규 && !F.acts[0].상태변경) F.acts[0].상태변경 = 'New'; if (!F.신규 && F.acts[0].상태변경 === 'New') F.acts[0].상태변경 = ''; renderForm(); });
-    g.append(nwl);
-    var cur = el('div', 'rg2-cur');
-    if (F.현재 && F.현재.불러오는중) cur.append(el('span', 'hp-sub', '지금 상태 불러오는 중…'));
-    else if (F.현재 && F.현재.있음) { cur.append(el('span', 'hp-sub', '지금 '), HUB.chip(F.현재.상태 || '—', true), el('span', 'hp-sub', ' ' + [F.현재.국가, F.현재.담당자].filter(Boolean).join(' · '))); }
-    else if (F.현재 && F.현재.있음 === false) cur.append(el('span', 'rg-warn', 'CRM Company에 없는 이름입니다. 검색에서 고르거나 신규로 바꾸세요.'));
-    g.append(cur);
-    c1.append(g);
-    if (F.신규) {
-      var ni = F.신규정보, g2 = el('div', 'rg-grid rg2-sub');
-      g2.append(
-        field('국가 *', bind(sel(meta.countries, ni.국가, '— 국가 —'), function (v) { ni.국가 = v; }), '', ai['ni.국가']),
-        field('구분 *', bind(sel(meta.kinds, ni.구분, '— 구분 —'), function (v) { ni.구분 = v; }), '', ai['ni.구분']),
-        field('리드 소스', bind(sel(meta.lead, ni.리드소스, '—'), function (v) { ni.리드소스 = v; }), '', ai['ni.리드소스']),
-        field('리드 소스 디테일', bind(inp(ni.리드소스디테일, '예: AEEDC 2026, 홈페이지'), function (v) { ni.리드소스디테일 = v; }), '', ai['ni.리드소스디테일']),
-        field('취급 브랜드', bind(sel(meta.brands, ni.브랜드, '—'), function (v) { ni.브랜드 = v; }), '', ai['ni.브랜드']),
-        field('홈페이지', bind(inp(ni.홈페이지), function (v) { ni.홈페이지 = v; }), '', ai['ni.홈페이지']),
-        field('도시', bind(inp(ni.도시), function (v) { ni.도시 = v; }), '', ai['ni.도시']));
-      c1.append(el('div', 'rg-sub', '신규 회사 정보 (담당자·권역·최근 업데이트일은 시트 수식이 채움)'), g2);
-    }
-    box.append(c1);
+    g.append(field('회사명 *', coSearch(coIn, function (x) { pickCompany(x[0]); }), 's2'));
+    if (isNew) {
+      var ni = F.신규정보, nf = function (label, k, input, cls) { return field(label, bind(input, function (v) { ni[k] = v; }), cls || '', ai['ni.' + k]); };
+      g.append(
+        nf('홈페이지', '홈페이지', inp(ni.홈페이지), 's2'),
+        nf('국가 *', '국가', sel(meta.countries, ni.국가, '선택')),
+        nf('구분 *', '구분', sel(meta.kinds, ni.구분, '선택')),
+        nf('도시', '도시', inp(ni.도시)),
+        nf('취급 브랜드', '브랜드', sel(meta.brands, ni.브랜드, '—')),
+        nf('리드 소스', '리드소스', sel(meta.lead, ni.리드소스, '—')),
+        nf('리드 소스 상세', '리드소스디테일', inp(ni.리드소스디테일, '예: AEEDC 2026'), 's3'));
+    } else { drawCur(); g.append(cur); }
+    s1.body.append(g); p.append(s1);
 
-    // ③ 활동
-    var c2 = card('③', '활동', '날짜별 한 줄 · Activity 탭');
+    // 활동
+    var s2 = sec('활동', link('+ 추가', function () { F.acts.push(blankAct()); renderForm(); }));
     F.acts.forEach(function (a, i) {
-      var row = el('div', 'rg2-act' + (a.ai ? ' is-ai-row' : ''));
-      var g3 = el('div', 'rg-grid');
-      var dt = inp(a.일자, '', 'date');
-      var st = sel(meta.statuses, a.상태변경, F.신규 && i === 0 ? '— 처음 상태 (New) —' : '— 상태 변경 없음 —');
-      var rs = sel(meta.reasons, a.종결사유, '— 종결 사유 —');
-      var rsf = field('종결 사유', bind(rs, function (v) { a.종결사유 = v; }));
+      var first = isNew && i === 0;
+      var row = el('div', 'rg3-row'), g3 = el('div', 'rg3-g');
+      var st = first ? sel(meta.statuses, a.상태변경 || 'New') : sel(meta.statuses, a.상태변경, '변경 없음');
+      var rsf = field('종결 사유 *', bind(sel(meta.reasons, a.종결사유, '선택'), function (v) { a.종결사유 = v; }));
       rsf.hidden = String(a.상태변경).indexOf('종결') !== 0;
-      var ta = el('textarea'); ta.value = a.활동내용; ta.rows = 3; ta.placeholder = '주제: 내용 (한국어 1~3줄, 가격·수량·제품명은 원문 그대로)';
+      var ta = el('textarea'); ta.value = a.활동내용; ta.rows = 3; ta.placeholder = '주제: 내용 (1~3줄)';
       g3.append(
-        field('실질 일자', bind(dt, function (v) { a.일자 = v; })),
+        field('일자', bind(inp(a.일자, '', 'date'), function (v) { a.일자 = v; })),
         field('상대 이름', bind(inp(a.상대이름), function (v) { a.상대이름 = v; })),
-        field(F.신규 && i === 0 ? '처음 상태' : '상태 변경', bind(st, function (v) { a.상태변경 = v; rsf.hidden = v.indexOf('종결') !== 0; })),
+        field(first ? '처음 상태' : '상태 변경', bind(st, function (v) { a.상태변경 = v; rsf.hidden = v.indexOf('종결') !== 0; })),
         rsf,
         field('드라이밀', bind(sel(meta.drymill, a.드라이밀, '—'), function (v) { a.드라이밀 = v; })),
-        field('활동 내용', bind(ta, function (v) { a.활동내용 = v; }), 'full'));
-      var x = el('button', 'rg2-x', '✕'); x.type = 'button'; x.title = '이 줄 지우기';
-      x.addEventListener('click', function () { F.acts.splice(i, 1); if (!F.acts.length) F.acts.push(blankAct()); renderForm(); });
-      row.append(g3, x); c2.append(row);
+        field('활동 내용 *', bind(ta, function (v) { a.활동내용 = v; }), 'full'));
+      if (a.ai) markAi(g3);
+      row.append(g3);
+      if (F.acts.length > 1) row.append(xBtn('이 활동 지우기', function () { F.acts.splice(i, 1); renderForm(); }));
+      s2.body.append(row);
     });
-    var addA = el('button', 'btn small rg2-add', '+ 활동 한 줄 더'); addA.type = 'button';
-    addA.addEventListener('click', function () { F.acts.push(blankAct()); renderForm(); });
-    c2.append(addA); box.append(c2);
+    p.append(s2);
 
-    // ④ 연락처
-    box.append(contactsCard('④', '연락처 (Contact 추가)', '새 사람만 · 이미 Contact에 있는 이메일은 등록 때 막힘'));
+    // 연락처
+    p.append(contactsSec('새 연락처', F.contacts, link('+ 추가', function () { F.contacts.push(blankCt()); renderForm(); })));
 
-    // ⑤ 계약
+    // 계약: 칸을 하나라도 채우면 Contract 에 반영 (12/23: 체크박스·'지금' 열 삭제, 지금 값은 이름 옆에)
     var K = F.계약, V = K.값, now = F.현재 && F.현재.계약;
-    var c4 = card('⑤', '계약 (Contract 탭)', '연간·독점 계약이 있을 때만');
-    var top = el('label', 'rg-chk rg2-ctk'); var ck = el('input'); ck.type = 'checkbox'; ck.checked = K.반영;
-    ck.addEventListener('change', function () { K.반영 = ck.checked; c4.classList.toggle('on', ck.checked); });
-    top.append(ck, el('b', null, ' Contract 탭에도 반영'), el('span', 'hp-sub', now ? ' · ' + now.행 + '행 수정 (빈칸은 그대로)' : F.신규 || (F.현재 && F.현재.있음) ? ' · 새 계약 행 추가 (진행 단계 필수)' : ''));
-    c4.classList.toggle('on', K.반영);
-    c4.append(top);
-    var tb = el('table', 'rg-ct-t'); var tr0 = el('tr'); tr0.append(el('th', null, '칸'), el('th', null, '지금'), el('th', null, '바꿀 값')); tb.append(tr0);
-    var auto = function (input) { input.addEventListener('input', function () { if (!K.반영) { K.반영 = true; ck.checked = true; c4.classList.add('on'); } }); return input; };
-    var rowOf = function (label, curV, input, tag) { var tr = el('tr'); var t2 = el('td'); if (F.ai[tag]) input.classList.add('is-ai'); t2.append(auto(input)); tr.append(el('td', null, label), el('td', 'rg-sub', curV != null && curV !== '' ? String(curV) : '—'), t2); tb.append(tr); };
-    rowOf('진행 단계', now && now.단계, bind(sel(meta.contractStages, V.단계, '— 그대로 —'), function (v) { V.단계 = v; }), 'ct.단계');
-    rowOf('외화', now && now.외화, bind(inp(V.외화, 'USD'), function (v) { V.외화 = v.trim().toUpperCase(); }), 'ct.외화');
-    rowOf('계약 시작 연도', now && now.시작연도, bind(inp(V.시작연도, 'YYYY'), function (v) { V.시작연도 = v.trim(); }), 'ct.시작연도');
-    [1, 2, 3].forEach(function (k) { rowOf(k + '년차 계약 금액', now && now['금액' + k] ? Number(now['금액' + k]).toLocaleString('en-US') : '', bind(inp(V['금액' + k], '숫자'), function (v) { V['금액' + k] = v.replace(/[^0-9.]/g, ''); }), 'ct.금액' + k); });
-    rowOf('비고에 덧붙임', now && now.비고, bind(inp(K.메모, '독점 범위 등'), function (v) { K.메모 = v; }), 'ct.메모');
-    c4.append(tb, el('div', 'rg-sub', '담당자·권역·국가·상태·연차 실적은 시트 수식이 채웁니다.'));
-    box.append(c4);
-  }
-
-  function contactsCard(no, title, sub) {
-    var c = card(no, title, sub);
-    F.contacts.forEach(function (ct, i) {
-      var row = el('div', 'rg-ct rg2-ctrow' + (ct.ai ? ' is-ai-row' : ''));
-      var x = el('button', 'rg2-x', '✕'); x.type = 'button'; x.title = '이 줄 지우기';
-      x.addEventListener('click', function () { F.contacts.splice(i, 1); if (!F.contacts.length) F.contacts.push(blankCt()); renderForm(); });
-      var ai = function (k) { return F.ai['c' + i + '.' + k]; };
-      var mark = function (input, k) { if (ai(k)) input.classList.add('is-ai'); return input; };
-      row.append(
-        mark(bind(sel(meta.titles, ct.호칭, '호칭'), function (v) { ct.호칭 = v; }), '호칭'),
-        mark(bind(inp(ct.이름, '이름'), function (v) { ct.이름 = v; }), '이름'),
-        mark(bind(inp(ct.직책, '직책'), function (v) { ct.직책 = v; }), '직책'),
-        mark(bind(inp(ct.이메일, '이메일', 'email'), function (v) { ct.이메일 = v.trim().toLowerCase(); }), '이메일'),
-        mark(bind(inp(ct.연락처, '전화·와츠앱'), function (v) { ct.연락처 = v; }), '연락처'), x);
-      c.append(row);
+    var clr = link('비우기', function () { F.계약 = blankF().계약; Object.keys(F.ai).forEach(function (k) { if (k.indexOf('ct.') === 0) delete F.ai[k]; }); renderForm(); });
+    var s4 = sec('계약', clr), g4 = el('div', 'rg3-g');
+    var sync = function () { clr.hidden = !ctFilled(); };
+    var cf = function (label, k, input, set, nowV) {
+      var f = field(label, bind(input, function (v) { set(v); sync(); }), '', ai['ct.' + k]);
+      if (nowV) { var n = el('i', 'rg3-now', '지금 ' + nowV); n.title = nowV; f.firstChild.append(n); }
+      return f;
+    };
+    g4.append(
+      cf('진행 단계', '단계', sel(meta.contractStages, V.단계, '—'), function (v) { V.단계 = v; }, now && now.단계),
+      cf('시작 연도', '시작연도', inp(V.시작연도, 'YYYY'), function (v) { V.시작연도 = v.trim(); }, now && now.시작연도),
+      cf('외화', '외화', inp(V.외화, 'USD'), function (v) { V.외화 = v.trim().toUpperCase(); }, now && now.외화),
+      cf(now ? '비고 덧붙임' : '비고', '메모', inp(K.메모, '독점 범위 등'), function (v) { K.메모 = v; }, now && now.비고));
+    [1, 2, 3].forEach(function (k) {
+      g4.append(cf(k + '년차 금액', '금액' + k, inp(V['금액' + k]), function (v) { V['금액' + k] = v.replace(/[^0-9.]/g, ''); }, now && now['금액' + k] ? Number(now['금액' + k]).toLocaleString('en-US') : ''));
     });
-    if (F.종류 === '활동') {
-      var add = el('button', 'btn small rg2-add', '+ 연락처 한 줄 더'); add.type = 'button';
-      add.addEventListener('click', function () { F.contacts.push(blankCt()); renderForm(); });
-      c.append(add);
-    }
-    return c;
+    s4.body.append(g4); sync(); p.append(s4);
   }
+  /** 계약 칸을 하나라도 채웠나 */
+  function ctFilled() { var K = F.계약; return Object.keys(K.값).some(function (k) { return String(K.값[k] || '').trim(); }) || !!String(K.메모 || '').trim(); }
 
-  function formEnd(box) {
-    var a = F.acts[0], c = card('②', '엔드유저 (치과·개인 기공사)', 'Contact만 추가 · 이미 있는 이메일이면 그 행 메모에 덧붙임');
-    var g = el('div', 'rg-grid');
-    g.append(
-      field('치과·기공소 이름 *', bind(inp(F.회사), function (v) { F.회사 = v; }), 'wide2', F.ai.co),
-      field('국가', bind(sel(meta.countries, F.엔드.국가, '— 국가 —'), function (v) { F.엔드.국가 = v; }), '', F.ai['end.국가']),
-      field('일자', bind(inp(a.일자, '', 'date'), function (v) { a.일자 = v; })),
-      field('메모 (Contact 간단 메모)', bind((function () { var t = el('textarea'); t.rows = 3; t.value = a.활동내용; return t; })(), function (v) { a.활동내용 = v; }), 'full', F.ai['a0.활동내용']));
-    c.append(g); box.append(c);
-    if (F.contacts.length > 1) F.contacts = F.contacts.slice(0, 1);
-    box.append(contactsCard('③', '사람', '한 명'));
-  }
-
-  function formOptout(box) {
-    var c = card('②', '수신 거부·반송', "Company 상태는 그대로 · '일괄 상태 변경 폼'에 넣음(시트 스크립트가 처리)");
-    var g = el('div', 'rg-grid');
-    var kind = el('select'); [['수신 거부', '수신 거부'], ['발송 실패', '반송(발송 실패)']].forEach(function (k) { var o = el('option', null, k[1]); o.value = k[0]; if (F.종류 === k[0]) o.selected = true; kind.append(o); });
-    var em = el('textarea'); em.rows = 3; em.value = F.폼이메일; em.placeholder = 'a@x.com, b@y.com';
-    g.append(field('종류', bind(kind, function (v) { F.종류 = v; })), field('이메일 (쉼표로 구분) *', bind(em, function (v) { F.폼이메일 = v; }), 'full', F.ai.폼이메일));
-    c.append(g); box.append(c);
+  function contactsSec(title, list, act) {
+    var s = sec(title, act);
+    list.forEach(function (ct, i) {
+      var row = el('div', 'rg3-row' + (i ? ' more' : '')), g = el('div', 'rg3-g rg3-p');
+      var f = function (label, k, input, clean) { return field(label, bind(input, function (v) { ct[k] = clean ? clean(v) : v; }), '', F.ai['c' + i + '.' + k]); };
+      g.append(
+        f('호칭', '호칭', sel(meta.titles, ct.호칭, '—')), f('이름', '이름', inp(ct.이름)), f('직책', '직책', inp(ct.직책)),
+        f('이메일', '이메일', inp(ct.이메일, '', 'email'), function (v) { return v.trim().toLowerCase(); }), f('전화·와츠앱', '연락처', inp(ct.연락처)));
+      if (ct.ai) markAi(g);
+      row.append(g);
+      if (list.length > 1) row.append(xBtn('이 연락처 지우기', function () { F.contacts.splice(i, 1); renderForm(); }));
+      s.body.append(row);
+    });
+    return s;
   }
 
   // ---------- 등록 ----------
   function buildItems() {
     var t = meta.today, items = [];
-    if (F.종류 === '수신 거부' || F.종류 === '발송 실패') {
-      var em = F.폼이메일.split(/[,\s;]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean);
-      if (!em.length) throw new Error('이메일을 넣어 주세요.');
-      return [{ id: 1, 종류: F.종류, 이메일: em, 폼이메일: em, 일자: t, 포함: true }];
-    }
     var cts = F.contacts.filter(function (c) { return !emptyCt(c); });
-    if (F.종류 === '엔드유저') {
-      if (!F.회사.trim()) throw new Error('치과·기공소 이름을 넣어 주세요.');
-      var a0 = F.acts[0], c0 = cts[0] || {};
-      return [{ id: 1, 종류: '엔드유저', 회사: F.회사.trim(), 일자: a0.일자 || t, 상대이름: c0.이름 || '', 활동내용: a0.활동내용 || '', 이메일: c0.이메일 ? [c0.이메일] : [],
-        신규정보: { 국가: F.엔드.국가 }, 연락처: c0.이름 || c0.이메일 ? [{ 호칭: c0.호칭, 이름: c0.이름, 직책: c0.직책, 이메일: c0.이메일, 연락처: c0.연락처 }] : [], 포함: true }];
-    }
-    if (!F.회사.trim()) throw new Error('회사를 고르거나(검색) 신규 회사명을 넣어 주세요.');
+    if (!F.회사.trim()) throw new Error('회사명을 넣어 주세요.');
     var acts = F.acts.filter(function (a) { return String(a.활동내용 || '').trim(); });
     if (!acts.length) throw new Error('활동 내용을 한 줄 이상 넣어 주세요.');
     var latest = 0; acts.forEach(function (a, i) { if ((a.일자 || '') >= (acts[latest].일자 || '')) latest = i; });
-    var K = F.계약, hasCt = K.반영 && (['단계', '외화', '시작연도', '금액1', '금액2', '금액3'].some(function (k) { return String(K.값[k] || '').trim(); }) || String(K.메모 || '').trim());
+    var K = F.계약, hasCt = ctFilled();
+    if (hasCt && !K.값.단계 && (F.신규 || (F.현재 && F.현재.있음 && !F.현재.계약))) throw new Error('새 계약이면 진행 단계를 골라 주세요.');
     acts.forEach(function (a, i) {
       items.push({ id: i + 1, 종류: '활동', 회사: F.회사.trim(), 신규: F.신규, 신규정보: F.신규정보, 일자: a.일자 || t, 상대이름: a.상대이름, 활동내용: a.활동내용,
         상태변경: F.신규 && i === 0 ? (a.상태변경 || 'New') : a.상태변경, 종결사유: a.종결사유, 드라이밀: a.드라이밀,
@@ -5022,7 +4936,7 @@ window.CRMREG = (function () {
     var ul = el('ul', 'hub-ask-list');
     items.forEach(function (r) {
       var li = el('li');
-      var who = r.종류 === '활동' ? (r.신규 ? '🆕 ' : '') + r.회사 : r.종류 === '엔드유저' ? '👤 ' + r.회사 : '✉ ' + r.종류 + ' · ' + r.폼이메일.join(', ');
+      var who = (r.신규 ? '🆕 ' : '') + r.회사;
       li.append(el('b', null, who), el('span', 'hub-ask-meta', ' ' + String(r.일자 || '').slice(5).replace('-', '/') + (r.상태변경 ? ' · → ' + r.상태변경 : '')));
       if (r.활동내용) li.append(el('div', 'rg-ask-text', r.활동내용));
       if (r.연락처 && r.연락처.length) li.append(el('div', 'rg-ask-text', '👥 Contact ' + r.연락처.map(function (c) { return [c.이름, c.이메일].filter(Boolean).join(' '); }).join(', ')));
@@ -5035,12 +4949,12 @@ window.CRMREG = (function () {
       HUB.call('apiRegCommit', HUB.token(), { items: items }).then(function (res) {
         var d = el('div', 'rg-done'); d.append(el('b', null, '등록 완료 · '), document.createTextNode(res.line));
         if (res.warn && res.warn.length) d.append(el('div', 'rg-warn', '⚠ 확인 필요(수식 결과): ' + res.warn.join(' · ')));
-        msg(d); F = blankF(); renderForm(); $('#rg-text').value = ''; $('#rg-count').textContent = '0자'; names = null; loadingN = null;
+        msg(null); note = d; F = blankF(); renderForm(); $('#rg-text').value = ''; cnt(); names = null; loadingN = null;
         HUB.toast('CRM 등록 완료', 'ok');
       }).catch(function (e) {
-        go.disabled = false; go.textContent = 'HASS_CRM에 등록';
-        var er = el('div', 'rg-err'); er.style.whiteSpace = 'pre-line'; er.textContent = HUB.errMsg(e); msg(er);
-        HUB.toast('등록하지 않았습니다. 왼쪽 안내를 확인하세요.', 'bad');
+        
+        var er = el('div', 'rg-err'); er.style.whiteSpace = 'pre-line'; er.textContent = HUB.errMsg(e); note = er; renderForm();
+        HUB.toast('등록하지 않았습니다. 등록 버튼 위 안내를 확인하세요.', 'bad');
       });
     });
   }
