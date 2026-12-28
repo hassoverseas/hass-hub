@@ -682,10 +682,71 @@
   .mo-bar i.e { background: #d6e3f5; }
   .mo-bar i.ok { background: var(--color-ok); } .mo-bar i.mid { background: #257de0; } .mo-bar i.low { background: var(--color-warn); }
   .mo-pv { font-size: 12px; }
+  .yr-seg { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--color-border-line); border-radius: 12px; background: var(--color-panel); margin: 0 0 12px; min-height: 44px; }
+  .yr-seg:empty { visibility: hidden; }
+  .yr-b { border: 0; background: none; border-radius: 9px; padding: 7px 18px; font: inherit; cursor: pointer; color: var(--color-fg-muted); display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+  .yr-b b { font-weight: 600; font-size: 16px; } .yr-b span { font-size: 12.5px; }
+  .yr-b:hover { color: var(--color-fg); }
+  .yr-b[aria-pressed='true'] { background: var(--color-fg); color: #fff; }
+  .hm-head .yr-seg { margin: 0; }
+  .hm-pt tr[title] { cursor: pointer; } .hm-pt tr[title]:hover td { background: var(--color-panel); } .hm-pt tr.on td { background: #e9f1fc; }
+  .hm-pb { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; } .hm-back { margin-left: auto; border: 1px solid var(--color-border-line); border-radius: 999px; background: #fff; padding: 1px 10px; font: inherit; font-size: 11.5px; cursor: pointer; } .hm-back:hover { background: var(--color-panel); }
+  .hm-pg.hm-pgg .hm-pt td.num { width: auto; white-space: nowrap; padding-left: 8px; }
+  .mo-grid.is-year { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .my-h { display: flex; align-items: baseline; gap: 7px; margin-bottom: 6px; } .my-h b { font-size: 14.5px; font-weight: 600; }
+  .my-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .my-big { display: flex; align-items: baseline; gap: 5px; font-variant-numeric: tabular-nums; } .my-big b { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 23px; line-height: 1.2; } .my-big b.mut { color: var(--color-fg-muted); } .my-big .k { font-size: 11.5px; color: var(--color-fg-muted); }
+  .my-sub { font-size: 12px; color: var(--color-fg-muted); margin: 2px 0 10px; }
+  .my-now { font-size: 12px; margin: -6px 0 10px; font-variant-numeric: tabular-nums; } .my-now b { font-weight: 600; }
+  .mb { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+  .mb-c { text-align: center; font-size: 10.5px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; } .mb-c:hover .mb-p { background: var(--color-panel); }
+  .mb-p { position: relative; height: 84px; border-bottom: 1px solid var(--color-border-line); margin-bottom: 3px; }
+  .mb-p i { position: absolute; bottom: 0; left: 8%; right: 8%; border-radius: 2px 2px 0 0; } .mb-p i.g { left: 10%; right: 10%; height: 2px; margin-bottom: -1px; border-radius: 1px; background: #141413; z-index: 1; } .mb-p i.a { left: 26%; right: 26%; background: #257de0; }
+  .mb-p i.e { left: 26%; right: 26%; background: #e4e2db; }
+  .mb { position: relative; padding-left: 32px; } .mb-ax { position: absolute; left: 0; right: 0; top: 0; height: 84px; pointer-events: none; } .mb-ax i { position: absolute; left: 32px; right: 0; height: 0; border-top: 1px solid #f0eee7; } .mb-ax span { position: absolute; right: 100%; top: -7px; margin-right: 6px; font-style: normal; font-size: 10px; line-height: 13px; color: #8a887f; font-variant-numeric: tabular-nums; }
+  .mb-ly { position: absolute; left: 32px; top: 0; width: calc(100% - 32px); height: 84px; overflow: visible; pointer-events: none; } .mb-ly polyline { fill: none; stroke: #a3a19a; stroke-width: 1.5; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+  .mb-lg { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 9px; font-size: 12px; color: var(--color-fg); } .mb-lg[hidden] { display: none; }
+  .mb-li { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; } .mb-li i { display: inline-block; width: 9px; height: 13px; border-radius: 2px 2px 0 0; } .mb-li i:last-of-type { margin-right: 3px; }
+  .mb-li i.g { width: 16px; height: 2px; border-radius: 1px; background: #141413; } .mb-li i.e { background: #e4e2db; } .mb-li i.p { width: 20px; height: 0; border-top: 1.5px dashed #a3a19a; border-radius: 0; }
+  .my-card .mb-p, .my-card .mb-ly, .my-card .mb-ax { height: 170px; }
+  .mb-q { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 10px; border-top: 1px solid #f0eee7; padding-top: 8px; font-variant-numeric: tabular-nums; }
+  .mb-q > div { padding-left: 8px; border-left: 1px solid #f0eee7; min-width: 0; } .mb-q > div:first-child { padding-left: 0; border-left: 0; }
+  .mb-q span { display: block; font-size: 11px; color: var(--color-fg-muted); white-space: nowrap; } .mb-q b { font-size: 14px; font-weight: 600; } .mb-q .a.ok { color: var(--color-ok); } .mb-q .a.low { color: var(--color-warn); }
+  .pr-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+  .pr-t, .gr-t { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .pr-t th, .gr-t th { font-weight: 500; font-size: 11.5px; color: var(--color-fg-muted); text-align: left; padding: 4px 8px 5px; white-space: nowrap; border-bottom: 1px solid var(--color-border-line); }
+  .pr-t th.num, .pr-t td.num, .gr-t th.num, .gr-t td.num { text-align: right; } .pr-t tr.pr-g th { border-bottom: 0; padding: 6px 8px 0; text-align: center; color: var(--color-fg); }
+  .pr-t td, .gr-t td { padding: 4px 8px; white-space: nowrap; border-bottom: 1px solid #f3f1ea; } .pr-t tbody tr:last-child td, .gr-t tbody tr:last-child td { border-bottom: 0; }
+  .pr-t th.b, .pr-t td.b, .pr-t tr:nth-child(2) th:nth-child(5) { border-left: 1px solid var(--color-border-line); }
+  .pr-t td.mut, .gr-t td.mut, .pr-b .mut { color: var(--color-fg-muted); } .pr-t td.neg { color: var(--color-warn); }
+  .pr-t tbody tr, .gr-t tr.is-l, .gr-t tr.is-sum { cursor: pointer; } .pr-t tbody tr:hover td, .gr-t tr.is-l:hover td { background: var(--color-panel); }
+  .pr-t tr.is-sum td, .gr-t tr.is-sum td { font-weight: 600; background: var(--color-panel); } .pr-t tr.on:not(.is-sum) td, .gr-t tr.on:not(.is-sum) td { background: #e9f1fc; }
+  .pr-t tr.is-out td { color: var(--color-fg-muted); } .pr-n button, .gr-n button { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+  .pr-sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 7px; }
+  .pr-b { width: 118px; } .pr-bar { display: inline-block; vertical-align: middle; width: 54px; height: 7px; border-radius: 4px; background: #efede6; overflow: hidden; margin-right: 7px; } .pr-bar i { display: block; height: 100%; } .pr-bar i.ok { background: var(--color-ok); } .pr-bar i.run { background: #257de0; } .pr-bar i.low { background: var(--color-warn); }
+  .dp-t { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; } .dp-t th { font-weight: 500; font-size: 11.5px; color: var(--color-fg-muted); text-align: left; padding: 6px 12px; white-space: nowrap; border-bottom: 1px solid var(--color-border-line); }
+  .dp-t td { padding: 5px 12px; white-space: nowrap; border-bottom: 1px solid #f3f1ea; } .dp-t tbody tr:last-child td { border-bottom: 0; } .dp-t th.num, .dp-t td.num { text-align: right; } .dp-t .my-dot { margin-right: 7px; } .dp-t td.mut { color: var(--color-fg-muted); } .dp-t td.pos { color: var(--color-ok); } .dp-t td.neg { color: var(--color-warn); }
+  .dp-t .is-team td { font-weight: 600; } .dp-t .is-sum td { font-weight: 600; background: var(--color-panel); } .dp-t .is-reg .dp-n { padding-left: 32px; }
+  @media (max-width: 680px) { .dp-t { font-size: 12px; } .dp-t th, .dp-t td { padding-left: 3px; padding-right: 4px; } .dp-t th { white-space: normal; } .dp-t th:first-child, .dp-t td:first-child { padding-left: 8px; } .dp-t .is-reg .dp-n { padding-left: 20px; } }
+  .pr-more { border: 0; background: none; font: inherit; font-size: 12.5px; color: var(--color-fg-muted); cursor: pointer; padding: 7px 8px; } .pr-more:hover, .pr-x:hover { color: var(--color-fg); text-decoration: underline; }
+  .pr-x { margin-left: auto; border: 0; background: none; font: inherit; font-size: 12px; color: var(--color-fg-muted); cursor: pointer; } .pr-note { margin: 9px 0 0; line-height: 1.55; } .pr-r .mb-p, .pr-r .mb-ly, .pr-r .mb-ax { height: 130px; }
+  .gr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 12px; align-items: start; }
+  .gr-card .hp-tw { border: 0; border-radius: 0; } .gr-seg { margin: 0 0 8px; flex-wrap: wrap; } .gr-n .my-dot { margin-right: 7px; }
+  .gr-t .gr-n { max-width: 210px; overflow: hidden; text-overflow: ellipsis; } .gr-co { font-weight: 500; } .gr-s { margin-left: 6px; font-size: 11px; color: var(--color-fg-muted); }
+  .gr-t th, .gr-t td { padding-left: 5px; padding-right: 5px; } .gr-t .gr-c { width: 100px; text-align: right; } .gr-bar { position: relative; display: inline-block; vertical-align: middle; width: 46px; height: 9px; margin-right: 6px; background: linear-gradient(#cfccc2, #cfccc2) center / 1px 100% no-repeat; }
+  .gr-bar i { position: absolute; top: 0; bottom: 0; } .gr-bar i.pos { left: 50%; background: var(--color-ok); border-radius: 0 2px 2px 0; } .gr-bar i.neg { right: 50%; background: var(--color-warn); border-radius: 2px 0 0 2px; }
+  .gr-d { display: inline-block; min-width: 36px; } .gr-t .pos { color: var(--color-ok); } .gr-t .neg { color: var(--color-warn); } .gr-t td.gr-p { font-weight: 600; } .gr-t td.gr-p.mut { font-weight: 400; } .gr-d.mut { color: var(--color-fg-muted); }
+  @media (max-width: 1150px) { .mo-grid.is-year { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gr-grid, .pr-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 680px) { .mo-grid.is-year { grid-template-columns: minmax(0, 1fr); } .pr-t td, .pr-t th, .gr-t td, .gr-t th { padding-left: 5px; padding-right: 5px; } .pr-t th:nth-child(4):not(.b), .pr-t td:nth-child(4), .pr-t th:nth-child(2):not(.b):not([colspan]), .pr-t td:nth-child(2), .gr-grid:not(.is-pre) .gr-t th:nth-child(2), .gr-grid:not(.is-pre) .gr-t td:nth-child(2), .gr-grid.is-pre .gr-t th:nth-child(3), .gr-grid.is-pre .gr-t td:nth-child(3), .gr-grid.is-pre .gr-c { display: none; } .gr-t th { white-space: normal; } .pr-t tr.pr-g { display: none; } .pr-bar { display: none; } .pr-b { width: auto; text-align: right; } .gr-bar { display: none; } .gr-t .gr-c { width: auto; } .gr-t .gr-n { max-width: 118px; } .gr-s { display: block; margin: 0; } }
+  @media (max-width: 680px) { .yr-seg { display: flex; } .yr-b { flex: 1; justify-content: center; padding: 8px 6px; } .hm-head .yr-seg { width: 100%; } }
+  .hp-chips > .hp-hint { align-self: center; }
+  .mo-yt td { vertical-align: top; } .mo-yt .mo-n { max-width: none; } .mo-yt td b.ok { color: var(--color-ok); } .mo-yt td b.low { color: var(--color-warn); } .mo-yt td.mo-y { background: var(--color-panel); }
+  .pl-gr { text-align: right; } .pl-gr b { font-weight: 500; } .pl-gr b.neg { color: var(--color-warn); } .pl-gr b.pos { color: var(--color-ok); } .pl-gr b.mut { color: var(--color-fg-muted); font-weight: 400; }
   @media (max-width: 1100px) { .mo-grid { grid-template-columns: minmax(0, 1fr); } }
   /* 홈 탭 */
-  .hm { max-width: 1080px; }
-  .hm-head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; margin: 6px 0 18px; }
+  .hm-head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-start; justify-content: space-between; margin: 6px 0 18px; }
+  .sl-head { flex-wrap: nowrap; } .sl-head .hp-lede { flex: 1; min-width: 0; margin: 0; padding-top: 4px; } .sl-head .yr-seg { flex: none; }
+  @media (max-width: 680px) { .sl-head { flex-wrap: wrap; } .sl-head .hp-lede { flex-basis: 100%; } }
   .hm-hi { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 26px; margin: 0; letter-spacing: -.01em; }
   .hm-date { color: var(--color-fg-muted); font-size: 13px; margin-top: 4px; }
   .hm-alerts { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -803,6 +864,7 @@
   .hm-pt td.ok { color: var(--color-ok); } .hm-pt td.warn { color: var(--color-warn); }
   .hm-pt i.sw { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
   .hm-tip { position: absolute; z-index: 20; pointer-events: none; background: #fff; border: 1px solid var(--color-border-line); border-radius: 8px; box-shadow: 0 4px 14px rgba(20,20,19,.12); padding: 7px 10px; font-size: 12px; min-width: 140px; }
+  .hm-tip.is-fix { position: fixed; }
   .hm-tip div { display: flex; align-items: center; gap: 6px; line-height: 1.6; } .hm-tip div.h { font-weight: 600; margin-bottom: 2px; }
   .hm-tip div b { margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; font-weight: 500; }
   .hm-tip .sw { width: 8px; height: 8px; border-radius: 2px; flex: none; }
@@ -1487,13 +1549,14 @@
         <section class='hb-pane hm' id='tab-home' role='tabpanel' aria-label='홈' hidden>
 <header class='hm-head'>
 <div><h1 class='hm-hi' data-draw='hmhello'>&nbsp;</h1><div class='hm-date' data-draw='hmdate'>&nbsp;</div></div>
+<div class='yr-seg' data-draw='hmyears' role='group' aria-label='연도 보기'></div>
 </header>
 <section class='hm-notice' data-draw='hmnotice' aria-label='전하는 말'></section>
 <section class='hm-sec' aria-label='실적·제품 그래프'>
 <div class='hm-sh'><h2>실적 · 제품 흐름</h2><div class='hm-meta'>백만원 · 실적은 매출관리시트(실시간), 제품은 ERP 결산(월 결산 반영 때 갱신, NuSmile·법인 제외)</div><div class='hm-teams' data-draw='hmscope'></div></div>
 <div class='hm-charts'>
-<div class='hm-chart'><div class='hm-ch-h'><b>월별 실적</b><span>월별 현황판</span><a class='hm-link' data-go='매출 실적' href='#' role='button'>매출 실적 →</a></div><div class='hm-svg' data-draw='hmmchart'></div><div class='hm-ytd hm-ytd-b' data-draw='hmytd'></div><div data-draw='hmrlegend'></div></div>
-<div class='hm-chart'><div class='hm-ch-h'><b>제품군별 월 매출</b><span>ERP 결산</span><a class='hm-link' data-go='리포트' href='#' role='button'>리포트 →</a></div><div class='hm-svg' data-draw='hmpchart'></div><div class='hm-ytd hm-ytd-b' data-draw='hmpytd'></div><div class='hm-plg' data-draw='hmplegend'></div></div>
+<div class='hm-chart'><div class='hm-ch-h'><b>월별 실적</b><span>매출관리 현황판</span><a class='hm-link' data-go='매출 실적' href='#' role='button'>매출 실적 →</a></div><div class='hm-svg' data-draw='hmmchart'></div><div class='hm-ytd hm-ytd-b' data-draw='hmytd'></div><div data-draw='hmrlegend'></div></div>
+<div class='hm-chart'><div class='hm-ch-h'><b data-draw='hmptitle'>제품군별 월 매출</b><span data-draw='hmpsrc'>ERP 결산</span><a class='hm-link' data-go='리포트' href='#' role='button'>리포트 →</a></div><div class='hm-svg' data-draw='hmpchart'></div><div class='hm-ytd hm-ytd-b' data-draw='hmpytd'></div><div class='hm-plg' data-draw='hmplegend'></div></div>
 </div>
 <div data-draw='hmdiff'></div>
 <div data-draw='hmunmap'></div>
@@ -1776,7 +1839,10 @@
 </section>
 
         <section class='hb-pane' id='tab-sales' role='tabpanel' aria-label='매출 실적' hidden>
+<header class='hm-head sl-head'>
 <p class='hp-lede' data-draw='saleslede'>…</p>
+<div class='yr-seg' data-draw='opsyears' role='group' aria-label='연도 보기'></div>
+</header>
 <div class='hp-bar'>
 <div class='hp-row'><span class='hp-rl'>팀</span><div class='hp-chips' data-draw='opsteams' role='group' aria-label='팀 선택'></div></div>
 <div class='hp-row'><span class='hp-rl'>담당자</span><div class='hp-chips' data-draw='opsowners' data-source='team' role='group' aria-label='담당자 선택'></div></div>
@@ -1789,38 +1855,48 @@
 </div></div>
 </div>
 <section class='hp-kpis is-6' id='sales-kpis' aria-label='팀·담당자 실적'>
-<div class='hp-kpi'><div class='hp-kl'>올해 실적 <span class='hb-u'>백만원</span></div><div class='hp-kv dash-skeleton' data-draw='skpi' data-source='plan_kpi' data-field='팀실적' data-row='0'>—</div><div class='hp-ks' data-draw='skme' data-field='개인실적'></div></div>
+<div class='hp-kpi'><div class='hp-kl'><span data-draw='sklabel' data-field='실적'>올해 실적</span> <span class='hb-u'>백만원</span></div><div class='hp-kv dash-skeleton' data-draw='skpi' data-source='plan_kpi' data-field='팀실적' data-row='0'>—</div><div class='hp-ks' data-draw='skme' data-field='개인실적'></div></div>
 <div class='hp-kpi'><div class='hp-kl'>경영 목표 <span class='hb-u'>백만원</span></div><div class='hp-kv dash-skeleton' data-draw='skpi' data-source='plan_kpi' data-field='팀목표' data-row='0'>—</div><div class='hp-ks' data-draw='skme' data-field='개인목표'></div></div>
 <div class='hp-kpi'><div class='hp-kl'>달성율</div><div class='hp-kv dash-skeleton' data-draw='skpi' data-source='plan_kpi' data-field='팀달성율' data-row='0'>—</div><div class='hp-ks' data-draw='skme' data-field='개인달성율'></div></div>
-<button type='button' class='hp-kpi is-link' data-pick='진도 미달' aria-pressed='false' title='누르면 아래 목표 표에서 진도 미달 거래처만 봅니다'><div class='hp-kl'>목표 진도차 <span class='hb-u'>백만원</span></div><div class='hp-kv dash-skeleton' data-draw='skpi' data-source='plan_kpi' data-field='팀진도차' data-row='0'>—</div><div class='hp-ks' data-draw='skme' data-field='개인진도차'></div></button>
-<div class='hp-kpi'><div class='hp-kl'>연말 예상 <span class='hb-u'>백만원</span></div><div class='hp-kv dash-skeleton' data-draw='skpi' data-source='plan_kpi' data-field='팀예상' data-row='0'>—</div><div class='hp-ks' data-draw='skme' data-field='개인예상'></div></div>
-<div class='hp-kpi'><div class='hp-kl'>전년 대비</div><div class='hp-kv dash-skeleton' data-draw='skpi' data-source='plan_kpi' data-field='팀전년대비' data-row='0'>—</div><div class='hp-ks' data-draw='skme' data-field='개인전년대비'></div></div>
+<button type='button' class='hp-kpi is-link' data-pick='진도 미달' aria-pressed='false' title='누르면 아래 권역별 표에서 챙길 거래처만 봅니다'><div class='hp-kl'><span data-draw='sklabel' data-field='진도차'>목표 진도차</span> <span class='hb-u'>백만원</span></div><div class='hp-kv dash-skeleton' data-draw='skpi' data-source='plan_kpi' data-field='팀진도차' data-row='0'>—</div><div class='hp-ks' data-draw='skme' data-field='개인진도차'></div></button>
+<div class='hp-kpi'><div class='hp-kl'>예상치 <span class='hb-u'>백만원</span></div><div class='hp-kv dash-skeleton' data-draw='skpi' data-source='plan_kpi' data-field='팀예상' data-row='0'>—</div><div class='hp-ks' data-draw='skme' data-field='개인예상'></div></div>
+<div class='hp-kpi'><div class='hp-kl'><span data-draw='sklabel' data-field='전년대비'>전년 대비</span></div><div class='hp-kv dash-skeleton' data-draw='skpi' data-source='plan_kpi' data-field='팀전년대비' data-row='0'>—</div><div class='hp-ks' data-draw='skme' data-field='개인전년대비'></div></div>
 </section>
 <section class='hp-sec' id='sales-month'>
-<div class='hp-sechead'><div><h2>월간 현황 · 팀별</h2><div class='hp-sub'>매출관리 월별 현황판 · 백만원 · 직전달 · 이번달 · 다음달</div></div></div>
+<div class='hp-sechead'><div><h2>월간 현황 · 팀별</h2><div class='hp-sub'>매출관리 현황판 · 백만원 · <span data-draw='monthsub'>직전달 · 이번달 · 다음달</span></div></div></div>
+<div class='mb-lg' data-draw='monthleg' hidden></div>
 <div class='mo-grid' data-draw='monthly'></div>
 </section>
 <div id='sales-goalwrap'>
 <div class='hp-fbar' data-draw='salespick' hidden></div>
+<section class='hp-sec' id='sales-dept' hidden>
+<div class='hp-sechead'><div><h2>권역별 목표 대비 · <span data-draw='teamname'>—</span></h2><div class='hp-sub' data-draw='deptsub'></div></div></div>
+<div data-draw='plandept'></div>
+</section>
+<section class='hp-sec' id='sales-prod' hidden>
+<div class='hp-sechead'><div><h2>제품별 목표 · <span data-draw='teamname'>—</span></h2><div class='hp-sub' data-draw='prodsub'></div></div></div>
+<div data-draw='planprod'></div>
+</section>
 <section class='hp-sec' id='sales-plan'>
-<div class='hp-sechead'><div><h2>사내 목표 대비 · 권역별</h2><div class='hp-sub'>매출관리 현황판 · 백만원 · 권역 머리 = 권역 합계 · 계약 목표는 CRM 탭 '계약 관리'로 옮겼습니다</div></div></div>
+<div class='hp-sechead'><div><h2 data-draw='planh2'>사내 목표 대비 · 권역별</h2><div class='hp-sub'><span data-draw='plansub'></span> · 계약 목표는 CRM 탭 '계약 관리'</div></div></div>
 <div class='pl-grid dash-skeleton' data-draw='planregions' data-source='plan_cust'></div>
 </section>
-<p class='hb-legend'><i class='hp-dot ok'></i>달성·달성 예상 <i class='hp-dot run'></i>진도 정상 <i class='hp-dot bad'></i>진도 미달 <i class='hp-dot neu'></i>목표 없음·기간 밖 · 진도 = 올해 지난 비율만큼의 목표</p>
+<p class='hb-legend' data-draw='planlegend'><i class='hp-dot ok'></i>달성·달성 예상 <i class='hp-dot run'></i>진도 정상 <i class='hp-dot bad'></i>진도 미달 <i class='hp-dot neu'></i>목표 없음·기간 밖 · 진도 = 올해 지난 비율만큼의 목표</p>
 </div>
 <section class='hp-sec' id='sales-erp'>
-<div class='hp-sechead'><div><h2>ERP 매출 추이 <span class="hb-u">백만원</span></h2><div class='hp-sub'>ERP <span data-draw='erpasof' data-source='ext_info'>—</span>까지 · 올해 <b data-draw='erpkpi' data-source='erp_kpi' data-field='올해' data-row='0'>—</b>, 전년 같은 기간 대비 <b data-draw='erpkpi' data-source='erp_kpi' data-field='증감률' data-row='0'>—</b><span class='erp-notice' data-draw='erp-flag' hidden></span></div></div></div>
+<div class='hp-sechead'><div><h2>ERP 매출 추이 <span class="hb-u">백만원</span></h2><div class='hp-sub'>ERP <span data-draw='erpasof' data-source='ext_info'>—</span>까지 · <span data-draw='erpyear'>올해</span> <b data-draw='erpkpi' data-source='erp_kpi' data-field='올해' data-row='0'>—</b>, 전년 같은 기간 대비 <b data-draw='erpkpi' data-source='erp_kpi' data-field='증감률' data-row='0'>—</b><span class='erp-notice' data-draw='erp-flag' hidden></span></div></div></div>
+<div class='hp-empty' data-draw='erpnone' hidden></div>
 <div class='erp-split'>
-<div class='rp-card' id='sales-erp-chart'><div class='erp-ch'><b>월별</b><span>올해 막대 · 전년 선</span><div class='hp-seg' data-draw='erpmixseg' role='group' aria-label='막대 나누기'></div></div><div class='rp-chart dash-skeleton' data-draw='erpchart' data-source='erp_month'></div></div>
+<div class='rp-card' id='sales-erp-chart'><div class='erp-ch'><b>월별</b><span><span data-draw='erpyear'>올해</span> 막대 · 전년 선</span><div class='hp-seg' data-draw='erpmixseg' role='group' aria-label='막대 나누기'></div></div><div class='rp-chart dash-skeleton' data-draw='erpchart' data-source='erp_month'></div></div>
 <div class='erp-side'>
-<div class='rp-card' id='sales-erp-region'><div class='erp-ch'><b>어디서 팔았나</b><span>올해 · 전년 같은 기간 대비</span><div class='hp-seg' data-draw='erpregseg' role='group' aria-label='묶음'></div></div><div class='rp-chart dash-skeleton' data-draw='erpregion' data-source='erp_region'></div></div>
-<div class='rp-card' id='sales-erp-fam'><div class='erp-ch'><b>무엇을 팔았나</b><span>제품군 · 올해 · 전년 같은 기간 대비</span></div><div class='rp-chart dash-skeleton' data-draw='erpfam' data-source='erp_region'></div></div>
+<div class='rp-card' id='sales-erp-region'><div class='erp-ch'><b>어디서 팔았나</b><span><span data-draw='erpyear'>올해</span> · 전년 같은 기간 대비</span><div class='hp-seg' data-draw='erpregseg' role='group' aria-label='묶음'></div></div><div class='rp-chart dash-skeleton' data-draw='erpregion' data-source='erp_region'></div></div>
+<div class='rp-card' id='sales-erp-fam'><div class='erp-ch'><b>무엇을 팔았나</b><span>제품군 · <span data-draw='erpyear'>올해</span> · 전년 같은 기간 대비</span></div><div class='rp-chart dash-skeleton' data-draw='erpfam' data-source='erp_region'></div></div>
 </div>
 </div>
 <details class='hb-more' id='sales-erp-cust'><summary>거래처별 보기</summary>
 <div class='hp-tw dash-skeleton'>
 <table class='hp-t hb-c' data-source='erp_cust' data-row-key='거래처'>
-<thead><tr><th data-field='거래처'>거래처</th><th class='num' data-field='올해'>올해 (기준일까지, 백만원)</th><th class='num' data-field='증감률'>전년 같은 기간 대비</th></tr></thead>
+<thead><tr><th data-field='거래처'>거래처</th><th class='num' data-field='올해'><span data-draw='erpyear'>올해</span> (기준일까지, 백만원)</th><th class='num' data-field='증감률'>전년 같은 기간 대비</th></tr></thead>
 <tbody data-draw='erpcusttable'></tbody>
 </table>
 </div>
@@ -1842,7 +1918,12 @@
 <dl>
 <dt>주문 주기</dt><dd>ERP 결산 집계(2018~)의 거래처별 매출 발생일을 표준 회사명으로 묶고, ERP 마지막 날 이후는 매출관리 선적 완료 날짜로 이어 붙입니다. 7일 안에 몰린 날은 한 번의 주문으로 셉니다. 평균 주기 = 최근 7회 주문의 (마지막 − 처음) ÷ 6. 3년 넘게 주문이 없는 휴면 거래처는 뺍니다(진행 중 PI가 있으면 남김). 경과일이 평균의 1.5배 이상이면 주기 초과, 1배 이상이면 주기 도래. 선적 전 PI가 있으면 진행 중으로 따로 묶고, 선적 3회 미만은 이력 부족으로 둡니다.</dd>
 <dt>담당자</dt><dd>① CRM Company 탭 담당자(이름이 같거나 거래처 매핑의 CRM·표준 회사명으로 이어지는 경우) → ② 매출관리 DB 탭 담당자 → ③ 거래처 매핑 탭 담당자 순으로 찾습니다. 선적·입금·매출 실적 탭이 모두 이 기준을 씁니다. 계약 목표는 Contract 탭 담당자 열을 씁니다.</dd>
-<dt>사내 목표</dt><dd>매출관리시트 '연도/분기별 현황판' 탭의 경영 목표·실적·예상(백만원)을 그대로 씁니다. 팀 숫자는 팀 합계 행(유럽은 현황판의 '유럽 지사' 한 줄 — 거래처별 목표 없이 유럽 하나로 관리), 담당자 숫자는 그 담당자 거래처 행을 더한 값이라 반올림 차이가 날 수 있습니다.</dd>
+<dt>연도</dt><dd>26년은 매출관리시트 '연도/분기별·월별 현황판', 27년은 '부서별·거래처별 현황판' 탭을 읽습니다. 27년은 거래처별 목표가 없어 거래처·권역을 성장율로 보고(현황판에 줄이 없는 곳과 유럽 거래처까지 나오도록 '매출 관리' 탭에서 현황판과 같은 규칙으로 직접 더하며, 26·27년 기록이 하나도 없는 거래처는 뺍니다), 사내 목표는 팀의 제품별 목표로 봅니다. 성장율은 기준일까지 누계를 전년 같은 기간과 비교합니다. ERP 매출도 고른 해 것을 보여 주고, 주문 주기는 늘 오늘 기준입니다. 27년 유럽은 해외영업본부 소속입니다. 끝난 해는 저장해 둔 숫자를 바로 보여 주고 하루에 한 번 시트와 다시 맞춥니다. 끝난 해 시트를 고친 뒤 바로 보려면 위쪽 '새로고침'을 누르세요.</dd>
+<dt>사내 목표</dt><dd>매출관리시트 현황판의 경영 목표·실적·예상(백만원)을 그대로 씁니다. 팀 숫자는 팀 합계 행(유럽은 현황판의 '유럽 지사' 한 줄 — 거래처별 목표 없이 유럽 하나로 관리), 담당자 숫자는 그 담당자 거래처 행을 더한 값이라 반올림 차이가 날 수 있습니다.</dd>
+<dt>권역별 목표</dt><dd>매출관리시트 '부서별 현황판 (`27)'의 팀 아래 권역 소계를 시트 순서대로 보여 줍니다. 권역은 팀 합계의 내역이라 본부 소계에는 팀만 더합니다. 달성율 = 27년 실적 ÷ 27년 목표, 성장율 = 27년 실적 ÷ 26년 연간 실적 − 1(현황판 1년 칸과 같음)이고, 27년 실적이 없으면 비워 둡니다. 목표가 0인 권역은 '목표 미정'이며 시트에 금액을 넣으면 나타납니다. 권역의 월별 목표는 팀 월 목표 비중으로 나눈 값이라 보여 주지 않습니다.</dd>
+<dt>목표 진도차</dt><dd>실적에서 '오늘까지 채웠어야 할 목표'를 뺀 값입니다. 27년부터는 월 목표를 씁니다: 끝난 달은 월 목표 전부, 이번 달은 지난 날짜 비율만큼 더합니다. 26년은 연간 목표에 올해 지난 비율을 곱한 값과 비교합니다.</dd>
+<dt>예상치</dt><dd>연말 전망이 아니라, 지금 '매출 관리' 탭에 올라온 건 가운데 선적일이 그 해인 것을 더한 값입니다(선적 완료 + 대기 중·선적·생산 진행 중 + PI 컨펌 중 + P.O 예상). 현황판의 '예상 3'과 같습니다. 새 건이 등록되면 계속 바뀝니다.</dd>
+<dt>제품별 목표</dt><dd>매출관리시트 '27 제품별 경영 (원)' 탭의 팀별 제품계정 목표입니다. 실적은 ERP 결산 자료를 같은 제품 이름으로 묶은 값이라, 매출관리 실적(선적일·PI 총액)과 조금 다릅니다. 매몰재 = Amber Vest, 기타 = 운임 등 부대수익과 그 밖의 품목입니다. NuSmile은 뺍니다. 달성율은 결산이 끝난 달까지의 목표와 비교합니다.</dd>
 <dt>계약 목표</dt><dd>CRM Contract 탭의 계약 금액·실적(계약 통화). 계약 시작 연도를 1년차로 봅니다.</dd>
 <dt>ERP 매출</dt><dd>원화(백만원) 기준입니다. Sales Performance Report와 같은 ERP 파일(DB 원장 + ECOUNT)입니다. 팀은 홈 그래프와 같은 기준으로 정합니다: ERP 부서 → 담당자의 CRM 팀 → 해외영업팀 부서는 권역으로 추정. 미국·중국 법인 권역과 본부 밖 부서는 뺍니다. 파일은 복사본이라 원본 리포트를 갱신해도 여기는 바뀌지 않습니다.</dd>
 </dl>
@@ -2215,7 +2296,7 @@
   };
   R.OTHER = 'Remaining families';
   // 제품군 고정색 (사용자 지정 12/21): 홈·매출 실적·리포트 공통. Others는 회색 계열, 그 밖(기타)은 연회색.
-  R.FAMCOL = { 'Amber Mill': '#e8609a', 'Amber Mill H': '#257de0', 'Amber Mill Direct': '#9c5a2a', 'Amber Press': '#d98a5f',
+  R.FAMCOL = { 'Amber Mill': '#e8609a', 'Amber Mill H': '#257de0', 'Amber Mill Direct': '#9c5a2a', 'Amber DryMill': '#1f3a68', 'Amber Press': '#d98a5f',
     'Rosetta SP': '#5b3fa8', 'Rosetta SM': '#a98be0', 'Zirtooth': '#5cb85c', 'Amber Vest': '#f28a1e', 'Amber Arte': '#00a3a3', 'Others': '#8a8f98' };
   R.FAM = Object.keys(R.FAMCOL);
   R.famColor = function (f) { return R.FAMCOL[f] || '#c9c6bb'; };
@@ -3011,7 +3092,7 @@ var HUB = (function () {
 <script>
 /* 홈 탭: 기반 탭(CRM·선적·입금·매출 실적)의 핵심만 요약. 자세한 내용은 각 탭에서. */
 HUB.register('홈', (function () {
-  var dash = null;
+  var dash = null, syncYear = function () { };
   function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
   var f0 = function (v) { return v == null ? '—' : Math.round(v).toLocaleString('en-US'); };
@@ -3228,11 +3309,38 @@ HUB.register('홈', (function () {
       if (s && (TEAMS.indexOf(s) >= 0 || s === '해외영업본부')) return s;
       return myTeamKey() || '해외영업본부';
     };
-    var CHARTS = ['hmscope', 'hmytd', 'hmpytd', 'hmdiff', 'hmmchart', 'hmpchart', 'hmplegend', 'hmrlegend', 'hmunmap'];
+    // ---------- 연도 보기 (12/24): 두 해 자료를 한 번에 받아 두고 버튼으로 바로 바꿈. 매출 실적 탭과 함께 씀 ----------
+    var yr = function () { return OPS.yearOf(dash.raw() || {}); };
+    var curY = function () { return Number(((dash.raw() || {}).today || '').slice(0, 4)); };
+    var V = function () { return ((dash.raw() || {}).by_year || {})[yr()] || {}; };
+    var pyl = function () { return String(yr() - 1).slice(2) + '년'; };
+    /** 고른 해에서 지난 달 수(이번 달 포함): 끝난 해 12, 아직 안 온 해 0 */
+    var monN = function () { return yr() < curY() ? 12 : yr() > curY() ? 0 : Number(dash.raw().today.slice(5, 7)); };
+    var shownY = null;
+    var drawYear = function () { shownY = yr(); dash.draw('hmyears'); CHARTS.forEach(function (n) { dash.draw(n); }); };
+    syncYear = function () { if ((dash.raw() || {}).years && shownY !== yr()) drawYear(); };
+    dash.draw('hmyears', function (el) { var d = dash.raw() || {}; if (!d.years) return; shownY = yr(); OPS.yearSeg(el, d, drawYear); });
+    // 제품군 하나만 보기(12/24): 아래 목록에서 누름. 고른 해·범위에 없으면 전체로
+    var pickF = '';
+    var one = function () {
+      if (!pickF) return null; var G = goals(), q = pdata();
+      var f = (G || (q && q.s) || []).filter(function (x) { return x.제품군 === pickF; })[0]; if (!f) return null;
+      return { f: f, g: G ? f.월 : null, a: G ? f.실적월 : f.월, p: f.전년월 || [], LM: q ? q.p.LM : 0, 기준: q ? q.p.기준 : '' };
+    };
+    var setF = function (n) { pickF = pickF === n ? '' : n; ['hmptitle', 'hmpytd', 'hmpchart', 'hmplegend'].forEach(function (x) { dash.draw(x); }); };
+    /** 목록 줄을 누르면 그 제품군만 */
+    var rowPick = function (tr, n) {
+      var c = tr.querySelector('td.n'), s = c.querySelector('span'), b = mk('button', 'hm-pb', n); b.type = 'button'; s.replaceWith(b);
+      var on = !!one() && pickF === n; b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (on) tr.className = 'on'; tr.title = on ? '다시 누르면 전체 보기' : '누르면 이 제품만 봅니다';
+      tr.addEventListener('click', function () { setF(n); }); return tr;
+    };
+    dash.draw('hmptitle', function (el) { var o = one(); if (o) { el.textContent = pickF; return; } el.textContent = goals() ? '제품군별 목표·매출' : '제품군별 월 매출'; });
+    dash.draw('hmpsrc', function (el) { el.textContent = goals() ? '제품별 경영 목표 · ERP 결산' : 'ERP 결산'; });
+    var CHARTS = ['hmptitle', 'hmpsrc', 'hmscope', 'hmytd', 'hmpytd', 'hmdiff', 'hmmchart', 'hmpchart', 'hmplegend', 'hmrlegend', 'hmunmap'];
     dash.draw('hmscope', function (el) {
       var d = dash.raw() || {}; el.replaceChildren(); if (!d.today) return;
       var cur = scope();
-      TEAMS.concat(['해외영업본부']).forEach(function (t) {
+      ['해외영업본부'].concat(TEAMS).forEach(function (t) {
         var b = mk('button', 'hm-tchip' + (t === cur ? ' on' : '')); b.type = 'button';
         if (TCOL[t]) { var sw = mk('i', 'sw'); sw.style.background = TCOL[t]; b.append(sw); }
         b.append(mk('span', '', TSHORT[t]));
@@ -3277,33 +3385,36 @@ HUB.register('홈', (function () {
       var s = mseries(), q = pdata(), dmax = 0, tmax = 0;
       if (s) s.forEach(function (v) { dmax = Math.max(dmax, v[0] || 0, v[2] || 0, v[3] || 0); tmax = Math.max(tmax, v[1] || 0); });
       if (q) for (var i = 0; i < q.p.LM; i++) dmax = Math.max(dmax, q.s.reduce(function (a, f) { return a + (f.월[i] || 0); }, 0));
-      return niceMax(Math.max(dmax, Math.min(tmax, dmax * 1.15)) || 1);
+      var G = goals(), LM = q ? q.p.LM : 0; if (G) for (var j = LM; j < 12; j++) dmax = Math.max(dmax, G.reduce(function (a, f) { return a + f.월[j]; }, 0)); // 결산 전 달은 목표 막대
+      return niceMax(Math.max(dmax, monN() ? Math.min(tmax, dmax * 1.15) : tmax) || 1);
     }
     var MO = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
     var sum = function (a, b) { return (a || 0) + (b || 0); };
 
     // ---------- 월별 실적 (백만원, 월별 현황판·실시간) ----------
-    function mseries(t) { var d = dash.raw() || {}; return ((d.month_series || {}).series || {})[t || scope()]; }
+    function mseries(t) { return ((V().month_series || {}).series || {})[t || scope()]; }
     // 12/22: 팀이면 권역별 누계·전년 같은 기간 대비 (제품군 목록과 같은 모양)
     dash.draw('hmrlegend', function (el) {
       var d = dash.raw() || {}, sc = scope(), s = mseries(); el.replaceChildren();
       var HQ = sc === '해외영업본부';
-      var RG = !HQ && (((d.month_series || {}).regions || {})[sc] || []);
+      var RG = !HQ && (((V().month_series || {}).regions || {})[sc] || []);
       if (!s || !d.today || (!HQ && (!RG || !RG.length))) return;
-      var M = Number(d.today.slice(5, 7)), sum = function (a) { var t = 0; for (var i = 0; i < M; i++) t += (a[i] || 0); return t; };
+      var M = monN(), pre = !M; if (pre) M = 12; // 아직 안 온 해는 전년 한 해 실적만
+      var sum = function (a) { var t = 0; for (var i = 0; i < M; i++) t += (a[i] || 0); return t; };
       // 12/22: 본부면 팀별(같은 모양). 팀 색·짧은 이름은 차트 범례와 같게
-      var rows = HQ ? TEAMS.map(function (t) { var x = mseries(t); return x && { 이름: TSHORT[t], 색: TCOL[t], a: sum(x.map(function (v) { return v[2]; })), b: sum(x.map(function (v) { return v[0]; })) }; }).filter(Boolean)
+      var rows = HQ ? TEAMS.map(function (t) { var x = mseries(t); return x && { 이름: TSHORT[t], 색: TCOL[t], a: sum(x.map(function (v) { return v[2]; })), b: sum(x.map(function (v) { return v[0]; })), t: sum(x.map(function (v) { return v[1]; })) }; }).filter(Boolean)
         : RG.map(function (g) { return { 이름: g.권역, a: sum(g.v), b: sum(g.p || []) }; });
       var ta = 0, tb = 0; for (var i = 0; i < M; i++) { ta += s[i][2] || 0; tb += s[i][0] || 0; }
       var ra = rows.reduce(function (t, x) { return t + x.a; }, 0), rb = rows.reduce(function (t, x) { return t + x.b; }, 0);
       if (ta - ra > 0.5 || tb - rb > 0.5) rows.push({ 이름: '기타', a: Math.max(0, ta - ra), b: Math.max(0, tb - rb), 기타: true });
-      rows = rows.filter(function (x) { return x.a || x.b; }).sort(function (x, y) { return (x.기타 ? 1 : 0) - (y.기타 ? 1 : 0) || y.a - x.a; });
-      if (HQ) rows.sort(function (x, y) { return y.a - x.a; });
-      el.append(mk('div', 'hm-plh', '1~' + M + '월 ' + (HQ ? '팀별' : '권역별') + ' 누계 · 전년 같은 기간 대비'));
+      rows = rows.filter(function (x) { return x.a || x.b; }).sort(function (x, y) { return (x.기타 ? 1 : 0) - (y.기타 ? 1 : 0) || y.a - x.a || y.b - x.b; });
+      if (HQ) rows.sort(function (x, y) { return y.a - x.a || y.b - x.b; });
+      el.append(mk('div', 'hm-plh', pre ? (HQ ? '팀별 ' + yr() + '년 목표 · ' + pyl() + ' 실적 대비' : '권역별 ' + pyl() + ' 실적 (비교 기준)') : (M > 1 ? '1~' : '') + M + '월 ' + (HQ ? '팀별' : '권역별') + ' 누계 · 전년 같은 기간 대비'));
       var trs = rows.map(function (f) {
+        if (pre) f = { 이름: f.이름, 색: f.색, a: HQ ? f.t : f.b, b: HQ ? f.b : 0 };
         var tr = mk('tr'), g = f.b ? Math.round((f.a - f.b) / f.b * 100) : null;
         var n = mk('td', 'n'), sw = mk('i', 'sw'); sw.style.background = f.색 || RCOL[f.이름] || '#c9c6bb'; n.append(sw, mk('span', '', f.이름));
-        tr.append(n, mk('td', 'num', f0(f.a)), mk('td', 'num ' + (g == null ? '' : g >= 0 ? 'ok' : 'warn'), g == null ? '신규' : (g > 0 ? '+' : '') + g + '%'));
+        tr.append(n, mk('td', 'num', f0(f.a)), mk('td', 'num ' + (g == null ? '' : g >= 0 ? 'ok' : 'warn'), g == null ? (pre ? '' : '신규') : (g > 0 ? '+' : '') + g + '%'));
         return tr;
       });
       var half = Math.ceil(trs.length / 2), box = mk('div', 'hm-pg');
@@ -3312,24 +3423,30 @@ HUB.register('홈', (function () {
     });
     dash.draw('hmytd', function (el) {
       var s = mseries(), d = dash.raw() || {}; el.replaceChildren(); if (!s || !d.today) return;
-      var M = Number(d.today.slice(5, 7)), c = s[M - 1] || [], a = 0, t = 0, ly = 0;
+      var M = monN(), c = s[M - 1] || [], a = 0, t = 0, ly = 0;
       for (var i = 0; i < M; i++) { a += s[i][2] || 0; t += s[i][1] || 0; ly += s[i][0] || 0; }
       var pct = function (x, y) { return y ? Math.round(x / y * 100) : null; };
       var k = function (lbl, val, cls) { var x = mk('span', 'hm-k'); x.append(mk('span', '', lbl), mk('b', cls || '', val)); return x; };
       var cls = function (p, good) { return p == null ? '' : p >= good ? 'ok' : 'warn'; };
+      if (!M) { // 아직 안 온 해: 연간 목표와 전년
+        var gt = 0, gl = 0, q1 = 0; s.forEach(function (v, i) { gt += v[1] || 0; gl += v[0] || 0; if (i < 3) q1 += v[1] || 0; });
+        var p0 = mk('div', 'hm-kr'); p0.append(mk('span', 'hm-kh', '연간'), k('목표', f0(gt)), k(pyl() + ' 실적', f0(gl)), k('목표 증가', gl ? (gt >= gl ? '+' : '') + Math.round((gt / gl - 1) * 100) + '%' : '—'));
+        var p2 = mk('div', 'hm-kr'); p2.append(mk('span', 'hm-kh', '1월'), k('목표', f0(s[0][1])), k('1분기 목표', f0(q1)));
+        el.append(p0, p2); return;
+      }
       var p1 = pct(c[2], c[1]), pe = pct(c[3], c[1]), pa = pct(a, t), g = ly ? Math.round((a - ly) / ly * 100) : null;
       var r1 = mk('div', 'hm-kr'); r1.append(mk('span', 'hm-kh', M + '월'), k('실적', f0(c[2]) + ' / ' + f0(c[1])), k('달성', p1 == null ? '—' : p1 + '%', cls(p1, 100)));
-      if (c[3] != null && c[3] !== c[2]) r1.append(k('예상', f0(c[3]) + (pe == null ? '' : ' (' + pe + '%)'), cls(pe, 100)));
-      var r2 = mk('div', 'hm-kr'); r2.append(mk('span', 'hm-kh', '1~' + M + '월'), k('실적', f0(a) + ' / ' + f0(t)), k('달성', pa == null ? '—' : pa + '%', cls(pa, 100)), k('전년 대비', g == null ? '—' : (g > 0 ? '+' : '') + g + '%', cls(g, 0)));
+      if (c[3] != null && c[3] !== c[2]) r1.append(k('예상치', f0(c[3]) + (pe == null ? '' : ' (' + pe + '%)'), cls(pe, 100)));
+      var r2 = mk('div', 'hm-kr'); r2.append(mk('span', 'hm-kh', (M > 1 ? '1~' : '') + M + '월'), k('실적', f0(a) + ' / ' + f0(t)), k('달성', pa == null ? '—' : pa + '%', cls(pa, 100)), k('전년 대비', g == null ? '—' : (g > 0 ? '+' : '') + g + '%', cls(g, 0)));
       el.append(r1, r2);
     });
     dash.draw('hmmchart', function (el) {
       var d = dash.raw() || {}, sc = scope(), s = mseries(); el.replaceChildren();
       if (!s) { if (d.today) el.append(mk('div', 'hm-empty', '월별 현황판을 읽지 못했습니다.')); return; }
-      var M = Number(d.today.slice(5, 7)), hq = sc === '해외영업본부';
+      var M = monN(), hq = sc === '해외영업본부', isCur = yr() === curY();
       var parts = hq ? TEAMS.map(function (t) { return [t, mseries(t)]; }).filter(function (x) { return x[1]; }) : [[sc, s]];
       // 12/22: 팀이면 권역별로 쌓음(월별 현황판 권역 합계 행). 팀 합계와 차이가 나면 '기타'로
-      var RG = !hq && (((d.month_series || {}).regions || {})[sc] || []);
+      var RG = !hq && (((V().month_series || {}).regions || {})[sc] || []);
       var byReg = !!(RG && RG.length);
       if (byReg) {
         parts = RG.map(function (g) { return [g.권역, g.v.map(function (x) { return [null, null, x]; })]; });
@@ -3351,21 +3468,21 @@ HUB.register('홈', (function () {
         if (i < M) {
           // 실적: 팀이면 팀 색 한 막대, 본부면 팀별로 쌓음(조각 사이 흰 선)
           var acc = 0, segs = parts.map(function (p) { var a = p[1][i][2] || 0; var o = [p[0], acc, acc + a]; acc += a; return o; }).filter(function (g) { return g[2] > g[1]; });
-          segs.forEach(function (g, j) { var y1 = Y(g[2]), h = Y(g[1]) - y1 - (j ? 1 : 0); bar(svg, x0, y1, bw, h, j === segs.length - 1 && !(i + 1 === M && v[3] > v[2]), { fill: colOf(g[0]), class: 'seg' }); });
+          segs.forEach(function (g, j) { var y1 = Y(g[2]), h = Y(g[1]) - y1 - (j ? 1 : 0); bar(svg, x0, y1, bw, h, j === segs.length - 1 && !(isCur && i + 1 === M && v[3] > v[2]), { fill: colOf(g[0]), class: 'seg' }); });
           // 이번 달 예상: 실적 위에 연한 막대
-          if (i + 1 === M && v[3] != null && v[3] > (v[2] || 0)) bar(svg, x0, Y(v[3]), bw, Y(v[2]) - Y(v[3]) - 1, true, { class: 'exp' });
+          if (isCur && i + 1 === M && v[3] != null && v[3] > (v[2] || 0)) bar(svg, x0, Y(v[3]), bw, Y(v[2]) - Y(v[3]) - 1, true, { class: 'exp' });
         }
         if (v[1] != null) {
           sv('line', { x1: x0 - 4, x2: x0 + bw + 4, y1: Y(v[1]), y2: Y(v[1]), class: 'tgt' }, svg);
           if (v[1] > max) sv('path', { d: 'M' + (cx - 4) + ',7 L' + cx + ',1 L' + (cx + 4) + ',7 Z', class: 'tgt-over' }, svg); // 눈금 밖 목표
         }
-        var t = sv('text', { x: cx, y: H - 6, class: 'ax' + (i + 1 === M ? ' on' : ''), 'text-anchor': 'middle' }, svg); t.textContent = MO[i] + '월';
+        var t = sv('text', { x: cx, y: H - 6, class: 'ax' + (isCur && i + 1 === M ? ' on' : ''), 'text-anchor': 'middle' }, svg); t.textContent = MO[i] + '월';
         var hit = sv('rect', { x: L + cw * i, y: 0, width: cw, height: H - B, class: 'hit' }, svg);
         hit.addEventListener('mousemove', function (e) {
           var p = v[1] ? Math.round((v[2] || 0) / v[1] * 100) : null;
           var lines = [(i + 1) + '월 · 백만원'];
           if (i < M) { if (stacked) parts.slice().reverse().forEach(function (q) { if (byReg && !q[1][i][2]) return; lines.push([nameOf(q[0]), f0(q[1][i][2]), colOf(q[0])]); }); lines.push(['실적' + (stacked ? ' 합계' : ''), f0(v[2]), stacked ? '' : TCOL[sc]]); }
-          if (v[3] != null && v[3] !== v[2]) lines.push(['예상', f0(v[3]), '#cfcdc4']);
+          if (v[3] != null && v[3] !== v[2]) lines.push(['예상치', f0(v[3]), '#cfcdc4']);
           lines.push(['목표', f0(v[1]), '#141413'], ['전년', f0(v[0]), '#a3a19a']);
           if (i < M && p != null) lines.push(['달성', p + '%']);
           tip(e, lines);
@@ -3377,34 +3494,89 @@ HUB.register('홈', (function () {
       el.append(svg);
       var lg = mk('div', 'hm-lg');
       var item = function (cls, txt, col) { var x = mk('span', ''); var i = mk('i', cls); if (col) i.style.background = col; x.append(i, mk('span', '', txt)); lg.append(x); };
-      if (stacked) parts.forEach(function (p) { item('k-act', nameOf(p[0]), colOf(p[0])); }); else item('k-act', '실적', TCOL[sc]);
-      item('k-exp', '이번 달 예상'); item('k-tgt', '목표'); item('k-ly', '전년');
+      if (M) { if (stacked) parts.forEach(function (p) { item('k-act', nameOf(p[0]), colOf(p[0])); }); else item('k-act', '실적', TCOL[sc]); }
+      if (isCur) item('k-exp', '이번 달 예상치'); item('k-tgt', '목표'); item('k-ly', '전년');
       el.append(lg);
     });
 
     // ---------- 제품군별 월 매출 (백만원, ERP 결산 집계): 누적 막대. 색은 제품군마다 고정 ----------
     var famCol = R.famColor; // 제품군 고정색은 rlib R.FAMCOL 한 곳에서
-    function pdata() { var d = dash.raw() || {}, p = d.product; if (!p) return null; var sc = p.scopes[scope()]; return sc ? { p: p, s: sc } : null; }
+    /** 제품군별 월 목표(27년~). 없는 해는 null */
+    function goals() { var g = V().goals; return g && g.scopes[scope()] || null; }
+    function pdata() { var p = V().product; if (!p) return null; var sc = p.scopes[scope()]; return sc ? { p: p, s: sc } : null; }
     var mw = function (v) { return (Math.round(v * 10) / 10).toLocaleString('en-US'); };
     // 제품 차트 위 두 줄 요약(왼쪽 월별 실적 요약과 같은 높이 → 두 그래프 시작선 맞춤)
     dash.draw('hmpytd', function (el) {
-      var q = pdata(); el.replaceChildren(); if (!q) return;
-      var p = q.p, s = q.s, LM = p.LM, CM = p.CM;
+      var q = pdata(), G = goals(), o1 = one(); el.replaceChildren(); if (!q && !G) return;
       var k = function (lbl, val, cls) { var x = mk('span', 'hm-k'); x.append(mk('span', '', lbl), mk('b', cls || '', val)); return x; };
+      if (o1) {
+        var F = o1.f, up = function (a, b) { return b >= 0.5 ? (a / b >= 11 ? '10배↑' : (a >= b ? '+' : '') + Math.round((a / b - 1) * 100) + '%') : '신규'; }, C1 = G ? V().goals.CM : q.p.CM, u1 = mk('div', 'hm-kr'), u2 = mk('div', 'hm-kr'), back = mk('button', 'hm-back', '전체 제품 보기'); back.type = 'button'; back.addEventListener('click', function () { setF(pickF); });
+        if (G) {
+          u1.append(mk('span', 'hm-kh', '연간'), k('목표', F.목표 ? f0(F.목표) : '없음'), k(pyl() + ' 실적', f0(F.전년)), k('증감', F.목표 ? up(F.목표, F.전년) : '—'), back);
+          var pp = C1 && F.누계목표 >= 0.5 ? Math.round(F.누계실적 / F.누계목표 * 100) : null;
+          if (C1) u2.append(mk('span', 'hm-kh', (C1 > 1 ? '1~' : '') + C1 + '월'), k('실적', f0(F.누계실적) + ' / ' + f0(F.누계목표)), k('달성', pp == null ? '—' : pp + '%', pp == null ? '' : pp >= 100 ? 'ok' : 'warn'));
+          else u2.append(mk('span', 'hm-kh', '실적'), mk('span', '', '1월 결산 자료가 들어오면 표시'));
+        } else {
+          u1.append(mk('span', 'hm-kh', o1.LM + '월'), k('매출', mw(F.월[o1.LM - 1] || 0)), k(pyl() + ' 같은 달', mw(o1.p[o1.LM - 1] || 0)), back);
+          u2.append(mk('span', 'hm-kh', (C1 > 1 ? '1~' : '') + C1 + '월'), k('매출', mw(F.올해)), k('전년 대비', up(F.올해, F.전년), !(F.전년 >= 0.5) ? '' : F.올해 >= F.전년 ? 'ok' : 'warn'));
+        }
+        el.append(u1, u2); return;
+      }
+      if (G) {
+        var sm = function (f) { return G.reduce(function (a, x) { return a + (x[f] || 0); }, 0); }, gt = sm('목표'), gl = sm('전년'), CG = V().goals.CM;
+        var e1 = mk('div', 'hm-kr'); e1.append(mk('span', 'hm-kh', '연간'), k('제품 목표', f0(gt)), k(pyl() + ' ERP', f0(gl)), k('1위', G[0].제품군 + ' ' + Math.round(G[0].목표 / (gt || 1) * 100) + '%'));
+        var e2 = mk('div', 'hm-kr');
+        if (CG) { var ga = sm('누계실적'), gg = sm('누계목표'), pc = gg ? Math.round(ga / gg * 100) : null; e2.append(mk('span', 'hm-kh', (CG > 1 ? '1~' : '') + CG + '월'), k('실적', f0(ga) + ' / ' + f0(gg)), k('달성', pc == null ? '—' : pc + '%', pc == null ? '' : pc >= 100 ? 'ok' : 'warn')); }
+        else e2.append(mk('span', 'hm-kh', '실적'), mk('span', '', '1월 결산 자료가 들어오면 표시'));
+        el.append(e1, e2); return;
+      }
+      var p = q.p, s = q.s, LM = p.LM, CM = p.CM;
       var m = s.map(function (f) { return { n: f.제품군, v: f.월[LM - 1] || 0 }; }).sort(function (x, y) { return y.v - x.v; });
       var mt = m.reduce(function (a, x) { return a + x.v; }, 0);
       var cy = s.reduce(function (a, f) { return a + (f.올해 || 0); }, 0), py = s.reduce(function (a, f) { return a + (f.전년 || 0); }, 0);
       var g = py ? Math.round((cy - py) / py * 100) : null;
       var r1 = mk('div', 'hm-kr'); r1.append(mk('span', 'hm-kh', LM + '월'), k('매출', mw(mt)));
       if (m[0] && m[0].v > 0) r1.append(k('1위', m[0].n + ' ' + Math.round(m[0].v / (mt || 1) * 100) + '%'));
-      var r2 = mk('div', 'hm-kr'); r2.append(mk('span', 'hm-kh', '1~' + CM + '월'), k('매출', mw(cy)), k('전년 대비', g == null ? '—' : (g > 0 ? '+' : '') + g + '%', g == null ? '' : g >= 0 ? 'ok' : 'warn'));
+      var r2 = mk('div', 'hm-kr'); r2.append(mk('span', 'hm-kh', (CM > 1 ? '1~' : '') + CM + '월'), k('매출', mw(cy)), k('전년 대비', g == null ? '—' : (g > 0 ? '+' : '') + g + '%', g == null ? '' : g >= 0 ? 'ok' : 'warn'));
       el.append(r1, r2);
     });
+    /** 전년: 달 가운데를 이은 점선 + 점 (월별 실적 그래프와 같음) */
+    function prevLine(svg, vals, L, cw, Y) {
+      if (!vals.some(function (v) { return v > 0; })) return; var pt = vals.map(function (v, i) { return [L + cw * i + cw / 2, Y(v || 0)]; });
+      sv('polyline', { points: pt.map(function (x) { return x.join(','); }).join(' '), class: 'ly' }, svg); pt.forEach(function (x) { sv('circle', { cx: x[0], cy: x[1], r: 2.2, class: 'lyd' }, svg); });
+      svg.querySelectorAll('.hit').forEach(function (h) { svg.append(h); }); // 마우스는 맨 위 칸이 받게
+    }
+    /** 제품군 하나: 검은 실선 = 목표, 제품 색 막대 = 실적, 점선 = 전년 같은 달 (왼쪽 월별 실적과 같은 약속). 눈금은 이 제품에 맞춤 */
+    function oneChart(el, o) {
+      var W = 520, H = 210, L = 38, B = 22, col = famCol(o.f.제품군), n = o.a ? o.LM : 0, Yl = String(yr()).slice(2) + '년';
+      var max = niceMax(Math.max.apply(null, [1].concat(o.g || [], o.p, (o.a || []).slice(0, n))));
+      var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'hm-c', role: 'img', 'aria-label': o.f.제품군 + ' 월별 목표·실적·전년 그래프' }); frame(svg, W, H, L, B, max);
+      var cw = (W - L - 4) / 12, Yy = function (v) { return H - B - (H - B - 8) * v / max; }, b2 = Math.min(22, cw * 0.5);
+      for (var i = 0; i < 12; i++) (function (m) {
+        var cx = L + cw * m + cw / 2, g = o.g ? o.g[m] : 0, a = m < n ? o.a[m] || 0 : 0, p = o.p[m] || 0, part = m + 1 === n && o.기준 && Number(o.기준.slice(5, 7)) === n && V().product.CM < n;
+        if (a > 0) bar(svg, cx - b2 / 2, Yy(a), b2, Yy(0) - Yy(a), true, { fill: col, class: 'seg' + (part ? ' part' : '') });
+        if (g > 0) sv('line', { x1: cx - b2 / 2 - 4, x2: cx + b2 / 2 + 4, y1: Yy(g), y2: Yy(g), class: 'tgt' }, svg);
+        var t = sv('text', { x: cx, y: H - 6, class: 'ax' + (m + 1 === n ? ' on' : ''), 'text-anchor': 'middle' }, svg); t.textContent = MO[m] + '월';
+        var hit = sv('rect', { x: L + cw * m, y: 0, width: cw, height: H - B, class: 'hit' }, svg);
+        hit.addEventListener('mousemove', function (e) {
+          var ls = [o.f.제품군 + ' ' + (m + 1) + '월' + (part ? ' (' + Number(o.기준.slice(8, 10)) + '일까지)' : '') + ' · 백만원'];
+          if (o.g) ls.push([Yl + ' 목표', mw(g), '#141413']); ls.push([Yl + ' 실적', m < n ? mw(a) : '아직', col], [pyl() + ' 실적', mw(p), '#a3a19a']); if (g > 0 && m < n) ls.push(['달성', Math.round(a / g * 100) + '%']);
+          tip(e, ls);
+        });
+        hit.addEventListener('mouseleave', function () { tip(); });
+      })(i);
+      prevLine(svg, o.p, L, cw, Yy);
+      el.append(svg); var lg = mk('div', 'hm-lg');
+      [['k-act', Yl + ' 실적' + (n ? '' : '(결산 대기)'), col]].concat(o.g ? [['k-tgt', Yl + ' 목표']] : [], [['k-ly', pyl() + ' 실적(같은 달)']]).forEach(function (x) { var s = mk('span'), i2 = mk('i', x[0]); if (x[2]) i2.style.background = x[2]; s.append(i2, mk('span', '', x[1])); lg.append(s); });
+      if (!o.g) lg.append(mk('span', '', yr() + '년은 제품별 목표가 없습니다')); el.append(lg);
+    }
     dash.draw('hmpchart', function (el) {
-      var q = pdata(), d = dash.raw() || {}; el.replaceChildren();
-      if (!q) { if (d.today) el.append(mk('div', 'hm-empty', d.product_error ? 'ERP 집계를 읽지 못했습니다.' : 'ERP 집계에 이 범위의 매출이 없습니다.')); return; }
-      var p = q.p, s = q.s, LM = p.LM;
+      var q = pdata(), d = dash.raw() || {}, G = goals(), o1 = one(); el.replaceChildren(); tip();
+      if (o1) { oneChart(el, o1); return; }
+      if (!q && !G) { if (d.today) el.append(mk('div', 'hm-empty', V().product_error ? 'ERP 집계를 읽지 못했습니다.' : 'ERP 집계에 이 범위의 매출이 없습니다.')); return; }
+      var p = q ? q.p : { LM: 0 }, s = q ? q.s : [], LM = p.LM;
       var tot = []; for (var i = 0; i < LM; i++) tot.push(s.reduce(function (a, f) { return a + (f.월[i] || 0); }, 0));
+      var Ygo = String(yr()).slice(2) + '년', gp = MO.map(function (_, i) { return (G || []).reduce(function (a, f) { return a + ((f.전년월 || [])[i] || 0); }, 0); }); // 전년 합계(목표가 있는 해만 그림)
       var W = 520, H = 210, L = 38, B = 22;
       var max = sharedMax();
       var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'hm-c', role: 'img', 'aria-label': '제품군별 월 매출 그래프' });
@@ -3413,32 +3585,55 @@ HUB.register('홈', (function () {
       for (var m = 0; m < 12; m++) {
         var cx = L + cw * m + cw / 2;
         var t = sv('text', { x: cx, y: H - 6, class: 'ax' + (m + 1 === LM ? ' on' : ''), 'text-anchor': 'middle' }, svg); t.textContent = MO[m] + '월';
-        if (m >= LM) continue;
+        if (m >= LM && !G) continue;
+        if (G) { var gs = G.reduce(function (a, f) { return a + f.월[m]; }, 0); if (gs > 0) sv('line', { x1: cx - bw / 2 - 4, x2: cx + bw / 2 + 4, y1: Y(Math.min(gs, max)), y2: Y(Math.min(gs, max)), class: 'tgt' }, svg); }
         var acc = 0, segs = [];
         s.forEach(function (f) { var v = f.월[m] || 0; if (v <= 0) return; segs.push([f.제품군, acc, acc + v]); acc += v; });
-        segs.forEach(function (g, j) { var y1 = Y(g[2]); bar(svg, cx - bw / 2, y1, bw, Y(g[1]) - y1 - (j ? 1 : 0), j === segs.length - 1, { fill: famCol(g[0]), class: 'seg' + (m + 1 === LM ? ' part' : '') }); });
+        segs.forEach(function (g, j) { var y1 = Y(g[2]); bar(svg, cx - bw / 2, y1, bw, Y(g[1]) - y1 - (j ? 1 : 0), j === segs.length - 1, { fill: famCol(g[0]), class: 'seg' + (m + 1 === LM && p.CM < LM ? ' part' : '') }); });
         (function (m) {
           var hit = sv('rect', { x: L + cw * m, y: 0, width: cw, height: H - B, class: 'hit' }, svg);
           hit.addEventListener('mousemove', function (e) {
+            if (m >= LM) { // 결산 전 달: 목표를 제품군별로
+              tip(e, [(m + 1) + '월 · 백만원', [Ygo + ' 목표', f0(G.reduce(function (a, f) { return a + f.월[m]; }, 0)), '#141413']].concat(G.filter(function (f) { return f.월[m] > 0; }).map(function (f) { return ['└ ' + f.제품군, mw(f.월[m]), famCol(f.제품군)]; }), [[Ygo + ' 실적', '아직'], [pyl() + ' 실적', f0(gp[m]), '#a3a19a']])); return;
+            }
             var lines = [(m + 1) + '월' + (m + 1 === LM ? ' (' + Number(p.기준.slice(8, 10)) + '일까지)' : '') + ' · ' + mw(tot[m]) + ' 백만원'];
             s.slice().reverse().forEach(function (f) { if (f.월[m]) lines.push([f.제품군, mw(f.월[m]), famCol(f.제품군)]); });
+            if (G) lines.push(['목표', f0(G.reduce(function (a, f) { return a + f.월[m]; }, 0)), '#141413'], [pyl() + ' 실적', f0(gp[m]), '#a3a19a']);
             tip(e, lines);
           });
           hit.addEventListener('mouseleave', function () { tip(); });
         })(m);
       }
+      if (G) prevLine(svg, gp, L, cw, function (v) { return Y(Math.min(v, max)); });
       el.append(svg);
+      if (G) {
+        var lg = mk('div', 'hm-lg'), a0 = mk('span'); G.slice(0, 3).forEach(function (f) { var i = mk('i'); i.style.background = famCol(f.제품군); a0.append(i); }); a0.append(mk('span', '', Ygo + ' 실적(제품군별)' + (LM ? '' : ' · 결산 대기'))); lg.append(a0);
+        [['k-tgt', Ygo + ' 목표'], ['k-ly', pyl() + ' 실적']].forEach(function (a) { var x = mk('span'); x.append(mk('i', a[0]), mk('span', '', a[1])); lg.append(x); }); el.append(lg);
+      }
     });
     dash.draw('hmplegend', function (el) {
-      var q = pdata(); el.replaceChildren(); if (!q) return;
+      var q = pdata(), G = goals(); el.replaceChildren(); if (!q && !G) return;
+      if (G) {
+        var CG = V().goals.CM;
+        el.append(mk('div', 'hm-plh', CG ? (CG > 1 ? '1~' : '') + CG + '월 실적 / 목표 · 달성율 · 누르면 그 제품만' : '연간 목표 · ' + pyl() + ' ERP 실적 대비' + (V().goals.latest && yr() - 1 === Number(V().goals.latest.slice(0, 4)) ? ' (' + V().goals.latest.slice(5).replace('-', '/') + '까지)' : '') + ' · 누르면 그 제품만'));
+        var rs = G.map(function (f) {
+          var tr = mk('tr'), n = mk('td', 'n'), sw = mk('i', 'sw'); sw.style.background = famCol(f.제품군); n.append(sw, mk('span', '', f.제품군));
+          var a = CG ? f.누계실적 : f.목표, b = CG ? f.누계목표 : f.전년, g = b >= 0.5 ? Math.round((CG ? a / b : a / b - 1) * 100) : null;
+          tr.append(n, mk('td', 'num', CG ? f0(a) + ' / ' + f0(b) : f0(a)), mk('td', 'num' + (CG && g != null ? (g >= 100 ? ' ok' : ' warn') : ''), CG ? (g == null ? '—' : g + '%') : !a ? '목표 없음' : g == null ? '신규' : g >= 1000 ? '10배↑' : (g > 0 ? '+' : '') + g + '%'));
+          return rowPick(tr, f.제품군);
+        });
+        var hf = Math.ceil(rs.length / 2), bx = mk('div', 'hm-pg hm-pgg');
+        [rs.slice(0, hf), rs.slice(hf)].forEach(function (part) { if (!part.length) return; var t3 = mk('table', 'hm-pt'), b3 = mk('tbody'); part.forEach(function (tr) { b3.append(tr); }); t3.append(b3); bx.append(t3); });
+        el.append(bx); return;
+      }
       var p = q.p;
-      el.append(mk('div', 'hm-plh', '1~' + p.CM + '월 누계 · 전년 같은 기간 대비'));
+      el.append(mk('div', 'hm-plh', (p.CM > 1 ? '1~' : '') + p.CM + '월 누계 · 전년 같은 기간 대비 · 누르면 그 제품만'));
       var t = mk('table', 'hm-pt'); var tb = mk('tbody');
       q.s.forEach(function (f) {
         var tr = mk('tr'); var g = f.전년 ? Math.round((f.올해 - f.전년) / f.전년 * 100) : null;
         var n = mk('td', 'n'); var sw = mk('i', 'sw'); sw.style.background = famCol(f.제품군); n.append(sw, mk('span', '', f.제품군));
         tr.append(n, mk('td', 'num', mw(f.올해)), mk('td', 'num ' + (g == null ? '' : g >= 0 ? 'ok' : 'warn'), g == null ? '신규' : (g > 0 ? '+' : '') + g + '%'));
-        tb.append(tr);
+        tb.append(rowPick(tr, f.제품군));
       });
       t.append(tb);
       // 12/22: 2열로 (위에서 아래로 읽고 다음 열). 좁은 화면은 1열
@@ -3448,13 +3643,13 @@ HUB.register('홈', (function () {
     });
     // 두 그래프 숫자가 다른 이유 (12/21 확인: 본부 전체 1~11월 차이 1% 안팎, 팀별 차이는 주로 팀 배정)
     dash.draw('hmdiff', function (el) {
-      var s = mseries(), q = pdata(); el.replaceChildren(); if (!s || !q) return;
+      var s = mseries(), q = pdata(); el.replaceChildren(); if (!s || !q || !q.p.CM) return;
       var CM = q.p.CM, a = 0; for (var i = 0; i < CM; i++) a += (s[i] && s[i][2]) || 0;
       var b = q.s.reduce(function (t, f) { return t + (f.올해 || 0); }, 0);
       var g = a ? Math.round((b - a) / a * 1000) / 10 : null;
       var det = mk('details', 'hm-diff');
       var sm = mk('summary');
-      sm.append(mk('span', 'hm-diff-k', '두 그래프 숫자가 다른 이유'), mk('span', 'hm-diff-s', '1~' + CM + '월 월별 실적 ' + f0(a) + ' · ERP ' + f0(b) + (g == null ? '' : ' (' + (g > 0 ? '+' : '') + g + '%)')));
+      sm.append(mk('span', 'hm-diff-k', '두 그래프 숫자가 다른 이유'), mk('span', 'hm-diff-s', (CM > 1 ? '1~' : '') + CM + '월 월별 실적 ' + f0(a) + ' · ERP ' + f0(b) + (g == null ? '' : ' (' + (g > 0 ? '+' : '') + g + '%)')));
       det.append(sm);
       var ul = mk('ul', 'hm-diff-l');
       [['팀 배정', '월별 실적은 매출관리시트 \'팀 구분\', ERP는 ERP 부서·담당자(없으면 권역)로 팀을 정합니다. 팀별 차이는 대부분 여기서 납니다. 아래 \'팀 매핑 확인 필요\'에 걸린 거래처를 보세요.'],
@@ -3466,7 +3661,7 @@ HUB.register('홈', (function () {
     });
     // 매핑 확인 필요: 팀을 못 정한 거래처(합계 제외) · 권역으로 추정한 거래처(합계 포함)
     dash.draw('hmunmap', function (el) {
-      var d = dash.raw() || {}, p = d.product; el.replaceChildren(); if (!p) return;
+      var p = V().product; el.replaceChildren(); if (!p) return;
       var sc = scope(), est = (p.estimated || []).filter(function (x) { return sc === '해외영업본부' || x.팀 === sc; });
       var un = p.unmapped || [];
       if (!est.length && !un.length) return;
@@ -3556,7 +3751,7 @@ HUB.register('홈', (function () {
 
     dash.load();
   }
-  return { pane: 'tab-home', init: init, refresh: function () { if (dash) dash.refresh(); } };
+  return { pane: 'tab-home', init: init, show: function () { syncYear(); }, refresh: function () { if (dash) dash.refresh(); } };
 })());
 </script>
 
@@ -3699,7 +3894,9 @@ HUB.register('CRM', (function () {
         var k = mk('div', 'co-kpis');
         var kk = function (l, v, sub) { var x = mk('div', 'co-k'); x.append(mk('span', 'l', l), mk('b', '', v)); if (sub) x.append(mk('span', 'hp-sub', sub)); k.append(x); };
         kk('누적 매출', E.누적 != null ? mw(E.누적) + ' 백만원' : '—', E.시작 ? 'ERP ' + E.시작.slice(0, 4) + '년부터' : '');
-        kk('올해', E.올해 != null ? mw(E.올해) + ' 백만원' : '—');
+        var eY = (E.기준 || '').slice(0, 4), late = eY && Number(eY) < Number((d.today || '').slice(0, 4)); // 연초: 올해 결산이 들어오기 전엔 0 대신 마지막 결산 해를 보임(12/24)
+        var eV = late ? ((E.연도 || []).filter(function (y) { return String(y.연) === eY; })[0] || { v: 0 }).v : E.올해;
+        kk(late ? eY + '년' : '올해', E.올해 != null ? mw(eV) + ' 백만원' : '—', late ? '올해 결산 전' : '');
         kk('최근 선적', s.최근선적 ? fmtD(s.최근선적) : (E.최근월 ? E.최근월.replace('-', '.') + ' (ERP)' : '—'));
         var due = Object.keys(s.미수금 || {}); kk('미수금', due.length ? due.map(function (c) { return money(c, s.미수금[c]); }).join(' · ') : '없음');
         sl.append(k);
@@ -4986,7 +5183,7 @@ var OPS = (function () {
     loadOwner: function () { try { return JSON.parse(localStorage.getItem(OPS.ownerKey()) || '[]') || []; } catch (e) { return []; } },
     saveOwner: function (o) { try { localStorage.setItem(OPS.ownerKey(), JSON.stringify(o || [])); } catch (e) { } },
     /** 팀 선택: 선적·입금·매출 실적이 함께 씀. 빈 값 = 서버가 로그인 사용자 팀으로 */
-    TCOL: { '유럽 지사': '#ee7fac', '해외영업1팀': '#f47230', '해외영업2팀': '#257de0' },
+    TCOL: { '유럽 지사': '#ee7fac', '해외영업1팀': '#f47230', '해외영업2팀': '#257de0', '해외영업본부': '#8a8f98' },
     teamKey: function () { return 'hub-ops-team:' + HUB.session().id; },
     loadTeam: function () { try { return localStorage.getItem(OPS.teamKey()) || ''; } catch (e) { return ''; } },
     saveTeam: function (t) { try { if (t) localStorage.setItem(OPS.teamKey(), t); } catch (e) { } },
@@ -4998,11 +5195,23 @@ var OPS = (function () {
         var cur = OPS.curTeam(dash);
         OPS.fill(el, list.map(function (t) {
           var b = mk('button', 'hp-chip hp-tchip'); b.type = 'button'; b.setAttribute('aria-pressed', t.이름 === cur ? 'true' : 'false');
-          var sw = mk('i', 'sw'); sw.style.background = OPS.TCOL[t.이름] || '#b4b2a9'; b.append(sw, mk('span', '', OPS.tlabel(t.이름)));
+          var sw = mk('i', 'sw'); sw.style.background = OPS.TCOL[t.이름] || '#b4b2a9'; b.append(sw, mk('span', '', t.표시 || OPS.tlabel(t.이름)));
           b.addEventListener('click', function () { if (t.이름 !== cur) dash.setParams({ team: t.이름, owner: [] }); });
           return b;
         }));
       };
+    },
+    /** 연도 보기(12/24): 홈·매출 실적이 함께 씀. 기억하지 않음(새로 열면 늘 올해) */
+    viewYear: null,
+    yearOf: function (raw) { var ys = raw.years || [], c = Number((raw.today || '').slice(0, 4)); return ys.indexOf(OPS.viewYear) >= 0 ? OPS.viewYear : ys.indexOf(c) >= 0 ? c : ys[ys.length - 1] || c; },
+    yearSeg: function (el, raw, onPick) {
+      var cur = OPS.yearOf(raw), c = Number((raw.today || '').slice(0, 4));
+      OPS.fill(el, (raw.years || []).map(function (y) {
+        var b = mk('button', 'yr-b'); b.type = 'button'; b.setAttribute('aria-pressed', y === cur ? 'true' : 'false');
+        b.append(mk('b', '', y + '년'), mk('span', '', y === c ? '보기 · 올해' : '보기'));
+        b.addEventListener('click', function () { if (y === OPS.yearOf(raw)) return; OPS.viewYear = y; onPick(y); });
+        return b;
+      }));
     },
     teamName: function (dash) { return OPS.tlabel(OPS.curTeam(dash)) || '—'; },
     // 화면 이름: 유럽 지사는 폐쇄 → '유럽'으로 통칭(12/21). 시트 값·서버 키는 그대로.
@@ -5331,23 +5540,135 @@ HUB.register('입금', (function () {
   <script>
 /* 매출 실적 탭: reference/hub/sales.js 그리기 부분 이관 (계산은 서버 apiSales) */
 HUB.register('매출 실적', (function () {
-  var dash = null;
+  var dash = null, syncYear = function () { }, hqOn = function () { return false; };
   function init(pane) {
+    var HQ = '해외영업본부', HQK = 'hub-sales-hq:' + HUB.session().id;
+    hqOn = function () { try { return localStorage.getItem(HQK) === '1'; } catch (e) { return false; } };
     var CKEY = 'hub-sales-cyc:' + HUB.session().id;
     var cyc = localStorage.getItem(CKEY) === 'all' ? 'all' : 'need';
     dash = HUB.makeDash(pane, {
-      params: { team: OPS.loadTeam() || null, owner: OPS.loadOwner() },
-      save: function (p) { OPS.saveOwner(p.owner); OPS.saveTeam(p.team); },
+      params: hqOn() ? { team: HQ } : { team: OPS.loadTeam() || null, owner: OPS.loadOwner() },
+      // 본부 전체는 이 탭에서만 기억(선적·입금은 팀별로만 봄)
+      save: function (p) { var on = p.team === HQ; try { if (on) localStorage.setItem(HQK, '1'); else localStorage.removeItem(HQK); } catch (e) { } if (on) return; OPS.saveOwner(p.owner); OPS.saveTeam(p.team); },
       fetch: function (p, force) { return HUB.call('apiSales', HUB.token(), { team: p.team, owner: p.owner }, force || false); },
       onData: function (d) { HUB.setToday(d.today); }
     });
     var sMk = OPS.mk;
     var sReady = OPS.ready;
+    // ---------- 연도 (12/24): 서버가 두 해 자료를 한 번에 보내므로 버튼을 눌러도 바로 바뀐다. 고른 해는 홈과 함께 쓰고 기억하지 않음(늘 올해로 시작) ----------
+    var curY = function () { return Number((dash.raw().today || '').slice(0, 4)) || null; };
+    var yr = function () { return OPS.yearOf(dash.raw()); };
+    var yv = function () { return (dash.raw().by_year || {})[yr()] || null; };
+    var yName = function () { return !yr() || yr() === curY() ? '올해' : yr() + '년'; };
+    var YSECS = ['opsyears', 'monthly', 'monthsub', 'monthleg', 'plansub', 'planlegend', 'skpi', 'skme', 'sklabel', 'saleslede', 'salespick', 'planregions', 'planh2', 'teamname', 'deptsub', 'plandept', 'prodsub', 'planprod', 'erpnone', 'erpkpi', 'erpchart', 'erpregion', 'erpfam', 'erpcusttable', 'erpasof', 'erpyear', 'erp-flag'];
+    var shownY = null;
+    var drawYear = function () { shownY = yr(); pick = ''; pickR = ''; Array.prototype.forEach.call(pane.querySelectorAll('#sales-kpis .hp-kpi.is-link'), function (x) { x.setAttribute('aria-pressed', 'false'); }); YSECS.forEach(function (n) { dash.run(n); }); };
+    syncYear = function () { if (dash.raw().years && shownY !== yr()) drawYear(); }; // 홈에서 연도를 바꾸고 왔을 때
+    /** 고른 해의 ERP 자료 */
+    var ed = function (id) { var d = dash.data('x'); if (d.status !== 'ok') return { status: d.status, data: [] }; return { status: 'ok', data: ((yv() || {}).erp || {})[id] || [] }; };
+    var erpMix = function () { return ((yv() || {}).erp || {}).erp_mix; };
+    /** 고른 해의 현황판 자료 {status, data} (dash.data와 같은 모양) */
+    var pd = function (id) {
+      var st = dash.data('x').status; if (st !== 'ok') return { status: st, data: [] };
+      var v = yv(); if (!v) return { status: dash.raw().by_year ? 'error' : 'loading', data: [] };
+      return v[id] ? { status: 'ok', data: v[id] } : { status: 'error', data: [], error: v.error };
+    };
+    var kpi0 = function () { var k = pd('plan_kpi'); return k.status === 'ok' && k.data[0] || null; };
+    dash.draw('opsyears', function (el) { if (!dash.raw().years) return; shownY = yr(); OPS.yearSeg(el, dash.raw(), drawYear); });
+    dash.draw('sklabel', function (el) {
+      var k = kpi0() || {}, f = el.dataset.field;
+      if (f === '진도차') { var bt = el.closest('button'); if (bt) bt.dataset.pick = k.거래처목표 === false ? '감소' : '진도 미달'; }
+      el.textContent = f === '실적' ? yName() + ' 실적' : f === '진도차' ? (yr() < curY() ? '목표와 차이' : '목표 진도차') : k.누계비교 ? '전년 동기 대비' : '전년 대비';
+    });
+    // 팀별 12달 카드로 볼 해: 올해가 아닌 해 + 거래처 목표가 없는 해(27년~, 올해가 되어도 같은 모양)
+    var yearly = function () { var k = kpi0(); return yr() !== curY() || !!(k && k.누계비교); };
+    dash.draw('monthsub', function (el) { el.textContent = !yr() ? '' : !yearly() ? '직전달 · 이번달 · 다음달' : yr() + '년 1~12월 · 세 팀은 서로 같은 눈금, 본부 합계는 따로(왼쪽 숫자가 눈금)'; });
+    /** 12달 막대 그래프의 범례: 실제 그래프와 같은 모양 견본 + 이름. cols = 실적 색(팀별 카드는 여러 색) */
+    var barLegend = function (cols, exp) {
+      var Y = String(yr()).slice(2) + '년', P = String(yr() - 1).slice(2) + '년', out = [];
+      var it = function (cls, name, cs) { var w = sMk('span', 'mb-li'); (cs || ['']).forEach(function (c) { var i = sMk('i', cls); if (c) i.style.background = c; w.append(i); }); w.append(document.createTextNode(name)); out.push(w); };
+      it('a', Y + ' 실적', cols); it('g', Y + ' 목표'); if (exp) it('e', Y + ' 예상치(지금 등록된 건)'); it('p', P + ' 실적(같은 달)');
+      return out;
+    };
+    dash.draw('monthleg', function (el) {
+      var on = yearly() && pd('months').status === 'ok'; el.hidden = !on; if (!on) { el.replaceChildren(); return; }
+      el.replaceChildren.apply(el, barLegend(['#4a4d55'].concat(['유럽 지사', '해외영업1팀', '해외영업2팀'].map(function (t) { return OPS.TCOL[t]; })), yr() >= curY()));
+    });
+    dash.draw('plansub', function (el) { var k = kpi0(); el.textContent = !k ? '' : !k.누계비교 ? '매출관리 현황판 · 백만원 · 권역 머리 = 권역 합계 · 실적 / 목표' : '매출 관리 전체 거래처 · 백만원 · 같은 기간(1월 1일~기준일) 누계를 ' + (yr() - 1) + '년과 비교' + ((yv() || {}).asof ? ' · 기준일 ' + sD(yv().asof) : ''); });
+    dash.draw('planh2', function (el) { var k = kpi0(); el.textContent = k && k.누계비교 ? '전년 대비 성장 · 권역·거래처' : '사내 목표 대비 · 권역별'; });
+    // ---------- 권역별 목표 대비 (27년~, 12/28): 팀 줄 아래 권역 소계, 순서는 시트대로 ----------
+    dash.draw('deptsub', function (el) { el.textContent = !yr() ? '' : '백만원 · 매출관리 부서별 현황판 · 성장율은 ' + (yr() - 1) + '년 연간 실적 대비' + (owners().length ? ' · 담당자를 골라도 팀 전체 숫자입니다' : ''); });
+    dash.draw('plandept', function (el) {
+      var L = (yv() || {}).plan_dept || [], sec = pane.querySelector('#sales-dept'); el.replaceChildren(); sec.hidden = !L.length; if (sec.hidden) return;
+      var Y = String(yr()).slice(2) + '년', P = String(yr() - 1).slice(2) + '년', pct = function (v, sign) { return v == null ? '' : (sign && v > 0 ? '+' : '') + Math.round(v) + '%'; };
+      var t = sMk('table', 'dp-t'), hr = sMk('tr'), hd = sMk('thead'), tb = sMk('tbody');
+      ['팀 · 권역', P + ' 실적', Y + ' 목표', Y + ' 실적', '예상치', '달성율', '성장율'].forEach(function (x, i) { hr.append(sMk('th', i ? 'num' : '', x)); }); hd.append(hr);
+      L.forEach(function (r) {
+        var reg = r.구분 === '권역', tr = sMk('tr', reg ? 'is-reg' : r.구분 === '본부' ? 'is-sum' : 'is-team'), n = sMk('td', 'dp-n');
+        if (!reg) { var dt = sMk('i', 'my-dot'); dt.style.background = OPS.TCOL[r.팀]; n.append(dt); }
+        n.append(document.createTextNode(reg ? r.권역 : r.구분 === '본부' ? '본부 소계' : OPS.tlabel(r.팀)));
+        tr.append(n, sMk('td', 'num', F0(r.전년 || 0)), sMk('td', 'num' + (r.목표 ? '' : ' mut'), r.목표 ? F0(r.목표) : '목표 미정'), sMk('td', 'num', r.실적 ? F0(r.실적) : ''), sMk('td', 'num mut', r.예상 ? F0(r.예상) : ''),
+          sMk('td', 'num' + (r.달성율 >= 100 ? ' pos' : ''), pct(r.달성율)), sMk('td', 'num' + (r.성장율 == null ? '' : r.성장율 < 0 ? ' neg' : ' pos'), pct(r.성장율, true)));
+        tb.append(tr);
+      });
+      t.append(hd, tb); var w = sMk('div', 'hp-tw'); w.append(t); el.append(w);
+    });
+    // ---------- 제품별 목표 (27년~, 팀 단위). 실적 = ERP 결산 ----------
+    var prodOf = function () { return (yv() || {}).plan_prod || null; };
+    var pickP = ''; // 오른쪽 월별 그래프에 볼 제품(빈 값 = 합계)
+    dash.draw('prodsub', function (el) {
+      var q = prodOf(); if (!q) { el.textContent = ''; return; }
+      el.textContent = '백만원 · 목표는 매출관리시트, 실적은 ERP 결산' + (q.CM ? '(' + sD(q.latest) + '까지)' : '') + (owners().length ? ' · 담당자를 골라도 팀 전체 숫자입니다' : '');
+    });
+    var PR_TOP = 10;
+    dash.draw('planprod', function (el) {
+      var q = prodOf(), sec = pane.querySelector('#sales-prod'); el.replaceChildren();
+      sec.hidden = !q || (!q.rows.length && !q.error); if (sec.hidden) return;
+      if (!q.rows.length) { el.append(sMk('div', 'hp-empty', '제품별 목표를 읽지 못했습니다: ' + q.error)); return; }
+      var Y = String(yr()).slice(2) + '년', P = String(yr() - 1).slice(2) + '년', CM = q.CM, sumA = function (k) { return q.rows[0].월목표.map(function (_, i) { return q.rows.reduce(function (t, r) { return t + ((r[k] || [])[i] || 0); }, 0); }); };
+      var add = function (k) { return q.rows.reduce(function (t, r) { return t + (r[k] || 0); }, 0); };
+      var tot = { 제품: '합계', 목표: add('목표'), 전년: add('전년'), 누계목표: add('누계목표'), 누계실적: add('누계실적'), 월목표: sumA('월목표'), 실적월: sumA('실적월'), 전년월: sumA('전년월'), 합계: true };
+      if (!q.rows.some(function (r) { return r.제품 === pickP; })) pickP = '';
+      // 실적 자리: 결산 전이면 1월 목표만 보이고 실적·달성은 빈칸. 결산이 들어오면 저절로 채워짐
+      var span = CM ? (CM > 1 ? '1~' + CM + '월' : '1월') + (q.진행중 ? ' 진행 중' : '') : '1월';
+      var left = sMk('div', 'pr-l'), t = sMk('table', 'pr-t'), h0 = sMk('tr', 'pr-g'), h1 = sMk('tr');
+      [['', 1, ''], ['연간', 3, ''], [span + ' 실적 체크' + (CM ? '' : ' (결산 대기)'), 3, 'b']].forEach(function (x) { var th = sMk('th', x[2], x[0]); th.colSpan = x[1]; h0.append(th); });
+      ['제품', P + ' 실적', Y + ' 목표', '증감', '목표', '실적', '달성'].forEach(function (x, i) { h1.append(sMk('th', i ? 'num' : '', x)); });
+      var hd = sMk('thead'); hd.append(h0, h1); t.append(hd);
+      var rowOf = function (r) {
+        var tr = sMk('tr', (r.합계 ? 'is-sum' : r.목표밖 ? 'is-out' : '') + ((r.합계 ? '' : r.제품) === pickP ? ' on' : '')), n = sMk('td', 'pr-n'), b = sMk('button', '', ''); b.type = 'button';
+        if (!r.합계) { var sw = sMk('i', 'pr-sw'); sw.style.background = R.famColor(r.제품군); b.append(sw); } b.append(document.createTextNode(r.제품)); n.append(b);
+        tr.addEventListener('click', function () { pickP = r.합계 || pickP === r.제품 ? '' : r.제품; dash.draw('planprod'); });
+        var up = r.목표 && r.전년 >= 0.5 ? Math.round((r.목표 / r.전년 - 1) * 100) : null;
+        var gT = !r.목표 ? '—' : up == null ? '신규' : up >= 1000 ? '10배↑' : (up > 0 ? '+' : '') + up + '%';
+        var g1 = CM ? r.누계목표 : r.월목표[0], pc = CM && g1 >= 0.5 ? Math.round(r.누계실적 / g1 * 100) : null;
+        var bc = sMk('td', 'pr-b'), w = sMk('span', 'pr-bar'), fi = sMk('i', pc >= 100 ? 'ok' : pc >= 80 ? 'run' : 'low'); fi.style.width = Math.min(100, pc || 0) + '%'; w.append(fi); bc.append(w, sMk('span', pc == null ? 'mut' : '', pc == null ? '—' : pc + '%'));
+        tr.append(n, sMk('td', 'num mut', F0(r.전년)), sMk('td', 'num', r.목표 ? F0(r.목표) : '—'), sMk('td', 'num' + (up != null && up < 0 ? ' neg' : ' mut'), gT), sMk('td', 'num b mut', g1 >= 0.5 ? F0(g1) : '—'), sMk('td', 'num' + (CM ? '' : ' mut'), CM ? F0(r.누계실적) : '—'), bc);
+        return tr;
+      };
+      var tb = sMk('tbody'); tb.append(rowOf(tot)); var more = [];
+      q.rows.forEach(function (r, i) { var tr = rowOf(r); if (i >= PR_TOP) { tr.hidden = !prAll && r.제품 !== pickP; more.push(tr); } tb.append(tr); });
+      t.append(tb); var w1 = sMk('div', 'hp-tw'); w1.append(t); left.append(w1);
+      if (more.length) { var mb = sMk('button', 'pr-more', prAll ? '접기' : '나머지 ' + more.length + '개 제품 보기'); mb.type = 'button'; mb.addEventListener('click', function () { prAll = !prAll; dash.draw('planprod'); }); left.append(mb); }
+      // 오른쪽: 고른 제품(없으면 합계) 월별 목표·실적
+      var cur = pickP ? q.rows.filter(function (r) { return r.제품 === pickP; })[0] : tot, right = sMk('div', 'mo-card pr-r');
+      var rows = cur.월목표.map(function (v, i) { return { g: v, a: CM ? (cur.실적월 || [])[i] : null, p: (cur.전년월 || [])[i] }; });
+      var rh = sMk('div', 'my-h'); if (pickP) { var s2 = sMk('i', 'my-dot'); s2.style.background = R.famColor(cur.제품군); rh.append(s2); } rh.append(sMk('b', '', pickP || '제품 합계'), sMk('span', 'hp-sub', '월별 목표·실적')); if (pickP) { var x = sMk('button', 'pr-x', '합계로'); x.type = 'button'; x.addEventListener('click', function () { pickP = ''; dash.draw('planprod'); }); rh.append(x); }
+      var lg = sMk('div', 'mb-lg'); lg.append.apply(lg, barLegend([pickP ? R.famColor(cur.제품군) : '#4a4d55'], false));
+      right.append(rh, lg, monthBars(rows, CM, pickP ? R.famColor(cur.제품군) : '#4a4d55'), quarters(rows, CM));
+      right.append(sMk('p', 'hp-sub pr-note', q.error ? 'ERP 실적을 읽지 못했습니다: ' + q.error : CM ? '제품을 누르면 그 제품만 봅니다.' : '실적 자리는 비워 두었습니다. ' + yr() + '년 결산 자료가 허브에 들어오면 실적·달성이 저절로 채워집니다. 제품을 누르면 그 제품의 월별 목표를 봅니다.'));
+      if (q.목표밖.length) right.append(sMk('p', 'hp-sub pr-note', (q.rows.some(function (r) { return r.목표밖; }) ? '목표에 없는 품목' : '기타에 함께 넣은 품목') + ': ' + q.목표밖.concat(['운임 등 부대수익']).join(', ')));
+      var gd = sMk('div', 'pr-grid'); gd.append(left, right); el.append(gd);
+    });
+    var prAll = false;
+    dash.draw('planlegend', function (el) { var k = kpi0(); el.hidden = !k || !k.거래처목표; });
 
     // ---------- 월간 현황 (월별 현황판) ----------
     dash.draw('monthly', function (el) {
       var raw = dash.raw(); var d = raw.monthly;
       if (!d) { el.replaceChildren(sMk('div', 'hp-empty', dash.data('x').status === 'error' ? '불러오지 못했습니다.' : '')); return; }
+      el.classList.toggle('is-year', yearly());
+      if (yearly()) { yearCards(el); return; }
       if (d.error && !d.rows.length) { el.replaceChildren(sMk('div', 'hp-empty', d.error)); return; }
       var cur = (raw.today || '').slice(0, 7); var myTeam = (OPS.curTeam(dash) || HUB.session().team || '').replace(/\s/g, '');
       var f = function (v) { return v == null ? '—' : Math.round(v).toLocaleString('en-US'); };
@@ -5355,9 +5676,9 @@ HUB.register('매출 실적', (function () {
         var card = sMk('section', 'mo-card' + (mo.키 === 'cur' ? ' is-cur' : ''));
         var head = sMk('div', 'mo-h'); head.append(sMk('b', '', (mo.연 !== Number(cur.slice(0, 4)) ? String(mo.연).slice(2) + '년 ' : '') + mo.월 + '월'), sMk('span', 'mo-tag', ['직전달', '이번달', '다음달'][i]));
         card.append(head);
-        if (!mo.있음) { card.append(sMk('div', 'mo-none', mo.연 + '년 월별 현황판이 아직 없습니다. 매출관리시트에 탭이 생기면 자동으로 채워집니다.')); return card; }
+        if (!mo.있음) { card.append(sMk('div', 'mo-none', mo.연 + '년 현황판이 아직 연결되지 않았습니다.')); return card; }
         var t = sMk('table', 'mo-t'); var th = sMk('tr');
-        ['', '전년', '목표', mo.키 === 'cur' ? '실적 · 예상' : '실적', '달성'].forEach(function (x, j) { th.append(sMk('th', j ? 'num' : '', x)); });
+        ['', '전년', '목표', mo.키 === 'cur' ? '실적 · 예상치' : '실적', '달성'].forEach(function (x, j) { th.append(sMk('th', j ? 'num' : '', x)); });
         var thead = sMk('thead'); thead.append(th); t.append(thead);
         var tb = sMk('tbody');
         d.rows.forEach(function (r) {
@@ -5369,13 +5690,90 @@ HUB.register('매출 실적', (function () {
           var ac = sMk('td', 'num'); ac.append(sMk('b', '', f(act))); if (mo.키 === 'cur' && exp != null && exp !== act) ac.append(sMk('span', 'mo-exp', ' · ' + f(exp)));
           var pc = sMk('td', 'mo-pc'); var bar = sMk('span', 'mo-bar'); var e1 = sMk('i', 'e'); e1.style.width = Math.min(100, pctE || 0) + '%'; var a1 = sMk('i', pct >= 100 ? 'ok' : pct >= 70 ? 'mid' : 'low'); a1.style.width = Math.min(100, pct || 0) + '%'; bar.append(e1, a1);
           pc.append(bar, sMk('span', 'mo-pv', pct == null ? '—' : pct + '%'));
-          pc.title = pct == null ? '' : '실적 ' + pct + '%' + (pctE != null && pctE !== pct ? ' · 예상 포함 ' + pctE + '%' : '');
+          pc.title = pct == null ? '' : '실적 ' + pct + '%' + (pctE != null && pctE !== pct ? ' · 예상치 포함 ' + pctE + '%' : '');
           tr.append(ac, pc); tb.append(tr);
         });
         t.append(tb); card.append(t);
         return card;
       }));
     });
+    /**
+     * 12달 막대 (월간 카드·제품별 목표 공용): rows[12] = { g 목표, a 실적, e 예상, p 전년 }. n = 실적이 있는(지난) 달 수
+     * 홈 그래프와 같은 약속: 검은 실선 = 목표, 색 막대 = 실적, 연한 회색 막대 = 예상(실적 없는 달), 점선 = 전년
+     */
+    var F0 = function (v) { return v == null ? '—' : Math.round(v).toLocaleString('en-US'); };
+    var tipBox = null, barTip = function (ev, head, lines) {
+      if (!head) { if (tipBox) tipBox.hidden = true; return; }
+      if (!tipBox) { tipBox = sMk('div', 'hm-tip is-fix'); pane.append(tipBox); window.addEventListener('scroll', function () { tipBox.hidden = true; }, { passive: true }); }
+      tipBox.replaceChildren.apply(tipBox, [sMk('div', 'h', head)].concat(lines.map(function (l) { var d = sMk('div'), w = sMk('span', 'sw'); if (l[2]) w.style.background = l[2]; d.append(w, sMk('span', '', l[0]), sMk('b', '', l[1])); return d; })));
+      tipBox.hidden = false; var x = ev.clientX + 14, y = ev.clientY + 14, w = tipBox.offsetWidth, h = tipBox.offsetHeight;
+      if (x + w > document.documentElement.clientWidth - 6) x = Math.max(6, ev.clientX - w - 14); if (y + h > window.innerHeight - 6) y = ev.clientY - h - 14;
+      tipBox.style.left = x + 'px'; tipBox.style.top = y + 'px';
+    };
+    var monthBars = function (rows, n, color, top) { // top = 여러 그래프가 같은 눈금을 쓸 때의 최대값
+      var mx = top || Math.max.apply(null, rows.map(function (r) { return Math.max(r.g || 0, r.a || 0, r.e || 0, r.p || 0); })) || 1;
+      mx *= 1.03; var box = sMk('div', 'mb'), ax = sMk('div', 'mb-ax'), rs = mx / 4, pw = Math.pow(10, Math.floor(Math.log10(rs))), st = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].filter(function (k) { return k * pw >= rs - 1e-9; })[0] * pw;
+      for (var tk = st; tk <= mx; tk += st) { var gl = sMk('i'); gl.style.bottom = tk / mx * 100 + '%'; gl.append(sMk('span', '', tk >= 10 ? F0(tk) : String(Math.round(tk * 100) / 100))); ax.append(gl); }
+      box.append(ax); var pc = function (v) { return Math.max(0, Math.min(100, (v || 0) / mx * 100)) + '%'; };
+      rows.forEach(function (r, i) {
+        var c = sMk('div', 'mb-c'), pl = sMk('div', 'mb-p');
+        var add = function (cls, v, col) { if (!(v > 0)) return; var x = sMk('i', cls); x.style.height = pc(v); if (col) x.style.background = col; pl.append(x); };
+        var ex = i >= n && r.e > (r.a || 0); if (ex) add('e', r.e); if (i < n || r.a > 0) add('a', r.a, color); // 이번 달은 예상치 위에 실적을 겹침
+        if (r.g > 0) { var l = sMk('i', 'g'); l.style.bottom = pc(r.g); pl.append(l); }
+        c.append(pl, sMk('span', '', String(i + 1)));
+        c.setAttribute('aria-label', (i + 1) + '월 목표 ' + F0(r.g) + ', 실적 ' + (r.a > 0 || i < n ? F0(r.a || 0) : '아직 없음') + ', 전년 ' + F0(r.p)); c.dataset.i = i;
+        box.append(c);
+      });
+      if (rows.some(function (r) { return r.p > 0; })) { // 전년: 달 가운데를 이은 점선(홈과 같음)
+        var NS = 'http://www.w3.org/2000/svg', sv = document.createElementNS(NS, 'svg'), pg = document.createElementNS(NS, 'polyline'); sv.setAttribute('viewBox', '0 0 12 100'); sv.setAttribute('preserveAspectRatio', 'none'); sv.setAttribute('class', 'mb-ly');
+        pg.setAttribute('points', rows.map(function (r, i) { return (i + 0.5) + ',' + (100 - (r.p || 0) / mx * 100); }).join(' ')); sv.append(pg); box.append(sv);
+      }
+      // 말풍선(12/24): 올리자마자, 실적이 없는 달도 목표·예상·전년을 보여 줌. 휴대폰은 누르면
+      var Y2 = String(yr()).slice(2) + '년', P2 = String(yr() - 1).slice(2) + '년';
+      box.addEventListener('mousemove', function (ev) {
+        var t = ev.target.closest('.mb-c'); if (!t) return; var i = Number(t.dataset.i), r = rows[i], has = r.a > 0 || i < n;
+        var L = [[Y2 + ' 목표', r.g ? F0(r.g) : '없음', '#141413'], [Y2 + ' 실적', has ? F0(r.a || 0) : '아직 없음', color]];
+        if (has && r.g) L.push(['달성', Math.round((r.a || 0) / r.g * 100) + '%']);
+        if (i >= n && r.e > (r.a || 0)) L.push([Y2 + ' 예상치', F0(r.e), '#d9d6cb']);
+        L.push([P2 + ' 실적', F0(r.p || 0), '#a3a19a']); barTip(ev, (i + 1) + '월 · 백만원', L);
+      });
+      box.addEventListener('mouseleave', function () { barTip(); });
+      return box;
+    };
+    /** 분기 4칸: 목표, 아래 실적(없으면 자리만) */
+    var quarters = function (rows, n) {
+      var q = sMk('div', 'mb-q');
+      [0, 1, 2, 3].forEach(function (k) {
+        var s = function (f) { return rows.slice(k * 3, k * 3 + 3).reduce(function (t, r) { return t + (r[f] || 0); }, 0); }, G = s('g'), A = s('a'), on = A > 0 || n > k * 3, P = G ? Math.round(A / G * 100) : null, done = n >= k * 3 + 3;
+        var c = sMk('div'); c.append(sMk('span', 'k', (k + 1) + '분기 목표'), sMk('b', '', G ? F0(G) : '—'));
+        var a = sMk('span', 'a' + (!on ? ' mut' : P == null ? '' : P >= 100 ? ' ok' : done ? ' low' : ''), on ? '실적 ' + F0(A) : '실적 —'); c.append(a); if (on && P != null) c.append(sMk('span', a.className, '달성 ' + P + '%')); q.append(c);
+      });
+      return q;
+    };
+    /** 올해가 아닌 해: 팀별 카드 (12달 막대 + 분기 숫자) */
+    var yearCards = function (el) {
+      var m = pd('months');
+      if (m.status !== 'ok') { el.replaceChildren(sMk('div', 'hp-empty', m.status === 'loading' ? '' : (m.error || '불러오지 못했습니다.'))); return; }
+      var past = yr() < curY(), now = yr() === curY() ? Number(String((dash.raw() || {}).today || '').slice(5, 7)) : 0, n = past ? 12 : Math.max(0, now - 1), my = OPS.curTeam(dash);
+      // 세 팀은 서로 같은 눈금(높이가 실제 금액에 비례), 본부 합계만 제 눈금: 같이 쓰면 팀이 너무 납작해짐(12/24). 눈금 숫자를 왼쪽에 적음
+      var top = Math.max.apply(null, Object.keys(m.data).filter(function (t) { return t !== HQ; }).map(function (t) { return Math.max.apply(null, m.data[t].map(function (v) { return Math.max(v[0] || 0, v[1] || 0, v[2] || 0, v[3] || 0); })); }).concat([1]));
+      el.replaceChildren.apply(el, ['해외영업본부', '유럽 지사', '해외영업1팀', '해외영업2팀'].filter(function (t) { return m.data[t]; }).map(function (t) {
+        var tt = ((yv() || {}).totals || {})[t] || [], rows = m.data[t].map(function (v) { return { p: v[0], g: v[1], a: v[2], e: v[3] }; });
+        var card = sMk('section', 'mo-card my-card' + (t === my ? ' is-cur' : '')), h = sMk('div', 'my-h'), dot = sMk('i', 'my-dot'); dot.style.background = OPS.TCOL[t];
+        h.append(dot, sMk('b', '', t === HQ ? '본부 합계' : OPS.tlabel(t)));
+        var big = sMk('div', 'my-big'), pct = tt[1] ? Math.round((tt[2] || 0) / tt[1] * 100) : null, gr = tt[0] ? Math.round((past ? tt[2] / tt[0] - 1 : tt[1] / tt[0] - 1) * 100) : null;
+        big.append(sMk('span', 'k', '실적'), sMk('b', past || tt[2] ? '' : 'mut', past || tt[2] ? F0(tt[2]) : '—'), sMk('span', 'k', '/ 목표'), sMk('b', '', F0(tt[1])));
+        var sub = sMk('div', 'my-sub', (past ? '달성 ' + (pct == null ? '—' : pct + '%') + ' · 전년보다 ' : '전년 실적 ' + F0(tt[0]) + ' → 목표 ') + (gr == null ? '—' : (gr > 0 ? '+' : '') + gr + '%') + (!past && tt[3] ? ' · 예상치 ' + F0(tt[3]) : ''));
+        if (now) { // 올해: 연간 달성 + 끝난 달까지 목표 대비
+          var sg = 0, sa = 0; rows.slice(0, n).forEach(function (r) { sg += r.g || 0; sa += r.a || 0; });
+          sub.textContent = '연간 달성 ' + (pct == null ? '—' : pct + '%') + (n && sg ? ' · ' + (n > 1 ? '1~' : '') + n + '월 목표 대비 ' + Math.round(sa / sg * 100) + '%' : '') + (tt[3] ? ' · 예상치 ' + F0(tt[3]) : '');
+        }
+        var nowL = null, cm = now && rows[now - 1];
+        if (cm) { nowL = sMk('div', 'my-now'); nowL.append(sMk('b', '', now + '월'), document.createTextNode(' 실적 ' + F0(cm.a || 0) + ' / 목표 ' + F0(cm.g) + (cm.g ? ' · 달성 ' + Math.round((cm.a || 0) / cm.g * 100) + '%' : '') + (cm.e > (cm.a || 0) ? ' · 예상치 ' + F0(cm.e) : ''))); }
+        card.append(h, big, sub); if (nowL) card.append(nowL); card.append(monthBars(rows, n, t === HQ ? '#4a4d55' : OPS.TCOL[t], t === HQ ? 0 : top), quarters(rows, n));
+        return card;
+      }));
+    };
     var sMsg = function (st, cols, empty) { return OPS.msg(st, cols, empty); };
     var sD = OPS.D;
     var sN = function (v, f) { return v == null ? '—' : d3.format(f || ',')(v); };
@@ -5384,7 +5782,7 @@ HUB.register('매출 실적', (function () {
     var sCo = OPS.co;
     var sGrp = function (label, n, cols, bad) { var tr = sMk('tr', 'hb-grp' + (bad ? ' bad' : '')); var td = sMk('td', '', label); td.colSpan = cols; td.append(sMk('span', 'ct', n + '곳')); tr.append(td); return tr; };
     // 공통 상태 색: 위험 bad · 주의 warn · 진행 run · 좋음 ok · 기타 neu
-    var TONE = { '달성': 'ok', '달성 예상': 'ok', '진도 정상': 'run', '진도 미달': 'bad', '목표 없음': 'neu', '시작 전': 'neu', '계약 기간 종료': 'neu', '주기 초과': 'bad', '주기 도래': 'warn', '진행 중 PI 있음': 'run', '정상': 'ok', '이력 부족': 'neu' };
+    var TONE = { '달성': 'ok', '달성 예상': 'ok', '성장': 'ok', '감소': 'bad', '신규': 'run', '비교 전': 'neu', '진도 정상': 'run', '진도 미달': 'bad', '목표 없음': 'neu', '시작 전': 'neu', '계약 기간 종료': 'neu', '주기 초과': 'bad', '주기 도래': 'warn', '진행 중 PI 있음': 'run', '정상': 'ok', '이력 부족': 'neu' };
     var dot = function (st) { return sMk('i', 'hp-dot ' + (TONE[st] || 'neu')); };
     var bar = function (pct, st) { var td = sMk('td', 'nw'); var w = sMk('span', 'hb-bar'); var i = sMk('i', TONE[st] || ''); i.style.width = Math.min(100, Math.max(0, pct || 0)) + '%'; w.append(i); td.append(w, sMk('span', 'hb-pc', pct == null ? '—' : d3.format('.0f')(pct) + '%'), ' ', dot(st)); td.title = st; return td; };
     var owners = function () { var p = dash.params() || {}; return Array.isArray(p.owner) ? p.owner : p.owner ? [p.owner] : []; };
@@ -5395,27 +5793,33 @@ HUB.register('매출 실적', (function () {
     dash.draw('teamname', function (el) { el.textContent = OPS.teamName(dash); });
     dash.draw('skname', function (el) { var O = owners(); el.textContent = O.length ? O.join(', ') : '담당자를 누르면 표시'; });
     dash.draw('skpi', function (el) {
-      var k = dash.data('plan_kpi'); var f = el.dataset.field; sReady(el, k.status);
+      var k = pd('plan_kpi'); var f = el.dataset.field; sReady(el, k.status);
       if (k.status !== 'ok' || !k.data || !k.data[0]) { el.textContent = k.status === 'error' ? '불러오지 못함' : '—'; return; }
       var v = k.data[0][f];
-      el.textContent = v == null ? '—' : /달성율|전년대비/.test(f) ? (/전년대비$/.test(f) && v > 0 ? '+' : '') + d3.format(',.1f')(v) + '%' : /진도차/.test(f) ? (v > 0 ? '+' : '') + d3.format(',.1f')(v) : d3.format(',')(v);
+      el.textContent = v == null ? '—' : /달성율|전년대비/.test(f) ? (/전년대비$/.test(f) && v > 0 ? '+' : '') + d3.format(',.1f')(v) + '%' : /진도차/.test(f) ? (v > 0 ? '+' : '') + d3.format(',.1f')(v) : d3.format(',.0f')(v);
       el.classList.toggle('is-bad', v != null && /진도차|전년대비/.test(f) && v < 0);
     });
-    var kfmt = function (f, v) { return v == null ? '—' : /달성율|전년대비/.test(f) ? (/전년대비$/.test(f) && v > 0 ? '+' : '') + d3.format(',.1f')(v) + '%' : /진도차/.test(f) ? (v > 0 ? '+' : '') + d3.format(',.1f')(v) : d3.format(',')(v); };
+    var kfmt = function (f, v) { return v == null ? '—' : /달성율|전년대비/.test(f) ? (/전년대비$/.test(f) && v > 0 ? '+' : '') + d3.format(',.1f')(v) + '%' : /진도차/.test(f) ? (v > 0 ? '+' : '') + d3.format(',.1f')(v) : d3.format(',.0f')(v); };
     dash.draw('skme', function (el) {
-      var k = dash.data('plan_kpi'); var O = owners();
-      if (!O.length) { el.textContent = ''; return; }
-      if (k.status === 'ok' && k.data && k.data[0] && !k.data[0].거래처목표) { el.textContent = '담당자별 목표 없음'; return; }
+      var k = pd('plan_kpi'); var O = owners();
+      if (!O.length) { var g0 = (kpi0() || {}).오늘목표; el.textContent = el.dataset.field === '개인예상' ? '지금 등록된 건까지 합한 값' : el.dataset.field === '개인진도차' && g0 != null ? '오늘까지 월 목표 ' + kfmt('목표', g0) + ' 대비' : ''; return; }
+      if (k.status === 'ok' && k.data && k.data[0] && !k.data[0].거래처목록) { el.textContent = '담당자별 숫자 없음'; return; }
       var v = k.status === 'ok' && k.data && k.data[0] ? k.data[0][el.dataset.field] : null;
       el.replaceChildren(document.createTextNode(O.join(', ') + ' '), sMk('b', '', kfmt(el.dataset.field, v)));
     });
     dash.draw('saleslede', function (el) {
-      var k = dash.data('plan_kpi'); if (k.status !== 'ok' || !k.data || !k.data[0]) { el.textContent = k.status === 'error' ? '실적을 불러오지 못했습니다.' : '…'; return; }
-      var O = owners(); var x = k.data[0]; if (O.length && !x.거래처목표) O = []; var p = O.length ? '개인' : '팀';
-      var late = ['plan_cust'].reduce(function (a, id) { var d = dash.data(id); return a + (d.status === 'ok' ? d.data.filter(function (r) { return r.판정 === '진도 미달'; }).length : 0); }, 0);
+      var k = pd('plan_kpi'); if (k.status !== 'ok' || !k.data || !k.data[0]) { el.textContent = k.status === 'error' ? '실적을 불러오지 못했습니다.' : '…'; return; }
+      var O = owners(); var x = k.data[0]; if (O.length && !x.거래처목록) O = []; var p = O.length ? '개인' : '팀';
+      var late = ['plan_cust'].reduce(function (a, id) { var d = pd(id); return a + (d.status === 'ok' ? d.data.filter(function (r) { return r.판정 === (x.거래처목표 ? '진도 미달' : '감소'); }).length : 0); }, 0);
       var B = function (t) { return sMk('b', '', t); }, T = function (t) { return document.createTextNode(t); };
-      el.replaceChildren(T('올해 ' + (O.length ? O.join(', ') : OPS.teamName(dash)) + ' 실적 '), B(kfmt('실적', x[p + '실적'])), T('백만원, 경영 목표의 '), B(kfmt('달성율', x[p + '달성율'])), T('입니다. 연말 예상 '), B(kfmt('예상', x[p + '예상'])), T('백만원, 진도 미달 거래처 '), B(String(late)), T('곳.'));
-      if (!x.거래처목표) el.append(sMk('span', 'mut', ' 유럽은 현황판에서 지사 합계 한 줄로만 관리해 거래처·담당자별 목표가 없습니다.'));
+      var who = O.length ? O.join(', ') : OPS.teamName(dash), past = yr() < curY(), g = x[p + '목표'];
+      el.replaceChildren(T(yName() + ' ' + who + ' 실적 '), B(kfmt('실적', x[p + '실적'])), T('백만원'));
+      if (g) el.append(T(', 경영 목표 ' + kfmt('목표', g) + '백만원의 '), B(kfmt('달성율', x[p + '달성율'])));
+      el.append(T('입니다.'));
+      if (!past) el.append(T(' 지금 등록된 건까지 합한 예상치는 '), B(kfmt('예상', x[p + '예상'])), T('백만원' + (x.거래처목표 ? ', ' : '.')));
+      if (x.거래처목표) el.append(T((past ? ' 목표 미달' : '진도 미달') + ' 거래처 '), B(String(late)), T('곳.'));
+      if (!x.거래처목록) el.append(sMk('span', 'mut', ' 유럽은 현황판에서 한 줄로만 관리해 거래처·담당자별 숫자가 없습니다.'));
+      else if (!x.거래처목표) { if (late) el.append(T(' 전년 같은 기간보다 줄어든 거래처 '), B(String(late)), T('곳.')); el.append(sMk('span', 'mut', ' ' + yr() + '년은 거래처별 목표가 없어 성장율로 봅니다.')); }
     });
     var showSec = OPS.secToggles(pane, 'sales-secs', 'hub-sales-sections:' + HUB.session().id);
     var pick = '';
@@ -5424,18 +5828,18 @@ HUB.register('매출 실적', (function () {
       pick = pick === k ? '' : k;
       Array.prototype.forEach.call(pane.querySelectorAll('#sales-kpis .hp-kpi.is-link'), function (b) { b.setAttribute('aria-pressed', b.dataset.pick === pick ? 'true' : 'false'); });
       ['salespick', 'planregions'].forEach(function (n) { dash.draw(n); });
-      if (scroll && pick) pane.querySelector('[data-draw=salespick]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (scroll && pick) pane.querySelector((kpi0() || {}).누계비교 ? '#sales-plan' : '[data-draw=salespick]').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     Array.prototype.forEach.call(pane.querySelectorAll('#sales-kpis .hp-kpi.is-link'), function (b) { b.addEventListener('click', function () { setPick(b.dataset.pick, true); }); });
     var byPick = function (rows) { return pick ? rows.filter(function (r) { return r.판정 === pick; }) : rows; };
     dash.draw('salespick', function (el) {
-      el.hidden = !pick; el.replaceChildren(); if (!pick) return;
-      var c = sMk('button', 'hp-fchip'); c.type = 'button'; c.append(sMk('span', '', '필터: ' + pick), sMk('b', '', '✕')); c.title = '필터 풀기';
+      el.replaceChildren(); el.hidden = !pick || !!(kpi0() || {}).누계비교; if (el.hidden) return; // 성장 화면은 표 위 버튼이 필터를 보여 줌
+      var c = sMk('button', 'hp-fchip'); c.type = 'button'; c.append(sMk('span', '', '필터: ' + (pick === '감소' ? '전년보다 감소' : pick)), sMk('b', '', '✕')); c.title = '필터 풀기';
       c.addEventListener('click', function () { setPick(pick, false); });
-      el.append(c, sMk('span', 'hp-hint', '사내 목표 권역 카드 · 카드를 다시 눌러도 풀립니다'));
+      el.append(c, sMk('span', 'hp-hint', (pick === '감소' ? '전년 같은 기간보다 줄어든 거래처' : '사내 목표 권역 카드') + ' · 카드를 다시 눌러도 풀립니다'));
     });
     dash.draw('erpkpi', function (el) {
-      var k = dash.data('erp_kpi'); var f = el.dataset.field; sReady(el, k.status);
+      var k = ed('erp_kpi'); var f = el.dataset.field; sReady(el, k.status);
       if (k.status !== 'ok' || !k.data || !k.data[0]) { el.textContent = '—'; return; }
       var v = k.data[0][f]; el.textContent = f === '증감률' ? sPct(v) : v == null ? '—' : d3.format(',.1f')(v) + '백만원';
       el.classList.toggle('is-bad', f === '증감률' && v != null && v < 0);
@@ -5452,60 +5856,121 @@ HUB.register('매출 실적', (function () {
         return tr;
       }));
     });
-    dash.draw('plantable', function (tb) {
-      var d = dash.data('plan_cust'); sReady(tb, d.status);
-      if (d.status !== 'ok') { tb.replaceChildren(sMsg(d.status, 3, '')); return; }
-      var kx = dash.data('plan_kpi'); if (kx.status === 'ok' && kx.data[0] && !kx.data[0].거래처목표) { tb.replaceChildren(sMsg('ok', 3, '유럽은 현황판에서 지사 합계 한 줄로만 관리합니다(거래처별 목표 없음).')); return; }
-      if (!byPick(d.data).length) { tb.replaceChildren(sMsg('ok', 3, pick ? pick + ' 거래처가 없습니다.' : '해당 거래처가 없습니다.')); return; }
-      OPS.fill(tb, byPick(d.data).map(function (r) {
-        var tr = sMk('tr'); tr.dataset.key = String(r.행);
-        var amt = sMk('td', 'num', sN(r.실적26) + ' / ' + sN(r.경영26)); amt.append(sMk('span', 'hb-sm', '예상 ' + sN(r.예상26)));
-        tr.append(sCo(r.거래처, r.담당자 || '⚠️ 담당 미매핑'), amt, bar(r.달성율, r.판정));
-        return tr;
-      }));
-    });
     // 사내 목표 대비 · 권역별 카드 (12/21): 권역 합계 머리 + 거래처 실적순, 5곳(PL_TOP, 12/22) 넘으면 '나머지 N곳' 접기
     var PL_TOP = 5; // 권역 카드에 먼저 보이는 거래처 수 (12/22 사용자 요청: 8 → 5)
     var PL_ORDER = ['Middle East', 'Asia', 'Africa', 'Oceania', 'Europe', 'CIS', 'Latin America', 'North America'];
+    // 전년 대비 성장(12/24, 거래처 목표가 없는 해): 왼쪽 권역, 오른쪽 거래처. 가운데 0에서 늘면 오른쪽(초록)·줄면 왼쪽(주황) 막대 = 증감액
+    var pickR = '', GR_TOP = 10, grAll = false;
+    var growth = function (el, cust, K0) {
+      var Y = String(yr()).slice(2) + '년', P = String(yr() - 1).slice(2) + '년', O = owners().length > 0, hq = OPS.curTeam(dash) === HQ;
+      var key = function (x) { return x.팀 + '|' + x.권역; };
+      var regs = ((yv() || {}).plan_region || []).map(function (x) { return x; });
+      if (O || !regs.length) { var by = {}; regs = []; cust.forEach(function (x) { var o = by[key(x)]; if (!o) { o = by[key(x)] = { 팀: x.팀, 권역: x.권역, 전년: 0, 동기: 0, 누계: 0, 예상: 0 }; regs.push(o); } ['전년', '동기', '누계', '예상'].forEach(function (f) { o[f] += x[f] || 0; }); }); }
+      var live = regs.concat(cust).some(function (x) { return x.동기 || x.누계; });           // 아직 비교할 실적이 없으면 전년 연간만
+      var df = function (x) { return (x.누계 || 0) - (x.동기 || 0); }, ord = live ? function (a, b) { return Math.abs(df(b)) - Math.abs(df(a)) || (b.전년 || 0) - (a.전년 || 0); } : function (a, b) { return (b.전년 || 0) - (a.전년 || 0); };
+      if (!regs.some(function (r) { return key(r) === pickR; })) pickR = '';
+      var head = function (first) { var tr = sMk('tr'); [first, P + ' 연간', P + ' 같은 기간', Y + ' 누계', '증감', '성장율', '예상치'].forEach(function (x, i) { tr.append(sMk('th', i === 4 ? 'gr-c' : i ? 'num' : '', x)); }); var h = sMk('thead'); h.append(tr); return h; };
+      var cells = function (tr, x, mx) {
+        var d = df(x), g = x.동기 ? Math.round(d / x.동기 * 100) : null, cls = !live || !(x.동기 || x.누계) ? 'mut' : d < 0 ? 'neg' : 'pos';
+        var bc = sMk('td', 'gr-c'), b = sMk('span', 'gr-bar'), i = sMk('i', d < 0 ? 'neg' : 'pos'); if (live && d) { i.style.width = Math.max(1.5, Math.abs(d) / mx * 50) + '%'; b.append(i); } bc.append(b, sMk('span', 'gr-d ' + cls, live && (x.동기 || x.누계) ? (d > 0 ? '+' : '') + F0(d) : '—'));
+        tr.append(sMk('td', 'num mut', F0(x.전년 || 0)), sMk('td', 'num mut', live ? F0(x.동기 || 0) : '—'), sMk('td', 'num', live ? F0(x.누계 || 0) : '—'), bc);
+        tr.append(sMk('td', 'num gr-p ' + cls, !live || !(x.동기 || x.누계) ? '—' : g == null ? (x.전년 ? '전년 0' : '신규') : g >= 1000 ? '10배↑' : (g > 0 ? '+' : '') + g + '%'), sMk('td', 'num mut', x.예상 ? F0(x.예상) : '—')); return tr;
+      };
+      var mxOf = function (L) { return Math.max.apply(null, L.map(function (x) { return Math.abs(df(x)); }).concat([1])); };
+      // 권역
+      var c1 = sMk('section', 'mo-card gr-card'), h1 = sMk('div', 'my-h'); h1.append(sMk('b', '', '권역별'), sMk('span', 'hp-sub', '누르면 오른쪽이 그 권역만')); c1.append(h1);
+      var t1 = sMk('table', 'gr-t'), b1 = sMk('tbody'), m1 = mxOf(regs), w = O ? '개인' : '팀', tot = { 전년: K0[w + '전년'], 동기: K0[w + '동기'], 누계: K0[w + '누계'], 예상: K0[w + '예상'] };
+      var tr0 = sMk('tr', 'is-sum' + (pickR ? '' : ' on')); tr0.append(sMk('td', 'gr-n', '합계')); cells(tr0, tot, Math.max(m1, Math.abs(df(tot)))); tr0.addEventListener('click', function () { pickR = ''; dash.draw('planregions'); }); b1.append(tr0);
+      regs.slice().sort(ord).forEach(function (x) {
+        var tr = sMk('tr', 'is-l' + (key(x) === pickR ? ' on' : '')), n = sMk('td', 'gr-n'), bt = sMk('button', '', x.권역); bt.type = 'button';
+        if (hq) { var dt = sMk('i', 'my-dot'); dt.style.background = OPS.TCOL[x.팀]; dt.title = OPS.tlabel(x.팀); n.append(dt); } n.append(bt);
+        tr.append(n); cells(tr, x, Math.max(m1, Math.abs(df(tot)))); tr.addEventListener('click', function () { pickR = pickR === key(x) ? '' : key(x); dash.draw('planregions'); }); b1.append(tr);
+      });
+      t1.append(head('권역'), b1); var w1 = sMk('div', 'hp-tw'); w1.append(t1); c1.append(w1);
+      if (!live) c1.append(sMk('p', 'hp-sub pr-note', yr() + '년 실적이 매출관리시트에 들어오면 증감·성장율이 저절로 채워집니다. 지금은 비교 기준인 ' + P + ' 연간 실적만 보입니다.'));
+      // 거래처
+      var c2 = sMk('section', 'mo-card gr-card'), h2 = sMk('div', 'my-h'), inR = cust.filter(function (x) { return !pickR || key(x) === pickR; });
+      h2.append(sMk('b', '', '거래처별' + (pickR ? ' · ' + pickR.split('|')[1] : '')), sMk('span', 'hp-sub', inR.length + '곳 · ' + (live ? '증감이 큰 순' : P + ' 연간 큰 순'))); c2.append(h2);
+      if (!inR.length) c2.append(sMk('div', 'hp-empty', '해당 거래처가 없습니다.'));
+      else {
+        if (live) {
+          var seg = sMk('div', 'hp-seg gr-seg');
+          [['', '전체'], ['감소', '줄어든 곳'], ['성장', '늘어난 곳'], ['신규', '신규'], ['비교 전', '아직 없음']].forEach(function (k) { var n = inR.filter(function (x) { return !k[0] || x.판정 === k[0]; }).length; if (!n && k[0]) return; var b = sMk('button', '', k[1] + ' ' + n); b.type = 'button'; b.setAttribute('aria-pressed', pick === k[0] ? 'true' : 'false'); b.addEventListener('click', function () { if (pick !== k[0]) setPick(k[0] || pick, false); }); seg.append(b); });
+          c2.append(seg);
+        }
+        var L = (live ? byPick(inR) : inR).slice().sort(ord), m2 = mxOf(L), t2 = sMk('table', 'gr-t'), b2 = sMk('tbody');
+        L.forEach(function (x, i) {
+          if (i >= GR_TOP && !grAll) return; var tr = sMk('tr'), n = sMk('td', 'gr-n'); tr.dataset.key = String(x.행);
+          var co = sMk('span', 'gr-co hb-co', x.거래처); co.dataset.co = x.거래처; n.append(co, sMk('span', 'gr-s', [x.국가, x.담당자 || '⚠️ 담당 미매핑'].join(' · '))); n.title = x.거래처 + ' · 누르면 CRM 기록'; tr.append(n); b2.append(cells(tr, x, m2));
+        });
+        if (!L.length) b2.append(sMsg('ok', 7, '해당 거래처가 없습니다.'));
+        t2.append(head('거래처'), b2); var w2 = sMk('div', 'hp-tw'); w2.append(t2); c2.append(w2);
+        if (L.length > GR_TOP) { var mb = sMk('button', 'pr-more', grAll ? '접기' : '나머지 ' + (L.length - GR_TOP) + '곳 보기'); mb.type = 'button'; mb.addEventListener('click', function () { grAll = !grAll; dash.draw('planregions'); }); c2.append(mb); }
+      }
+      var gd = sMk('div', 'gr-grid' + (live ? '' : ' is-pre')); gd.append(c1, c2); el.append(gd);
+    };
     dash.draw('planregions', function (el) {
-      var d = dash.data('plan_cust'); sReady(el, d.status); el.replaceChildren();
-      if (d.status !== 'ok') { if (d.status === 'error') el.append(sMk('div', 'hp-empty', '불러오지 못했습니다.')); return; }
-      var kx = dash.data('plan_kpi'); if (kx.status === 'ok' && kx.data[0] && !kx.data[0].거래처목표) { el.append(sMk('div', 'hp-empty', '유럽은 현황판에서 지사 합계 한 줄로만 관리합니다(거래처별 목표 없음).')); return; }
+      var d = pd('plan_cust'); sReady(el, d.status); el.replaceChildren();
+      if (d.status !== 'ok') { if (d.status === 'error') el.append(sMk('div', 'hp-empty', d.error || '불러오지 못했습니다.')); return; }
+      var K0 = kpi0() || {}; el.classList.toggle('pl-grid', !K0.누계비교);
+      if (K0.누계비교) { growth(el, d.data, K0); return; }
+      if (!K0.거래처목록) { el.append(sMk('div', 'hp-empty', '유럽은 현황판에서 한 줄로만 관리합니다(거래처별 숫자 없음).')); return; }
+      var goal = K0.거래처목표; // 목표가 없는 해(27년~): 올해 실적 / 전년 실적 + 같은 기간 성장율
+      var grow = function (x) {
+        var td = sMk('td', 'nw pl-gr'), g = x.동기 ? Math.round((x.누계 / x.동기 - 1) * 100) : null;
+        td.append(sMk('b', g == null ? 'mut' : g < 0 ? 'neg' : 'pos', g == null ? (x.누계 ? '신규' : '—') : (g > 0 ? '+' : '') + g + '%'));
+        td.title = '같은 기간: ' + yr() + '년 ' + sN(x.누계 || 0, ',.0f') + ' / ' + (yr() - 1) + '년 ' + sN(x.동기 || 0, ',.0f'); return td;
+      };
       var rows = byPick(d.data); if (!rows.length) { el.append(sMk('div', 'hp-empty', pick ? pick + ' 거래처가 없습니다.' : '해당 거래처가 없습니다.')); return; }
       var g = {}; rows.forEach(function (x) { var k = x.권역 || '미지정'; (g[k] = g[k] || []).push(x); });
-      var keys = Object.keys(g).sort(function (a, b) { var i = PL_ORDER.indexOf(a), j = PL_ORDER.indexOf(b); i = i < 0 ? 99 : i; j = j < 0 ? 99 : j; return i - j || a.localeCompare(b); });
+      var tRank = function (t) { return ['유럽 지사', '해외영업1팀', '해외영업2팀'].indexOf(t); }; // 본부 전체: 유럽 - 해영1 - 해영2 순
+      var keys = Object.keys(g).sort(function (a, b) { var i = PL_ORDER.indexOf(a), j = PL_ORDER.indexOf(b); i = i < 0 ? 99 : i; j = j < 0 ? 99 : j; return (OPS.curTeam(dash) === HQ ? tRank(g[a][0].팀) - tRank(g[b][0].팀) : 0) || i - j || a.localeCompare(b); });
       // 칸 수: 1~3개 = 그 수, 4개 = 2×2, 5개 이상 = 3칸 (12/22: 3+1로 갈리던 것 균형)
       var n = keys.length; el.style.setProperty('--pl-cols', n <= 3 ? Math.max(1, n) : n === 4 ? 2 : 3);
-      var el2 = (dash.raw() || {}).yearElapsed;
+      var el2 = (yv() || {}).el;
       var rowOf = function (x) {
         var tr = sMk('tr'); tr.dataset.key = String(x.행);
-        var amt = sMk('td', 'num', sN(x.실적26) + ' / ' + sN(x.경영26)); amt.append(sMk('span', 'hb-sm', '예상 ' + sN(x.예상26)));
-        tr.append(sCo(x.거래처, [x.국가, x.담당자 || '⚠️ 담당 미매핑'].join(' · ')), amt, bar(x.달성율, x.판정)); return tr;
+        var amt = sMk('td', 'num', sN(x.실적 || 0, ',.0f') + ' / ' + sN(goal ? x.목표 : x.전년 || 0, ',.0f')); amt.append(sMk('span', 'hb-sm', '예상치 ' + sN(x.예상, ',.0f')));
+        tr.append(sCo(x.거래처, [x.국가, x.담당자 || '⚠️ 담당 미매핑'].join(' · ')), amt, goal ? bar(x.달성율, x.판정) : grow(x)); return tr;
       };
       var tbl = function (list) { var t = sMk('table', 'hp-t hb-c pl-t'); var tb = sMk('tbody'); list.forEach(function (x) { tb.append(rowOf(x)); }); t.append(tb); return t; };
       // 12/22: 권역 머리 = 현황판 '권역별 합계' 행(목록 밖 거래처 포함). 담당자·판정으로 거른 경우만 보이는 거래처 합
-      var RT = {}, pr = (dash.raw() || {}).plan_region || []; pr.forEach(function (x) { RT[x.권역] = x; });
-      var allCust = {}; d.data.forEach(function (x) { var k = x.권역 || '미지정'; allCust[k] = (allCust[k] || 0) + (x.실적26 || 0); });
+      var RT = {}, pr = (yv() || {}).plan_region || []; pr.forEach(function (x) { if (x.단독) return; var o = RT[x.권역]; if (!o) { RT[x.권역] = Object.assign({}, x); return; } ['전년', '목표', '실적', '예상'].forEach(function (f) { if (x[f] != null) o[f] = (o[f] || 0) + x[f]; }); });
+      var allCust = {}; d.data.forEach(function (x) { var k = x.권역 || '미지정'; allCust[k] = (allCust[k] || 0) + (x.실적 || 0); });
       keys.forEach(function (k) {
-        var list = g[k], a = 0, t = 0, e = 0, hasE = false;
-        list.forEach(function (x) { a += x.실적26 || 0; t += x.경영26 || 0; if (x.예상26 != null) { e += x.예상26; hasE = true; } });
+        var list = g[k], a = 0, t = 0, e = 0, hasE = false, Y = { 동기: 0, 누계: 0 }, base = goal ? '목표' : '전년';
+        list.forEach(function (x) { a += x.실적 || 0; t += x[base] || 0; Y.동기 += x.동기 || 0; Y.누계 += x.누계 || 0; if (x.예상 != null) { e += x.예상; hasE = true; } });
         var R0 = !pick && RT[k], extra = 0;
-        if (R0) { a = R0.실적26 || 0; t = R0.경영26 || 0; if (R0.예상26 != null) { e = R0.예상26; hasE = true; } extra = Math.round((a - (allCust[k] || 0)) * 10) / 10; }
+        if (R0) { a = R0.실적 || 0; t = R0[base] || 0; Y = R0; if (R0.예상 != null) { e = R0.예상; hasE = true; } extra = Math.round((a - (allCust[k] || 0)) * 10) / 10; }
         var pct = t ? Math.round(a / t * 1000) / 10 : null;
         var st = !t ? '목표 없음' : (hasE && e >= t) ? '달성 예상' : list.some(function (x) { return x.판정 === '진도 미달'; }) && (el2 == null || a < t * el2) ? '진도 미달' : '진도 정상';
         var card = sMk('section', 'pl-card');
         var hd = sMk('div', 'pl-hd'); hd.append(sMk('h3', '', k), sMk('span', 'hp-sub', list.length + '곳'));
-        var sm = sMk('div', 'pl-sum'); sm.append(sMk('b', '', sN(Math.round(a * 10) / 10, ',.1f') + ' / ' + sN(Math.round(t * 10) / 10, ',.1f')), sMk('span', 'hp-sub', hasE ? '예상 ' + sN(Math.round(e * 10) / 10, ',.1f') : ''));
-        var bt = sMk('table', 'pl-bar'); var btr = sMk('tr'); btr.append(bar(pct, st)); bt.append(btr);
+        var sm = sMk('div', 'pl-sum'); sm.append(sMk('b', '', sN(Math.round(a * 10) / 10, ',.1f') + ' / ' + sN(Math.round(t * 10) / 10, ',.1f')), sMk('span', 'hp-sub', hasE ? '예상치 ' + sN(Math.round(e * 10) / 10, ',.1f') : ''));
+        var bt = sMk('table', 'pl-bar'); var btr = sMk('tr'); btr.append(goal ? bar(pct, st) : grow(Y)); bt.append(btr);
         card.append(hd, sm, bt);
         if (R0 && Math.abs(extra) >= 0.5) card.append(sMk('div', 'pl-extra', '현황판 권역 합계 · 아래 목록 밖 거래처 실적 ' + sN(extra, ',.1f') + ' 포함'));
         var tw = sMk('div', 'hp-tw'); tw.append(tbl(list.slice(0, PL_TOP))); card.append(tw);
         if (list.length > PL_TOP) { var det = sMk('details', 'pl-more'); det.append(sMk('summary', '', '나머지 ' + (list.length - PL_TOP) + '곳')); var tw2 = sMk('div', 'hp-tw'); tw2.append(tbl(list.slice(PL_TOP))); det.append(tw2); card.append(det); }
         el.append(card);
       });
+      // 본부 전체: 거래처 목록이 없는 유럽은 합계 카드만
+      if (!pick) pr.filter(function (x) { return x.단독 && x.목표; }).forEach(function (x) {
+        var card = sMk('section', 'pl-card'), hd = sMk('div', 'pl-hd'), sm = sMk('div', 'pl-sum'), bt = sMk('table', 'pl-bar'), btr = sMk('tr'), p = Math.round((x.실적 || 0) / x.목표 * 1000) / 10;
+        hd.append(sMk('h3', '', x.권역), sMk('span', 'hp-sub', '합계만 관리')); sm.append(sMk('b', '', sN(x.실적, ',.0f') + ' / ' + sN(x.목표, ',.0f')), sMk('span', 'hp-sub', x.예상 != null ? '예상치 ' + sN(x.예상, ',.0f') : ''));
+        btr.append(bar(p, p >= 100 ? '달성' : x.실적 >= x.목표 * (el2 == null ? 1 : el2) ? '진도 정상' : '진도 미달')); bt.append(btr); card.append(hd, sm, bt); el.prepend(card);
+      });
+    });
+    // 고른 해의 결산이 아직 없으면 그래프 대신 안내
+    dash.draw('erpnone', function (el) {
+      var r = dash.raw(), none = dash.data('x').status === 'ok' && !erpErr() && !(yv() || {}).erp; el.hidden = !none; el.replaceChildren();
+      ['.erp-split', '#sales-erp-cust', '#sales-erp .hp-sub'].forEach(function (q) { var x = pane.querySelector(q); if (x) x.hidden = none; });
+      if (!none) return;
+      el.append(sMk('p', '', yr() + '년 ERP 결산 자료가 아직 없습니다' + (r.erp_latest ? ' (지금 ' + r.erp_latest + '까지)' : '') + '.'));
+      if ((r.years || []).indexOf(r.erp_year) >= 0) { var b = sMk('button', 'btn small', r.erp_year + '년 ERP 매출 보기'); b.type = 'button'; b.addEventListener('click', function () { OPS.viewYear = r.erp_year; drawYear(); pane.querySelector('#sales-erp').scrollIntoView({ block: 'start' }); }); el.append(b); }
     });
     dash.draw('erpchart', function (el) {
-      var d = dash.data('erp_month');
+      var d = ed('erp_month');
       if (d.status === 'ok' && erpErr()) { el.classList.remove('dash-skeleton'); R.empty(el, 'ERP 파일을 읽지 못했습니다: ' + erpErr()); return; }
       if (!R.state(el, d)) { if (d.status !== 'loading' && d.status !== 'error') el.replaceChildren(); return; }
       var rows = d.data; var ks = Object.keys(rows[0] || {}).filter(function (k) { return k !== '월'; }).sort(); if (ks.length < 2) return R.empty(el, '매출이 없습니다.');
@@ -5525,7 +5990,7 @@ HUB.register('매출 실적', (function () {
     var PAL = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
     // 제품군은 홈 고정색 8종만 따로, 나머지(Amber Mill Direct 등)는 '기타'로 합침 → 회색이 하나만 남음
     var mixFor = function (md) {
-      var mx = dash.raw().erp_mix; if (!mx || !mx[md] || !mx[md].keys) return null; var M = mx[md]; if (md !== '제품군') return M;
+      var mx = erpMix(); if (!mx || !mx[md] || !mx[md].keys) return null; var M = mx[md]; if (md !== '제품군') return M;
       var keep = M.keys.filter(function (k) { return FAM.indexOf(k) >= 0; }), drop = M.keys.filter(function (k) { return keep.indexOf(k) < 0; }); if (!drop.length) return M;
       var n = drop.reduce(function (a, k) { var m = /^기타 (\d+)/.exec(k); return a + (m ? +m[1] : 1); }, 0), lab = '기타 ' + n + '종';
       return { keys: keep.concat([lab]), rows: M.rows.map(function (r) { var o = {}; Object.keys(r).forEach(function (k) { if (drop.indexOf(k) < 0) o[k] = r[k]; }); o[lab] = r.합계 == null ? null : Math.round(drop.reduce(function (a, k) { return a + (r[k] || 0); }, 0) * 10) / 10; return o; }) };
@@ -5556,13 +6021,13 @@ HUB.register('매출 실적', (function () {
       });
     });
     function sideBars(el, kind, aria) {
-      var d = dash.data('erp_region');
+      var d = ed('erp_region');
       if (d.status === 'ok' && erpErr()) { el.classList.remove('dash-skeleton'); R.empty(el, 'ERP 파일을 읽지 못했습니다.'); return; }
       if (!R.state(el, d)) { if (d.status !== 'loading' && d.status !== 'error') el.replaceChildren(); return; }
       var rows = d.data.filter(function (x) { return x.구분 === kind && x.올해 > 0; });
       if (!rows.length) return R.empty(el, '매출이 없습니다.');
       // 나누기: 권역·국가 막대 → 제품군, 제품군 막대 → 권역 (사용자 요청 12/21). '기타 N…' 줄은 표에 안 나온 이름을 합침
-      var mx = dash.raw().erp_mix, CX = mx && mx.cross && mx.cross[kind];
+      var mx = erpMix(), CX = mx && mx.cross && mx.cross[kind];
       var segKind = kind === '제품군' ? '권역' : '제품군';
       var segName = function (b) { if (segKind === '제품군') return FAM.indexOf(b) >= 0 ? b : '기타'; var M = mixFor('권역'); return M && M.keys.indexOf(b) >= 0 ? b : '기타'; };
       var shown = rows.filter(function (x) { return !x.기타; }).map(function (x) { return x.이름; });
@@ -5586,7 +6051,7 @@ HUB.register('매출 실적', (function () {
     dash.draw('erpregion', function (el) { sideBars(el, regMode(), regMode() + '별 ERP 올해 매출(백만원)'); });
     dash.draw('erpfam', function (el) { sideBars(el, '제품군', '제품군별 ERP 올해 매출(백만원)'); });
     dash.draw('erpcusttable', function (tb) {
-      var d = dash.data('erp_cust'); sReady(tb, d.status);
+      var d = ed('erp_cust'); sReady(tb, d.status);
       if (d.status !== 'ok') { tb.replaceChildren(sMsg(d.status, 3, '')); return; }
       if (erpErr()) { tb.replaceChildren(sMsg('ok', 3, 'ERP 파일을 읽지 못했습니다.')); return; }
       if (!d.data.length) { tb.replaceChildren(sMsg('ok', 3, '매출이 없습니다.')); return; }
@@ -5671,12 +6136,14 @@ HUB.register('매출 실적', (function () {
       if (!d.data.length) { el.textContent = '없음 ✅'; return; }
       OPS.fill(el, d.data.map(function (r, i) { var s = sMk('span', '', (i ? ', ' : '') + r.거래처); s.append(sMk('span', 'mut', ' (' + r.나온곳 + ')')); return s; }).concat([sMk('span', 'mut', ' (' + d.data.length + '곳)')]));
     });
-    dash.draw('erp-flag', function (el) { var d = dash.data('ext_info'); var t = d.status === 'ok' && d.data[0] ? HUB.fxFlag(d.data[0]) : ''; el.textContent = t; el.hidden = !t; });
-    dash.draw('erpasof', function (el) { var d = dash.data('ext_info'); el.textContent = d.status === 'ok' && d.data[0] ? d.data[0].latest : '—'; });
+    dash.draw('erp-flag', function (el) { var d = ed('ext_info'); var t = d.status === 'ok' && d.data[0] ? HUB.fxFlag(d.data[0]) : ''; el.textContent = t; el.hidden = !t; });
+    dash.draw('erpasof', function (el) { var d = ed('ext_info'); el.textContent = d.status === 'ok' && d.data[0] ? d.data[0].latest : '—'; });
+    // ERP 결산이 아직 지난해까지면 '올해' 대신 연도를 씀 (연초)
+    dash.draw('erpyear', function (el) { var d = ed('ext_info'), y = d.status === 'ok' && d.data[0] ? Number(String(d.data[0].latest).slice(0, 4)) : null; el.textContent = !y || y === curY() ? '올해' : y + '년'; });
 
     dash.load();
   }
-  return { pane: 'tab-sales', init: init, show: function () { OPS.sync(dash); }, refresh: function () { if (dash) dash.refresh(); } };
+  return { pane: 'tab-sales', init: init, show: function () { if (!hqOn()) OPS.sync(dash); syncYear(); }, refresh: function () { if (dash) dash.refresh(); } };
 })());
 </script>
 
