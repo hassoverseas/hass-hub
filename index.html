@@ -1502,7 +1502,9 @@
 .an-loading { padding: var(--cds-pad-lg) 0; color: var(--color-fg-muted); }
 @media (max-width: 720px) { .an-cards { grid-template-columns: minmax(0, 1fr); } .sa-top { flex-wrap: wrap; } }
 /* ---- 국가별 구도 (12/29) ---- */
-.sg{--sg-a:#d98a5f;--sg-r:#5b3fa8;--sg-a-ink:#8f4a22;--sg-r-ink:#4a3290;font-variant-numeric:tabular-nums}
+/* 제품색 바탕은 analysis_js gMix 가 R.FAMCOL 에서 만듦. 여기는 이름표 글자색만(같은 색을 어둡게) */
+.sg{--sg-am-ink:#6b3614;--sg-ro-ink:#3a2470;font-variant-numeric:tabular-nums}
+.sg-c,.sg-t td{--color-ok:#0f4526;--color-bad:#7a1510}
 .sg-over{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:var(--cds-gap-lg);align-items:center;margin-top:var(--cds-gap-md)}
 .sg-say{font-size:var(--cds-font-size-body);line-height:1.65;max-width:52em;word-break:keep-all}
 .sg-say p{margin:0 0 6px}
@@ -1510,10 +1512,10 @@
 .sg-key i{display:inline-block;width:52px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .sg-top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .sg-chips{display:flex;flex-wrap:wrap;gap:6px;margin:var(--cds-gap-lg) 0 var(--cds-gap-sm)}
-.sg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cds-gap-md);grid-auto-flow:row dense}
+.sg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cds-gap-md);overflow-anchor:none}
 .sg-card{background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:12px;min-width:0}
 .sg-card{cursor:pointer}.sg-card:hover{border-color:var(--cds-chart-axis)}
-.sg-card.open{grid-column:1/-1}
+.sg-card{transition:border-color .15s,box-shadow .15s}.sg-card.on{border-color:var(--color-fg);box-shadow:0 0 0 1px var(--color-fg)}
 .sg-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;width:100%;border:0;background:none;padding:0;margin:0 0 10px;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .sg-h b{font-size:16px;font-weight:var(--cds-font-weight-medium);overflow-wrap:anywhere;line-height:1.3}
 .sg-h .t{font-family:var(--font-anthropic-serif);font-size:20px;line-height:1.2}
@@ -1521,37 +1523,53 @@
 .sg-h .d{font-size:var(--cds-font-size-caption);text-align:right;margin-top:2px}
 .sg-h:focus-visible{outline:2px solid var(--color-fg);outline-offset:3px;border-radius:4px}
 .sg-m{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1fr);gap:3px}
-.sg-c .k{font-size:11px;line-height:1.3;color:var(--color-fg-muted)}.sg-c .k.A{color:var(--sg-a-ink)}.sg-c .k.R{color:var(--sg-r-ink)}.sg-c.e .k{opacity:.6}
+.sg-c .k{font-size:11px;line-height:1.3;color:var(--color-fg-muted)}.sg-c .k.am{color:var(--sg-am-ink)}.sg-c .k.ro{color:var(--sg-ro-ink)}.sg-c.e .k{opacity:.6}
 .sg-x{margin:8px 0 0;font-size:12px;line-height:1.4;color:var(--color-fg-muted)}
 .sg-c{border-radius:6px;padding:7px 8px;min-height:66px;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;min-width:0}
 .sg-c .n{font-weight:var(--cds-font-weight-medium);font-size:13px;line-height:1.25;overflow-wrap:anywhere}
 .sg-c .n small{font-weight:400;font-size:11px;white-space:nowrap}
 .sg-c .v{font-size:12px;line-height:1.35}
 .sg-c.solo .n{font-size:16px;font-weight:400;font-family:var(--font-anthropic-serif)}
+.sg-c.g1 .k,.sg-c.g2 .k,.sg-c.g2 .v>*{color:var(--color-fg)}.sg-c.g3,.sg-c.g3 *,.sg-c.g3 .k{color:#fff}
 .sg-c.e{background:var(--color-panel);color:var(--color-fg-muted)}
 .sg-c.e .v{font-size:11.5px}
 .sg-over .sg-c{min-height:78px;padding:10px 12px}.sg-over .sg-c .n{font:400 22px/1.2 var(--font-anthropic-serif)}
 .sg-more{display:block;width:100%;margin-top:var(--cds-gap-md);padding:9px;min-height:40px}
-.sg-card.open .sg-m{max-width:none;grid-template-columns:minmax(150px,1.6fr) repeat(6,minmax(0,1fr)) minmax(48px,.5fr)}
-.sg-m .hd{font-size:11.5px;color:var(--color-fg-muted);padding:0 9px 2px}
-.sg-m .hd.r{text-align:right;padding-right:0}
-.sg-m .hd.A{color:var(--sg-a-ink)}.sg-m .hd.R{color:var(--sg-r-ink)}
-.sg-m .dn{align-self:center;font-size:13px;line-height:1.3;overflow-wrap:anywhere}
 .sg-co{border:0;background:none;padding:0;font:inherit;font-weight:var(--cds-font-weight-medium);color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--cds-chart-axis);text-underline-offset:3px;overflow-wrap:anywhere}
-.sg-m .dn small{display:block;color:var(--color-fg-muted);font-size:11.5px}
-.sg-m .sum{align-self:center;text-align:right;font-size:13px}
-.sg-card.open .sg-c{min-height:46px;justify-content:center}.sg-card.open .sg-c .k{display:none}
+/* 상세: 누른 카드의 줄 바로 아래. 화살표(--x)가 그 카드를 가리킴 */
+.sg-p{grid-column:1/-1;position:relative;min-width:0}
+.sg-p::before{content:'';position:absolute;z-index:1;top:-6px;left:var(--x,50%);width:11px;height:11px;margin-left:-6px;transform:rotate(45deg);background:var(--color-panel);border:1px solid var(--color-fg);border-right:0;border-bottom:0}
+.sg-pi{container-type:inline-size;overflow:hidden;box-sizing:border-box;border:1px solid var(--color-fg);border-radius:var(--cds-radius);background:var(--color-panel)}
+.sg-ph{display:flex;align-items:baseline;gap:4px 12px;padding:14px 16px 8px}
+.sg-ph b{font-size:16px;font-weight:var(--cds-font-weight-medium)}.sg-ph span{flex:1;min-width:0;font-size:12px;line-height:1.5;color:var(--color-fg-muted);word-break:keep-all}.sg-ph .btn{flex:none}
+.sg-pw{overflow-x:auto;padding:0 12px 14px}
+.sg-t{width:100%;border-collapse:separate;border-spacing:4px 3px;font-size:13px}
+.sg-t th{font-weight:400;text-align:left;vertical-align:middle}
+.sg-t thead th{font-size:12px;color:var(--color-fg-muted);padding:2px 8px;white-space:nowrap}.sg-t thead th:first-child{padding-left:4px}
+.sg-t thead .am{color:var(--sg-am-ink)}.sg-t thead .ro{color:var(--sg-ro-ink)}
+.sg-t tbody th{padding:8px 10px 8px 4px;min-width:150px;font-size:13.5px;line-height:1.35}
+.sg-t small{display:block;font-size:11.5px;line-height:1.4;color:var(--color-fg-muted);font-weight:400}.sg-t thead small{display:inline}
+.sg-t td{padding:8px;border-radius:6px;background:var(--color-bg);vertical-align:middle;white-space:nowrap;line-height:1.3}
+.sg-t td b{font-size:15px;font-weight:var(--cds-font-weight-medium)}.sg-t td i{font-style:normal;font-size:12px}
+.sg-t td .a>.up{font-size:12px}
+.sg-t td[style] small,.sg-t td.g2 .a *,.sg-t td[style].g1::before,.sg-t td[style].g2::before{color:var(--color-fg)}.sg-t td[style].g3,.sg-t td[style].g3 *,.sg-t td[style].g3 small,.sg-t td[style].g3::before{color:#fff}
+.sg-t td.off{background:none}.sg-t td.z{background:none;color:var(--cds-chart-axis)}.sg-t td.off{color:var(--color-fg-muted)}
+.sg-t td.sum,.sg-t td.x{background:none}.sg-t .tot td{background:none}
+.sg-t .tot>*{border-top:1px solid var(--color-border-line);border-radius:0;padding-top:10px}.sg-t .tot th{color:var(--color-fg-muted)}
+@container (max-width:860px){
+ .sg-ph{flex-wrap:wrap;padding:12px 12px 4px}.sg-ph b{flex:1}.sg-ph span{order:3;flex-basis:100%}
+ .sg-pw{padding:0 12px 12px}.sg-t,.sg-t tbody{display:block}.sg-t thead{display:none}
+ .sg-t tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px;padding:10px 0}.sg-t tr+tr{border-top:1px solid var(--color-border-line)}
+ .sg-t tbody th{grid-column:1/-1;padding:0 0 4px;min-width:0}
+ .sg-t td{white-space:normal;padding:7px 8px}.sg-t td.z{display:none}.sg-t td.sum,.sg-t td.x,.sg-t .tot td{background:var(--color-bg)}
+ .sg-t td::before{content:attr(data-k);display:block;font-size:11px;color:var(--color-fg-muted)}.sg-t td.am::before{color:var(--sg-am-ink)}.sg-t td.ro::before{color:var(--sg-ro-ink)}
+ .sg-t .tot>*{border-top:0}.sg-t .tot td{padding-top:7px;border-radius:6px}.sg-t .tot th{padding-top:0}
+}
 @media (max-width:1180px){.sg-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sg-over{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){
  .sg-over{grid-template-columns:minmax(0,1fr)}.sg-cards{grid-template-columns:minmax(0,1fr)}
  .sg-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-12px;padding-right:12px}.sg-chips>*{flex:none;padding:6px 12px}
- .sg-card.open .sg-m{grid-template-columns:repeat(3,minmax(0,1fr))}
- .sg-card.open .sg-m .hd{display:none}.sg-card.open .sg-m .dn{grid-column:1/-1;padding-top:10px}.sg-card.open .sg-m .sum{display:none}.sg-m .dn .ms{display:inline}
- .sg-card.open .sg-c .k{display:block}
 }
-
-.sg-m .dn .ms{float:right;font-weight:600}
-@media (min-width:721px){.sg-m .dn .ms{display:none}}
 </style>
 
 </head>
@@ -2269,7 +2287,7 @@
 
     <section class="sa-sec sg" id="s-gd" data-tpl="gd" hidden>
       <h2>국가별 구도</h2>
-      <p class="sa-note">나라마다 어떤 거래처가 어느 제품을 맡고 있는지 봅니다. AMH·AMD는 칸과 합계에 넣지 않고 따로 적으며, 드라이밀·지르투스 등은 빠집니다. 왼쪽의 연도·제품·금액 단위는 적용되지 않습니다. 카드를 누르면 거래처별로 펼쳐집니다.</p>
+      <p class="sa-note">나라마다 어떤 거래처가 어느 제품을 맡고 있는지 봅니다. AMH·AMD는 칸과 합계에 넣지 않고 따로 적으며, 드라이밀·지르투스 등은 빠집니다. 왼쪽의 연도·제품·금액 단위는 적용되지 않습니다. 카드를 누르면 바로 아래에 거래처별 상세가 펼쳐집니다.</p>
       <div data-draw="gd"></div>
     </section>
 
@@ -2306,7 +2324,7 @@
           <li><b>제품군(라인업)</b>: DB-제품의 제품군입니다(Amber Mill · Amber Mill H · Amber Mill Direct는 서로 다른 라인업). 색은 허브 공통 제품군 색입니다. <b>형태</b>: 제품명에 Block/Disk가 있으면 그대로, 없으면 SIZE 코드로 나눕니다(C=블록, R=잉곳, 98mm 코드=디스크, 그 밖 기타).</li>
           <li><b>수량</b>: 출고수량(무상 포함, 반품 차감). 낱개 환산은 n개입=n개, EA=1개로 바꾸고 PKG·BOX·SET 등 개수를 모르는 단위는 뺍니다. 특정 단위를 고르면 그 단위 행만 셉니다. <b>평균단가</b> = 공급가액 ÷ 유상수량(금액 0인 무상 제외).</li>
           <li><b>제외</b>: ECOUNT 품목그룹 '매출 미반영' 행, 내부 계정((주)하스·(주)하스_해외, 금액 0). 원천 대사는 집계/대사표.md에 있습니다.</li>
-          <li><b>국가별 구도</b>: 최근 12개월과 직전 12개월을 비교합니다(데이터 최종일이 25일보다 이르면 그 달은 빼고 전달까지). 12개월 50만원 미만은 거래 없음으로 봅니다. 국가는 CRM '거래처 매핑' 탭, 담당자는 CRM Company 기준이고, 매핑 탭 한 행에 적힌 ERP 이름들은 한 거래처로 합칩니다. AP에는 LiSi-POZ와 Press Master가 들어갑니다. 구도 이름은 12개월 300만원 이상 거래처로 정합니다. 칸마다 1위 비중이 65% 이상이고 1위가 둘 이상이면 '딜러별 분리', 1위가 65%에 못 미치는 칸이 있으면 '같은 칸 겹침', 한쪽이 85% 이상이면 '쏠림'입니다('블록 쏠림'은 디스크를 합친 비중).</li>
+          <li><b>국가별 구도</b>: 최근 12개월과 직전 12개월을 비교합니다(데이터 최종일이 25일보다 이르면 그 달은 빼고 전달까지). 12개월 50만원 미만은 거래 없음으로 봅니다. 직전 12개월에는 50만원 이상이었는데 최근 12개월이 50만원 미만이면 '끊김', 반대면 '신규'이며 제품 칸마다 따로 봅니다. 국가는 CRM '거래처 매핑' 탭, 담당자는 CRM Company 기준이고, 매핑 탭 한 행에 적힌 ERP 이름들은 한 거래처로 합칩니다. AP에는 LiSi-POZ와 Press Master가 들어갑니다. 구도 이름은 12개월 300만원 이상 거래처로 정합니다. 칸마다 1위 비중이 65% 이상이고 1위가 둘 이상이면 '딜러별 분리', 1위가 65%에 못 미치는 칸이 있으면 '같은 칸 겹침', 한쪽이 85% 이상이면 '쏠림'입니다('블록 쏠림'은 디스크를 합친 비중).</li>
           <li><b>직접 만든 보기</b>는 이 브라우저에만 저장됩니다(다른 PC·다른 사람과 공유되지 않음).</li>
         </ul>
       </details>
@@ -7899,8 +7917,9 @@ HUB.register('매출 분석', (function () {
     const list = [...by.values()].sort((a, b) => b.tot - a.tot);
     list.forEach((c) => { c.d.sort((a, b) => b.tot - a.tot); c.sh = gdShape(c.d); });
     if (!B0.mx) { // 진하기 기준: 세 팀 전체에서 네 번째로 큰 칸(팀을 바꿔도 같은 금액은 같은 진하기)
-      const t = {}; B0.list.forEach((g) => { if (GTEAMS.includes(g.team)) GK.forEach((k) => { const q = g.country + k; t[q] = (t[q] || 0) + g.now[k]; }); });
-      B0.mx = Object.values(t).sort((a, b) => b - a)[3] || 1;
+      const t = {}, nth = (o, i) => { const v = Object.values(o).sort((a, b) => b - a); return v[Math.min(i, v.length - 1)] || 1; };
+      B0.list.forEach((g) => { if (GTEAMS.includes(g.team)) GK.forEach((k) => { const q = g.country + k; t[q] = (t[q] || 0) + g.now[k]; }); });
+      B0.mx = nth(t, 3);
     }
     return { B0, list, none, label: P.team.length ? P.team.join('·') : gd.team || '해외 세 팀', mx: B0.mx };
   }
@@ -7913,9 +7932,19 @@ HUB.register('매출 분석', (function () {
     const r = Math.round((n / p - 1) * 100);
     return r ? `<span class="${r > 0 ? 'up' : 'down'}">${r > 0 ? '+' : '−'}${Math.abs(r)}%</span>` : '0%';
   }
-  const gBg = (k, n, mx) => `background:color-mix(in srgb,var(--sg-${k[0] === 'A' ? 'a' : 'r'}) ${Math.round(9 + 41 * Math.sqrt(Math.min(1, n / mx)))}%,var(--color-bg))`;
+  /** 칸 색은 두 가지뿐: 앰버 = Amber Press, 로제타 = Rosetta SP 컬러코드(R.FAMCOL). 블록·디스크·잉곳은 같은 색에 매출만큼 진하기만 다름(가장 큰 칸이 코드 원색).
+      바탕이 진해지면 글자색을 바꿈: g1 제품 이름표를 검정으로, g2 증감도 검정으로, g3 전부 흰색 */
+  const GP = { AB: 'am', AD: 'am', AI: 'am', RB: 'ro', RD: 'ro', RI: 'ro' }, GPF = { am: 'Amber Press', ro: 'Rosetta SP' };
+  function gMix(q, x) {
+    const hex = FAMX[GPF[q]], p = 0.07 + 0.93 * Math.pow(Math.max(0, Math.min(1, x)), 0.75);
+    const c = [1, 3, 5].map((i) => Math.round(255 - (255 - parseInt(hex.substr(i, 2), 16)) * p));
+    const f = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }), L = 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2];
+    return { bg: `rgb(${c.join(',')})`, cls: L < 0.2 ? ' g3' : L < 0.4 ? ' g2' : L < 0.72 ? ' g1' : '' };
+  }
+  /** class="…" style="…" 묶음 */
+  const gBox = (cls, k, n, mx) => { const m = gMix(GP[k], n / mx); return `class="${cls}${m.cls}" style="background:${m.bg}"`; };
   const gGrid = (f) => `<div class="sg-m">${GK.map(f).join('')}</div>`;
-  const gTag = (k, long) => `<span class="k ${k[0]}">${(long ? GLL : GL)[k]}</span>`;
+  const gTag = (k, long) => `<span class="k ${GP[k]}">${(long ? GLL : GL)[k]}</span>`;
   /** AMH·AMD: 칸·합계에 넣지 않고 따로 적는 줄. 없으면 '' */
   const gX = (o, pre) => { const a = GX.filter((k) => o.now[k] >= GT.on).map((k) => `${k} ${gM(o.now[k])} · ${gCh(o.prev[k], o.now[k])}`); return a.length ? `${pre}${a.join(', ')}` : ''; };
   function gdCell(c, k, solo, mx) {
@@ -7925,17 +7954,62 @@ HUB.register('매출 분석', (function () {
       const was = c.d.reduce((x, d) => (d.prev[k] > x.prev[k] ? d : x));
       return `<div class="sg-c e">${gTag(k)}<span class="v">${was === solo ? '' : gEsc(was.name) + ' '}끊김 · 직전 ${gM(p)}</span></div>`;
     }
-    if (solo) return `<div class="sg-c solo" style="${gBg(k, n, mx)}">${gTag(k)}<span class="n">${gM(n)}</span><span class="v">${gCh(p, n)}</span></div>`;
+    if (solo) return `<div ${gBox('sg-c solo', k, n, mx)}>${gTag(k)}<span class="n">${gM(n)}</span><span class="v">${gCh(p, n)}</span></div>`;
     const ds = c.d.filter((d) => d.now[k] >= GT.on).sort((a, b) => b.now[k] - a.now[k]), t = ds[0] || c.d[0];
-    return `<div class="sg-c" style="${gBg(k, n, mx)}">${gTag(k)}<span class="n">${gEsc(t.name)}${ds.length > 1 ? ` <small>외 ${ds.length - 1}곳</small>` : ''}</span><span class="v">${gM(n)} · ${gCh(p, n)}</span></div>`;
+    return `<div ${gBox('sg-c', k, n, mx)}>${gTag(k)}<span class="n">${gEsc(t.name)}${ds.length > 1 ? ` <small>외 ${ds.length - 1}곳</small>` : ''}</span><span class="v">${gM(n)} · ${gCh(p, n)}</span></div>`;
   }
-  const gdDetail = (c, mx) => `<div class="sg-m"><span class="hd">거래처</span>${GK.map((k) => `<span class="hd ${k[0]}">${GL[k]}</span>`).join('')}<span class="hd r">합계</span>` +
-    c.d.map((d) => `<span class="dn"><span class="ms">${gM(d.tot)}</span><button type="button" class="hb-co sg-co" data-co="${gEsc(d.co)}" title="회사 히스토리 열기">${gEsc(d.name)}</button><small>${gEsc(d.owner || '담당 미지정')}${d.last ? ' · 마지막 매출 ' + d.last : ''}</small>${gX(d, '<small>별도 ') && gX(d, '<small>별도 ') + '</small>'}</span>` +
-      GK.map((k) => (d.now[k] < GT.on ? `<div class="sg-c e">${gTag(k)}<span class="v">${d.prev[k] >= GT.on ? '끊김 · 직전 ' + gM(d.prev[k]) : '–'}</span></div>`
-        : `<div class="sg-c" style="${gBg(k, d.now[k], mx)}">${gTag(k)}<span class="v"><b>${gM(d.now[k])}</b> · ${gCh(d.prev[k], d.now[k])}</span></div>`)).join('') + `<span class="sum">${gM(d.tot)}</span>`).join('') + '</div>';
+  /** 상세 표: 거래가 있던 제품 칸만. 큰 숫자 = 최근 12개월, 작은 숫자 = 직전 12개월. AMH·AMD는 합계 오른쪽에 따로 */
+  function gdDetail(c, mx) {
+    const has = (k) => c.d.some((d) => d.now[k] >= GT.on || d.prev[k] >= GT.on), ks = GK.filter(has), xs = GX.filter(has), e = gd.base.end;
+    const cell = (n, p, lab, cls, bg) => (n < GT.on && p < GT.on ? `<td class="${cls} z" data-k="${lab}">–</td>`
+      : `<td ${bg && n >= GT.on ? gBox(cls, bg, n, mx) : `class="${cls}${n < GT.on ? ' off' : ''}"`} data-k="${lab}"><span class="a">${n < GT.on ? '끊김' : `<b>${gM(n)}</b> ${p < GT.on ? gCh(p, n) : `<i>${gCh(p, n)}</i>`}`}</span>${p >= GT.on ? `<small>직전 ${gM(p)}</small>` : ''}</td>`);
+    const row = (o, head, cls) => `<tr class="${cls}">${head}${ks.map((k) => cell(o.now[k], o.prev[k], GL[k], GP[k], cls ? '' : k)).join('')}${cell(o.tot, o.ptot, '합계', 'sum')}${xs.map((k) => cell(o.now[k], o.prev[k], k + ' 별도', 'x')).join('')}</tr>`;
+    return `<div class="sg-ph"><b>${gEsc(c.c)}</b><span>거래처 ${c.d.length}곳 · 큰 숫자는 최근 12개월(${gYm(e - 11)}~${gYm(e)}), '직전'은 그 앞 12개월(${gYm(e - 23)}~${gYm(e - 12)}) · 백만원</span><button type="button" class="btn small" data-gclose="1">닫기</button></div>` +
+      `<div class="sg-pw"><table class="sg-t"><thead><tr><th scope="col">거래처</th>${ks.map((k) => `<th scope="col" class="${GP[k]}">${GL[k]}</th>`).join('')}<th scope="col">합계</th>${xs.map((k) => `<th scope="col" class="x">${k} <small>별도</small></th>`).join('')}</tr></thead><tbody>` +
+      c.d.map((d) => row(d, `<th scope="row"><button type="button" class="hb-co sg-co" data-co="${gEsc(d.co)}" title="회사 히스토리 열기">${gEsc(d.name)}</button><small>${gEsc(d.owner || '담당 미지정')}${d.last ? ' · 마지막 매출 ' + d.last : ''}</small></th>`, '')).join('') +
+      (c.d.length > 1 ? row(c, '<th scope="row">나라 합계</th>', 'tot') : '') + '</tbody></table></div>';
+  }
   function gdCard(c, mx) {
-    const act = gdAct(c), solo = act.length > 1 ? null : act[0] || c.d[0], on = gd.open === c.c;
-    return `<article class="sg-card${on ? ' open' : ''}" data-gcard="${gEsc(c.c)}"><button type="button" class="sg-h" data-gkey="c:${gEsc(c.c)}" aria-expanded="${on}"><b>${gEsc(c.c)}</b><span class="t">${gM(c.tot)}</span><span class="s">${solo ? gEsc(solo.name) + ' 단독' : gEsc(c.sh)}</span><span class="d">${gCh(c.ptot, c.tot)}</span></button>${on ? gdDetail(c, mx) : gGrid((k) => gdCell(c, k, solo, mx))}${gX(c, '') && `<p class="sg-x">별도 ${gX(c, '')}</p>`}</article>`;
+    const act = gdAct(c), solo = act.length > 1 ? null : act[0] || c.d[0];
+    return `<article class="sg-card" data-gcard="${gEsc(c.c)}"><button type="button" class="sg-h" data-gkey="c:${gEsc(c.c)}" aria-expanded="false"><b>${gEsc(c.c)}</b><span class="t">${gM(c.tot)}</span><span class="s">${solo ? gEsc(solo.name) + ' 단독' : gEsc(c.sh)}</span><span class="d">${gCh(c.ptot, c.tot)}</span></button>${gGrid((k) => gdCell(c, k, solo, mx))}${gX(c, '') && `<p class="sg-x">별도 ${gX(c, '')}</p>`}</article>`;
+  }
+  /** 고른 카드(gd.open)의 상세를 그 카드가 있는 줄 바로 아래에 놓음. 카드들은 다시 그리지도 옮기지도 않음.
+      anim: 펼침·접힘을 부드럽게 하고, 누른 카드가 화면에서 제자리에 있게 스크롤을 맞춤 */
+  function gdPanel(anim) {
+    const host = document.querySelector('#s-gd .sg-cards');
+    if (!host) return;
+    const cards = [...host.querySelectorAll('.sg-card')], i = cards.findIndex((x) => x.dataset.gcard === gd.open), card = cards[i];
+    const c = card && gd.list.find((x) => x.c === gd.open), old = host.querySelector('.sg-p:not(.bye)');
+    if (!c) gd.open = '';
+    cards.forEach((x) => { x.classList.toggle('on', x === card); x.querySelector('.sg-h').setAttribute('aria-expanded', String(x === card)); });
+    const ms = anim && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 240 : 0, ease = 'cubic-bezier(.2,.7,.2,1)', gap = parseFloat(getComputedStyle(host).rowGap) || 0;
+    const slide = (p, h0, h1, out) => {
+      const box = p.firstElementChild;
+      p.animate([{ marginTop: (h0 ? 0 : -gap) + 'px', opacity: h0 ? 1 : 0 }, { marginTop: (h1 ? 0 : -gap) + 'px', opacity: h1 ? 1 : 0 }], { duration: ms, easing: ease, fill: out ? 'forwards' : 'none' });
+      return box.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: ms, easing: ease, fill: out ? 'forwards' : 'none' });
+    };
+    if (!c) { if (old) { if (!ms) old.remove(); else { old.classList.add('bye'); slide(old, old.firstElementChild.offsetHeight, 0, true).onfinish = () => old.remove(); } } return; }
+    const cols = getComputedStyle(host).gridTemplateColumns.split(' ').length, last = cards[Math.min(cards.length - 1, Math.floor(i / cols) * cols + cols - 1)];
+    const y0 = card.getBoundingClientRect().top;
+    host.querySelectorAll('.sg-p.bye').forEach((x) => x.remove());
+    let p = old, h0 = 0;
+    if (old && last.nextElementSibling === old) h0 = old.firstElementChild.offsetHeight; // 같은 줄의 다른 카드: 내용만 바꿈
+    else { if (old) old.remove(); p = document.createElement('section'); p.className = 'sg-p'; p.id = 'sg-panel'; p.innerHTML = '<div class="sg-pi"></div>'; last.after(p); }
+    p.setAttribute('aria-label', c.c + ' 상세');
+    p.firstElementChild.innerHTML = gdDetail(c, gd.base.mx);
+    p.style.setProperty('--x', Math.round(card.offsetLeft - p.offsetLeft + card.offsetWidth / 2) + 'px');
+    if (!anim) return;
+    const y1 = card.getBoundingClientRect().top;
+    if (Math.abs(y1 - y0) > 1) window.scrollBy(0, y1 - y0);
+    const h1 = p.firstElementChild.offsetHeight, bottom = p.getBoundingClientRect().bottom;
+    const see = () => { // 상세가 화면 아래로 넘치면 넘친 만큼만 올림(누른 카드는 가리지 않게)
+      const tabs = document.getElementById('tabs'), st = document.querySelector('#pane-an .sa-top, .sa-top');
+      const room = card.getBoundingClientRect().top - (tabs ? tabs.offsetHeight : 0) - (st ? st.offsetHeight : 0) - 8;
+      const over = Math.min(room, bottom + (card.getBoundingClientRect().top - y0) - innerHeight + 16);
+      if (over > 4) window.scrollBy({ top: over, behavior: ms ? 'smooth' : 'auto' });
+    };
+    if (ms) slide(p, h0, h1).onfinish = see;
+    see();
   }
   dash.draw('gd', (el) => {
     if (!A) return;
@@ -7944,7 +8018,7 @@ HUB.register('매출 분석', (function () {
       let v = null; try { v = localStorage.getItem(KEY('gteam')); } catch (e) { /* 무시 */ }
       gd.team = v != null && (v === '' || GTEAMS.includes(v)) ? v : s.role === 'admin' ? '' : GTEAMS.find((t) => sq(t) === sq(s.team)) || '';
     }
-    const V = gdView(), T = V.list.filter((c) => c.tot >= GT.on), n = gZero(), p = gZero();
+    const V = gdView(), T = (gd.list = V.list).filter((c) => c.tot >= GT.on), n = gZero(), p = gZero();
     V.list.forEach((c) => GK.concat(GX).forEach((k) => { n[k] += c.now[k]; p[k] += c.prev[k]; }));
     const tn = GK.reduce((a, k) => a + n[k], 0), tp = GK.reduce((a, k) => a + p[k], 0), top = Math.max(1, ...GK.map((k) => n[k]));
     const seg = `<div class="sg-top"><div class="sa-seg sm" role="group" aria-label="팀">${[''].concat(GTEAMS).map((t) => `<button type="button" data-gteam="${t}" data-gkey="t:${t}" aria-pressed="${!P.team.length && gd.team === t}">${t || '전체'}</button>`).join('')}</div><span class="sa-lab">${V.B0.now} · 직전 12개월과 비교 · 백만원</span></div>`;
@@ -7954,20 +8028,21 @@ HUB.register('매출 분석', (function () {
     if (gd.shape && gd.shape !== 'multi' && !shapes[gd.shape]) gd.shape = '';
     const chips = [['', '전체', T.length], ['multi', '거래처 둘 이상', mu.length]].concat(Object.keys(shapes).sort((a, b) => shapes[b] - shapes[a]).map((s) => [s, s, shapes[s]]));
     const F = gd.shape === 'multi' ? mu : gd.shape ? T.filter((c) => c.sh === gd.shape) : T, S = gd.all ? F : F.slice(0, GT.top), rest = F.slice(GT.top);
-    const ov = (k) => (n[k] < GT.on ? `<div class="sg-c e">${gTag(k, 1)}<span class="v">–</span></div>` : `<div class="sg-c" style="background:color-mix(in srgb,var(--sg-${k[0] === 'A' ? 'a' : 'r'}) ${Math.round(12 + 30 * (n[k] / top))}%,var(--color-bg))">${gTag(k, 1)}<span class="n">${gM(n[k])}</span><span class="v">${gCh(p[k], n[k])}</span></div>`);
-    const sw = (v, l) => `<span><i style="background:linear-gradient(90deg,color-mix(in srgb,var(--sg-${v}) 10%,var(--color-bg)),color-mix(in srgb,var(--sg-${v}) 50%,var(--color-bg)))"></i>${l}</span>`;
+    const ov = (k) => (n[k] < GT.on ? `<div class="sg-c e">${gTag(k, 1)}<span class="v">–</span></div>` : `<div ${gBox('sg-c', k, n[k], top)}>${gTag(k, 1)}<span class="n">${gM(n[k])}</span><span class="v">${gCh(p[k], n[k])}</span></div>`);
+    const sw = (v, l) => `<span><i style="background:linear-gradient(90deg,${gMix(v, 0).bg},${gMix(v, 1).bg})"></i>${l}</span>`;
     const cmp = tp >= GT.on ? `으로, 직전 12개월보다 ${gCh(tp, tn)}` : '';
     el.innerHTML = seg + `<div class="sg-over">${gGrid(ov)}<div class="sg-say"><p><b>${gEsc(V.label)}</b>의 AM·AP·SM·SP 매출은 최근 12개월 <b>${gM(tn)}백만원</b>${cmp}입니다.</p>` +
-      `<p>거래 중인 ${T.length}개국 가운데 거래처가 둘 이상인 곳은 <b>${mu.length}개국</b>${mu.length < T.length ? ', 나머지는 한 거래처가 맡고 있습니다' : '입니다'}.</p>${gX({ now: n, prev: p }, '') && `<p class="sg-x">AMH·AMD는 위 금액에 넣지 않았습니다: ${gX({ now: n, prev: p }, '')}</p>`}<div class="sg-key">${sw('a', '앰버')}${sw('r', '로제타')}<span>진할수록 매출이 큼</span></div>` +
+      `<p>거래 중인 ${T.length}개국 가운데 거래처가 둘 이상인 곳은 <b>${mu.length}개국</b>${mu.length < T.length ? ', 나머지는 한 거래처가 맡고 있습니다' : '입니다'}.</p>${gX({ now: n, prev: p }, '') && `<p class="sg-x">AMH·AMD는 위 금액에 넣지 않았습니다: ${gX({ now: n, prev: p }, '')}</p>`}<div class="sg-key">${sw('am', '앰버')}${sw('ro', '로제타')}<span>진할수록 매출이 큼</span></div>` +
       (V.none >= GT.on ? `<p class="an-warn">팀이 정해지지 않은 거래처의 매출 ${gM(V.none)}백만원은 뺐습니다.</p>` : '') + '</div></div>' +
       `<div class="sg-chips" role="group" aria-label="구도">${chips.map(([v, l, x]) => `<button type="button" class="hp-chip" data-gshape="${v}" data-gkey="s:${v}" aria-pressed="${gd.shape === v}">${l}<span class="ct">${x}</span></button>`).join('')}</div>` +
       `<div class="sg-cards">${S.map((c) => gdCard(c, V.mx)).join('')}</div>` +
       (rest.length ? `<button type="button" class="sa-btn sg-more" data-gmore="1" data-gkey="more">${gd.all ? '접기' : `나머지 ${rest.length}개국 보기 (합계 ${gM(rest.reduce((a, c) => a + c.tot, 0))}백만원)`}</button>` : '');
     if (key) { const b = Array.from(el.querySelectorAll('[data-gkey]')).find((x) => x.dataset.gkey === key); if (b) b.focus({ preventScroll: true }); }
+    gdPanel(false);
   });
   function gdClick(e) {
     if (e.target.closest('.hb-co')) return; // 회사 히스토리는 js.html이 연다
-    const b = e.target.closest('[data-gteam],[data-gshape],[data-gmore],[data-gcard]');
+    const b = e.target.closest('[data-gteam],[data-gshape],[data-gmore],[data-gclose],[data-gcard]');
     if (!b) return;
     if (b.dataset.gteam != null) {
       gd.team = b.dataset.gteam; gd.open = ''; gd.all = false;
@@ -7975,8 +8050,21 @@ HUB.register('매출 분석', (function () {
       if (P.team.length) { dash.setParams({ team: [] }); return; } // 왼쪽 팀 필터보다 방금 누른 단추를 따름
     } else if (b.dataset.gshape != null) { gd.shape = b.dataset.gshape; gd.open = ''; gd.all = false; }
     else if (b.dataset.gmore) gd.all = !gd.all;
-    else gd.open = gd.open === b.dataset.gcard ? '' : b.dataset.gcard;
+    else { // 카드 열기·닫기: 화면을 다시 그리지 않고 상세만 폄
+      const was = gd.open; gd.open = b.dataset.gclose || was === b.dataset.gcard ? '' : b.dataset.gcard;
+      gdPanel(true);
+      if (b.dataset.gclose) gdFocus(was);
+      return;
+    }
     render();
+  }
+
+  function gdFocus(name) { const x = [...document.querySelectorAll('#s-gd .sg-card')].find((q) => q.dataset.gcard === name); if (x) x.querySelector('.sg-h').focus({ preventScroll: true }); }
+  function gdWire() {
+    const s = document.getElementById('s-gd'); let w = 0;
+    s.addEventListener('click', gdClick);
+    s.addEventListener('keydown', (e) => { if (e.key === 'Escape' && gd.open) { const was = gd.open; gd.open = ''; gdPanel(true); gdFocus(was); } });
+    new ResizeObserver(() => { if (s.offsetWidth !== w) { w = s.offsetWidth; if (w && gd.open) setTimeout(gdPanel, 0, false); } }).observe(s); // 폭이 바뀌면 한 줄 카드 수가 달라져 자리를 다시 잡음
   }
 
   /* ---------- 템플릿 전환 ---------- */
@@ -8502,7 +8590,7 @@ HUB.register('매출 분석', (function () {
     pane = el;
     try { const s = JSON.parse(localStorage.getItem(KEY('p')) || 'null'); if (s) P = Object.assign(PDEF(), s); } catch (e) { /* 기본값 */ }
     wire();
-    document.getElementById('s-gd').addEventListener('click', gdClick);
+    gdWire();
     let m0 = 'ov'; try { m0 = localStorage.getItem(KEY('mode')) || 'ov'; } catch (e) { /* 무시 */ }
     setTop();
     setMode(m0);
