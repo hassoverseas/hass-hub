@@ -219,7 +219,35 @@
 .rp-search::placeholder { color: var(--color-fg-muted); }
 .rp-search:focus { outline: 2px solid var(--color-fg); outline-offset: -1px; }
 .rp-wide .rp-search { min-width: 22em; max-width: 32em; width: 100%; }
-@media (max-width: 640px) { .rp-search, .rp-wide .rp-search { min-width: 0; width: 100%; } .rp-ctl { flex: 1 1 100%; } }
+/* 국가·거래처 여러 개 고르기 (12/30) */
+.rp-ms { position: relative; min-width: 0; max-width: 100%; }
+.rp-msb { display: flex; align-items: center; gap: 8px; width: 13em; text-align: left; cursor: pointer; }
+.rp-ms.rp-wide .rp-msb { width: 24em; }
+.rp-msb .v { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-fg-muted); }
+.rp-msb.on .v { color: var(--color-fg); }
+.rp-msb.on { border-color: var(--color-fg); }
+.rp-msb[data-n]::before { content: attr(data-n); flex: none; min-width: 20px; box-sizing: border-box; padding: 0 6px; border-radius: 999px; background: var(--color-fg); color: var(--color-bg); font-size: 12px; font-weight: 600; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.rp-msb::after { content: ''; flex: none; width: 7px; height: 7px; margin: -4px 3px 0 0; border: solid var(--color-fg); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.rp-msp { position: absolute; top: calc(100% + 4px); left: 0; z-index: 40; box-sizing: border-box; width: max(100%, 300px); max-width: calc(100vw - 32px); padding: 8px; background: var(--color-bg); color: var(--color-fg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); box-shadow: 0 10px 30px rgba(20, 20, 19, .18); }
+.rp-msp[hidden] { display: none; }
+#rp-root .rp-msp > .rp-search { width: 100%; min-width: 0; max-width: none; }
+.rp-msl { max-height: 300px; margin: 6px 0; overflow-y: auto; overscroll-behavior: contain; }
+.rp-msh { padding: 8px 8px 3px; font-size: 11.5px; font-weight: 600; color: var(--color-fg-muted); }
+.rp-msi { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; font-size: 13.5px; line-height: 1.35; cursor: pointer; }
+.rp-msi:hover, .rp-msi:focus-within { background: var(--color-panel); }
+.rp-msi:has(:checked) { font-weight: 600; }
+.rp-msi input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--color-fg); }
+.rp-msi .l { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.rp-msi .s { flex: none; font-size: 12px; font-weight: 400; color: var(--color-fg-muted); }
+.rp-mse { margin: 0; padding: 14px 8px; font-size: 13px; color: var(--color-fg-muted); }
+.rp-msf { display: flex; align-items: center; gap: 6px; padding-top: 8px; border-top: 1px solid var(--color-border-line); }
+.rp-msf button { min-height: 32px; padding: 4px 10px; border: 1px solid var(--color-border-line); border-radius: 8px; background: var(--color-bg); color: var(--color-fg); font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; }
+.rp-msf button[hidden] { display: none; }
+.rp-msf button:disabled { color: var(--color-fg-muted); opacity: .6; cursor: default; }
+.rp-msf .go { margin-left: auto; background: var(--color-fg); border-color: var(--color-fg); color: var(--color-bg); font-weight: 600; }
+.rp-scope { margin: 6px 2px 0; font-size: 11.5px; line-height: 1.45; color: var(--color-fg-muted); overflow-wrap: anywhere; }
+.rp-scope b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); margin-right: 4px; }
+@media (max-width: 640px) { .rp-ms .rp-msb, .rp-ms.rp-wide .rp-msb { width: 100%; } .rp-search, .rp-wide .rp-search { min-width: 0; width: 100%; } .rp-ctl { flex: 1 1 100%; } }
 .rp-screen-note { flex-basis: 100%; margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
 .rp-sheet { max-width: 1180px; margin: 0 auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); background: var(--color-bg); }
 .rp-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--cds-gap-lg); padding-bottom: var(--cds-pad-md); border-bottom: 2px solid var(--color-fg); }
@@ -1111,7 +1139,6 @@
   .ct-j { align-self: flex-start; font-size: 11.5px; padding: 1px 7px; border-radius: 10px; background: #eeece5; }
   .ct-j.s-bad { background: #fde2df; color: #b10202; } .ct-j.s-ok { background: #dff3e6; color: #1e6b3c; } .ct-j.s-mut { color: var(--color-fg-muted); }
   .ct-t td .hb-sm { display: block; }
-  .ct-now { background: #fbf7e6; font-weight: 600; }
   #tab-pipe .ct-co, #tab-pipe .ct-t .co { cursor: pointer; }
   /* 매출 실적 · 사내 목표 대비 권역 카드 (12/21) */
   .pl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; align-items: start; }
@@ -1207,6 +1234,22 @@
   .ct-t tbody tr:hover td, .fu-t tbody tr:not(.fu-grp):hover td { background: #fbfaf6; }
   .ct-bar { height: 8px; background: #efede6; }
   .ct-bar i { border-radius: 4px; }
+  /* 연차 칸 (12/29): 올해 = 검정, 지난해 달성 = 초록 + 체크, 지난해 미달 = 회색, 앞으로 = 점선 */
+  .hp-t.ct-t td.ct-yc { padding: 6px 5px; }
+  .hp-t.ct-t th { padding-left: 10px; }
+  .ct-y { min-width: 124px; box-sizing: border-box; padding: 6px 10px 7px; border: 1px solid transparent; border-radius: 9px; background: #f4f3ee; color: #6b6a64; font-variant-numeric: tabular-nums; }
+  .ct-yt { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; line-height: 18px; white-space: nowrap; }
+  .ct-yt .r { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+  .ct-ya { font-size: 13px; line-height: 1.35; white-space: nowrap; } .ct-ya b { font-weight: 600; }
+  .ct-y0 { color: var(--color-fg-muted); padding-left: 10px; }
+  .ct-y.next, .ct-y.plan { background: none; border: 1px dashed #d5d2c6; }
+  .ct-y.past.ok { background: #e2f4e8; border-color: #a9dabb; color: #1e6b3c; }
+  .ct-y.now { background: #141413; border-color: #141413; color: #fff; box-shadow: 0 2px 6px rgba(20,20,19,.22); }
+  .ct-y.now .l { font-weight: 700; } .ct-y.now .ct-ya { font-size: 14px; } .ct-y.now .ct-ya b { font-weight: 700; }
+  .ct-y.now.ok .r { color: #7fe0a3; }
+  .ct-ck { flex: none; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background: #1f9d55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.4 8.4l2.4 2.4 4.8-5.2' fill='none' stroke='%23fff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+  .ct-lg { display: inline-flex; align-items: center; vertical-align: middle; gap: 4px; padding: 0 7px; border-radius: 6px; line-height: 18px; font-weight: 600; }
+  .ct-lg.now { background: #141413; color: #fff; } .ct-lg.ok { background: #e2f4e8; color: #1e6b3c; }
   .fu-last { max-width: none; } .fu-t td { padding-top: 8px; padding-bottom: 8px; } .fu-last .hp-txt { -webkit-line-clamp: 2; line-height: 1.45; }
 
   .fu-note { font-size: 12px; color: var(--color-fg-muted); margin: -6px 2px 10px; }
@@ -1225,7 +1268,7 @@
     #tab-pipe .fu-t th:nth-child(4) { width: 92px; } #tab-pipe .fu-t th:nth-child(6) { width: 112px; }
     #tab-pipe .ct-open th:nth-child(1) { width: 240px; } #tab-pipe .ct-open th:nth-child(2) { width: 120px; } #tab-pipe .ct-open th:nth-child(3) { width: 80px; } #tab-pipe .ct-open th:nth-child(4) { width: 70px; }
     #tab-pipe .ct-done th:nth-child(1) { width: 240px; } #tab-pipe .ct-done th:nth-child(2) { width: 80px; }
-    #tab-pipe .ct-done th:nth-child(4), #tab-pipe .ct-done th:nth-child(5), #tab-pipe .ct-done th:nth-child(6) { width: 150px; }
+    #tab-pipe .ct-done th:nth-child(4), #tab-pipe .ct-done th:nth-child(5), #tab-pipe .ct-done th:nth-child(6) { width: 160px; }
     #tab-pipe .ch-t th:nth-child(1) { width: 84px; } #tab-pipe .ch-t th:nth-child(2) { width: 190px; } #tab-pipe .ch-t th:nth-child(3) { width: 120px; } #tab-pipe .ch-t th:nth-child(4) { width: 72px; } #tab-pipe .ch-t th:nth-child(5) { width: 92px; }
     #tab-pipe .cv-acts th:nth-child(1) { width: 84px; } #tab-pipe .cv-acts th:nth-child(2) { width: 190px; } #tab-pipe .cv-acts th:nth-child(3) { width: 110px; } #tab-pipe .cv-acts th:nth-child(5) { width: 110px; } #tab-pipe .cv-acts th:nth-child(6) { width: 72px; }
   }
@@ -1733,14 +1776,14 @@
 <div class='ct-pipe' data-draw='ctpipe' role='group' aria-label='계약 진행 단계 (누르면 그 단계만)'></div>
 <section class='cv-card ct-sec'>
 <div class='cv-ch'><h2>진행 중 계약 <span class='ct-cnt'></span></h2><span class='hp-sub'>진행 전 ~ 기안 상신 · 계약안의 연차별 목표 금액(계약 통화)</span></div>
-<div class='hp-tw'><table class='hp-t ct-t ct-open'><thead><tr><th>거래처</th><th>단계</th><th>담당자</th><th>시작</th><th class='num'>1년차</th><th class='num'>2년차</th><th class='num'>3년차</th></tr></thead><tbody data-draw='ctopen'></tbody></table></div>
+<div class='hp-tw'><table class='hp-t ct-t ct-open'><thead><tr><th>거래처</th><th>단계</th><th>담당자</th><th>시작</th><th>1년차</th><th>2년차</th><th>3년차</th></tr></thead><tbody data-draw='ctopen'></tbody></table></div>
 </section>
 <section class='cv-card ct-sec'>
-<div class='cv-ch'><h2>체결 완료 · 연차별 실적 / 목표 <span class='ct-cnt'></span></h2><span class='hp-sub'>달성율 높은 순 · 올해 연차 칸 강조 · 막대 눈금 = 올해 지난 비율(<span data-draw='ctel'>—</span>)</span></div>
-<div class='hp-tw'><table class='hp-t ct-t ct-done'><thead><tr><th>거래처</th><th>담당자</th><th class='ct-pgh'>올해 진도</th><th class='num'>1년차</th><th class='num'>2년차</th><th class='num'>3년차</th></tr></thead><tbody data-draw='ctdone'></tbody></table></div>
+<div class='cv-ch'><h2>체결 완료 · 연차별 실적 / 목표 <span class='ct-cnt'></span></h2><span class='hp-sub'>올해 계약 규모 큰 순(원화 환산) · <span class='ct-lg now'>올해</span> <span class='ct-lg ok'><i class='ct-ck' aria-hidden='true'></i>목표 달성</span> · 막대 눈금 = 올해 지난 비율(<span data-draw='ctel'>—</span>)</span></div>
+<div class='hp-tw'><table class='hp-t ct-t ct-done'><thead><tr><th>거래처</th><th>담당자</th><th class='ct-pgh'>올해 진도</th><th>1년차</th><th>2년차</th><th>3년차</th></tr></thead><tbody data-draw='ctdone'></tbody></table></div>
 </section>
 <div data-draw='ctdrop'></div>
-<div class='hp-sub ct-note'>CRM Contract 탭 · 팀·담당자 칩 따름 · 금액은 계약 통화 · 올해 연차 = 올해 − 계약 시작 연도 + 1 · 진도 = 올해 지난 비율만큼의 계약 금액 · 회사명을 누르면 회사 히스토리</div>
+<div class='hp-sub ct-note'>CRM Contract 탭 · 팀·담당자 칩 따름 · 금액은 계약 통화, 순서만 매출관리 최근 마감 환율로 원화 환산 · 올해 연차 = 올해 − 계약 시작 연도 + 1 · 진도 = 올해 지난 비율만큼의 계약 금액 · 회사명을 누르면 회사 히스토리</div>
 </section>
 
 <section class='cv-log log-only' id='sec-log' aria-label='활동 내역'>
@@ -2008,8 +2051,8 @@
 <div class='rp' id='rp-root' lang='en'>
 <div class='rp-controls' id='controls'>
 <label class='rp-ctl'><span>Region</span><select class='dash-select' data-p='region' data-draw='sel-region' aria-label='Region'></select></label>
-<label class='rp-ctl'><span>Country</span><input type='search' class='rp-search' data-q='country' list='dl-country' placeholder='All countries · type to search' autocomplete='off' spellcheck='false' aria-label='Country'><datalist id='dl-country' data-draw='dl-country'></datalist></label>
-<label class='rp-ctl rp-wide'><span>Customer</span><input type='search' class='rp-search' data-q='cust' list='dl-cust' placeholder='All customers · type to search' autocomplete='off' spellcheck='false' aria-label='Customer'><datalist id='dl-cust' data-draw='dl-cust'></datalist></label>
+<div class='rp-ctl rp-ms' data-ms='country'><span id='ms-l-country'>Country</span><button type='button' class='rp-search rp-msb' aria-haspopup='dialog' aria-expanded='false' aria-labelledby='ms-l-country ms-v-country'><span class='v' id='ms-v-country' data-draw='ms-country'>All countries</span></button><div class='rp-msp' role='dialog' aria-labelledby='ms-l-country' lang='ko' hidden><input type='search' class='rp-search' placeholder='국가 검색' autocomplete='off' spellcheck='false' aria-label='Country 검색'><div class='rp-msl'></div><div class='rp-msf'><button type='button' class='x' data-act='clear'>전체 해제</button><button type='button' class='x' data-act='all' hidden></button><button type='button' class='go' data-act='go'>적용</button></div></div></div>
+<div class='rp-ctl rp-ms rp-wide' data-ms='cust'><span id='ms-l-cust'>Customer</span><button type='button' class='rp-search rp-msb' aria-haspopup='dialog' aria-expanded='false' aria-labelledby='ms-l-cust ms-v-cust'><span class='v' id='ms-v-cust' data-draw='ms-cust'>All customers</span></button><div class='rp-msp' role='dialog' aria-labelledby='ms-l-cust' lang='ko' hidden><input type='search' class='rp-search' placeholder='거래처·국가 검색' autocomplete='off' spellcheck='false' aria-label='Customer 검색'><div class='rp-msl'></div><div class='rp-msf'><button type='button' class='x' data-act='clear'>전체 해제</button><button type='button' class='x' data-act='all' hidden></button><button type='button' class='go' data-act='go'>적용</button></div></div></div>
 <label class='rp-ctl'><span>Year</span><select class='dash-select' data-p='year' data-draw='sel-year' aria-label='Year'></select></label>
 <label class='rp-ctl'><span>Currency</span><select class='dash-select' data-p='cur' aria-label='Currency'><option value='KRW'>KRW</option><option value='USD'>USD</option><option value='JPY'>JPY</option><option value='EUR'>EUR</option><option value='GBP'>GBP</option></select></label>
 <button type='button' class='rp-pdf-btn' id='rp-print-btn'><span aria-hidden='true'>⬇</span> PDF 저장 <small>A4 세로 1장</small></button>
@@ -2028,6 +2071,7 @@
 <div class='rp-f rp-f-nw'><dt>Period</dt><dd data-draw='f-period'>—</dd></div>
 <div class='rp-f rp-f-nw'><dt>Currency</dt><dd data-draw='f-cur'>—</dd></div>
 </dl>
+<p class='rp-scope' data-draw='f-list' hidden></p>
 <section class='ct' id='contract'>
 <p class='ct-pick' id='contract-pick' hidden>Select one customer to show its annual agreement status here. This box is printed only when one customer is selected.</p>
 <div class='ct-box' id='contract-yes' hidden>
@@ -4167,6 +4211,22 @@ HUB.register('CRM', (function () {
       var chipTd = function (st) { var t = mk('td'); t.append(HUB.chip(st, true)); return t; };
       var empty = function (tb, n, msg) { var tr = mk('tr'); var t = mk('td', 'mut', msg); t.colSpan = n; tr.append(t); tb.append(tr); };
       var show = function (card, on) { var c = card && card.closest('.ct-sec'); if (c) c.hidden = !on; };
+      // 연차 칸 (12/29): 지난해 달성 = 초록 + 체크, 지난해 미달 = 회색, 올해 = 검정, 앞으로 = 점선
+      var yearTd = function (y, n, Y, plan) {
+        var td = mk('td', 'ct-yc'); if (!y || y.계약 == null) { td.append(mk('span', 'ct-y0', '—')); return td; }
+        var when = plan || y.연 == null ? 'plan' : y.연 === Y ? 'now' : y.연 < Y ? 'past' : 'next';
+        var ok = when !== 'plan' && y.계약 > 0 && y.실적 >= y.계약, seen = when === 'now' || when === 'past' || (!plan && y.실적 > 0);
+        var box = mk('div', 'ct-y ' + when + (ok ? ' ok' : '')), top = mk('div', 'ct-yt'), r = mk('span', 'r');
+        top.append(mk('span', 'l', when === 'now' ? '올해' : y.연 || n + '년차'), r);
+        if (ok) { var c = mk('i', 'ct-ck'); c.setAttribute('aria-hidden', 'true'); r.append(c); }
+        if (seen) r.append(document.createTextNode(y.계약 > 0 ? (y.달성율 != null ? y.달성율 + '%' : '') : '목표 없음'));
+        var amt = mk('div', 'ct-ya');
+        if (seen) amt.append(mk('b', '', short('', y.실적 || 0)), document.createTextNode(y.계약 > 0 ? ' / ' + short('', y.계약) : ''));
+        else amt.textContent = y.계약 > 0 ? '목표 ' + short('', y.계약) : '목표 없음';
+        box.append(top, amt);
+        box.title = n + '년차' + (y.연 ? ' (' + y.연 + '년)' : '') + (seen ? ' · 실적 ' + num(y.실적 || 0) : '') + ' · 목표 ' + num(y.계약) + (ok ? ' · 달성' : when === 'past' && y.계약 > 0 ? ' · 미달' : '');
+        td.append(box); return td;
+      };
 
       dash.draw('ctpipe', function (el) {
         var d = ct(); el.replaceChildren(); if (!d) return;
@@ -4197,7 +4257,7 @@ HUB.register('CRM', (function () {
         rows.forEach(function (x) {
           var tr = mk('tr');
           tr.append(coCell(x, [x.국가, x.통화].filter(Boolean).join(' · ')), chipTd(x.단계), mk('td', 'nw', x.담당자), mk('td', 'nw', x.시작 || '—'));
-          [0, 1, 2].forEach(function (i) { var y = x.years[i]; tr.append(mk('td', 'num nw', y && y.계약 != null ? short('', y.계약) : '—')); });
+          [0, 1, 2].forEach(function (i) { tr.append(yearTd(x.years[i], i + 1, d.Y, true)); });
           tb.append(tr);
         });
       });
@@ -4207,8 +4267,8 @@ HUB.register('CRM', (function () {
         var on = !pick || pick === '체결 완료'; show(tb, on); if (!on) return;
         var JO = { '진도 미달': 0, '진도 정상': 1, '달성': 2, '시작 전': 3, '계약 기간 종료': 4 };
         var rows = d.rows.filter(function (x) { return x.단계 === '체결 완료'; });
-        // 달성율 높은 순 (12/21 사용자 요청). 올해 연차가 없는 계약(시작 전·기간 종료)은 아래로
-        rows.sort(function (p, q) { return (p.달성율 == null) - (q.달성율 == null) || (q.달성율 || 0) - (p.달성율 || 0) || (JO[p.판정] == null ? 5 : JO[p.판정]) - (JO[q.판정] == null ? 5 : JO[q.판정]); });
+        // 올해 계약 규모 큰 순, 원화 환산 (12/29 사용자 요청, 이전: 달성율 순). 올해 연차가 없는 계약(시작 전·기간 종료)은 아래로
+        rows.sort(function (p, q) { return !p.연차 - !q.연차 || (q.원화 || 0) - (p.원화 || 0) || (q.계약 || 0) - (p.계약 || 0) || (JO[p.판정] == null ? 5 : JO[p.판정]) - (JO[q.판정] == null ? 5 : JO[q.판정]); });
         var sec = tb.closest('.ct-sec'), late = rows.filter(function (x) { return x.판정 === '진도 미달'; }).length;
         var cnt = sec.querySelector('.ct-cnt'); if (cnt) { cnt.replaceChildren(document.createTextNode(rows.length + '건')); if (late) cnt.append(mk('span', 'ct-j s-bad', '진도 미달 ' + late)); }
         if (!rows.length) return empty(tb, 6, '체결 완료된 계약이 없습니다.');
@@ -4224,13 +4284,7 @@ HUB.register('CRM', (function () {
             pg.append(bar, line);
           } else pg.append(mk('span', 'ct-j s-mut', x.판정 || '연차 정보 없음'));
           tr.append(pg);
-          [0, 1, 2].forEach(function (i) {
-            var y = x.years[i], t = mk('td', 'num nw' + (x.연차 === i + 1 ? ' ct-now' : ''));
-            if (!y || y.계약 == null) t.textContent = '—';
-            else if (x.연차 != null && i + 1 > x.연차) { t.classList.add('mut'); t.textContent = '목표 ' + short('', y.계약); } // 아직 안 온 연차
-            else { t.append(mk('span', '', short('', y.실적 || 0) + ' / ' + short('', y.계약))); if (y.달성율 != null) t.append(mk('span', 'hb-sm', y.달성율 + '%')); }
-            tr.append(t);
-          });
+          [0, 1, 2].forEach(function (i) { tr.append(yearTd(x.years[i], i + 1, d.Y)); });
           tb.append(tr);
         });
       });
@@ -6265,6 +6319,8 @@ HUB.register('리포트', (function () {
     const PKEY = 'hub-report:' + HUB.session().id;
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) { saved = {}; }
+    // 12/30 전 저장값(한 개)도 배열로
+    ['country', 'cust'].forEach((k) => { const v = saved[k]; saved[k] = Array.isArray(v) ? v : v === '' || v == null ? [] : [v]; });
     const onDataFns = [];
     dash = HUB.makeDash(pane, {
       params: saved,
@@ -6302,9 +6358,7 @@ HUB.register('리포트', (function () {
     const t = e.target;
     if (!t.closest || !t.closest('#rp-root') || !t.matches('select[data-p]')) return;
     const k = t.dataset.p, v = t.value;
-    if (k === 'region') dash.setParams({ region: v, country: '', cust: '' });
-    else if (k === 'country') dash.setParams({ country: v, cust: '' });
-    else if (k === 'cust') dash.setParams({ cust: v === '' ? '' : Number(v) });
+    if (k === 'region') dash.setParams({ region: v, country: [], cust: [] });
     else if (k === 'year') dash.setParams({ year: Number(v) });
     else dash.setParams({ [k]: v });
   });
@@ -6327,79 +6381,108 @@ HUB.register('리포트', (function () {
     const regs = [...new Set(D('ext_customers').map((c) => c.region))].sort();
     opts(el, [['', 'All regions'], ...regs.map((r) => [r, r])], P().region);
   });
-  let lblSrc = null, lbl = { byL: new Map(), byId: new Map() };
-  const labels = () => {
-    if (!ok('ext_customers')) return lbl;
-    const cs = D('ext_customers');
-    if (cs !== lblSrc) {
-      lblSrc = cs;
-      const base = (c) => `${c.name} · ${c.country}`;
-      const cnt = new Map();
-      for (const c of cs) cnt.set(base(c), (cnt.get(base(c)) || 0) + 1);
-      const byL = new Map(), byId = new Map();
-      for (const c of cs) {
-        const l = cnt.get(base(c)) > 1 ? `${base(c)} (#${c.id})` : base(c);
-        byL.set(l, c.id); byId.set(c.id, l);
+  // ---- 국가·거래처 여러 개 고르기 (12/30) ----
+  // 상자 안에서 고르는 동안은 draft에만 담고, '적용'·바깥 누르기·다른 칸으로 이동 때 한 번에 반영(Esc = 취소)
+  const custs = () => (ok('ext_customers') ? D('ext_customers') : []);
+  const uniq = (a) => [...new Set(a)];
+  const byText = (a, b) => a.localeCompare(b);
+  const inScope = (c, p) => (!p.region || c.region === p.region) && (!p.country.length || p.country.includes(c.country));
+  // 항목: { v 값, l 이름, s 오른쪽 작은 글씨, near 지금 고른 지역·국가 안인지 }
+  const msItems = {
+    country: () => {
+      const p = P(), n = new Map(), near = new Set();
+      custs().forEach((c) => { n.set(c.country, (n.get(c.country) || 0) + 1); if (!p.region || c.region === p.region) near.add(c.country); });
+      return [...n.keys()].sort(byText).map((k) => ({ v: k, l: k, s: n.get(k) + '곳', near: near.has(k) }));
+    },
+    cust: () => {
+      const p = P(), n = new Map(), key = (c) => c.name + '|' + c.country;
+      custs().forEach((c) => n.set(key(c), (n.get(key(c)) || 0) + 1));
+      return custs().slice().sort((a, b) => byText(a.name, b.name)).map((c) => ({ v: c.id, l: c.name + (n.get(key(c)) > 1 ? ` (#${c.id})` : ''), s: c.country, near: inScope(c, p) }));
+    }
+  };
+  const msApply = {
+    country: (list) => {
+      const p = P(), all = custs(), has = (k, r) => all.some((c) => c.country === k && c.region === r);
+      let region = p.region;
+      if (region && list.some((k) => !has(k, region))) {
+        const rs = uniq(all.filter((c) => list.includes(c.country)).map((c) => c.region));
+        region = rs.length === 1 ? rs[0] : '';
       }
-      lbl = { byL, byId };
-    }
-    return lbl;
-  };
-  const allCountries = () => (ok('ext_customers') ? [...new Set(D('ext_customers').map((c) => c.country))] : []);
-  const regionOf = (country) => { const c = ok('ext_customers') && D('ext_customers').find((x) => x.country === country); return c ? c.region : ''; };
-  const findHit = (list, v, loose) => {
-    const q = v.toLowerCase();
-    const exact = list.find((s) => s.toLowerCase() === q);
-    if (exact || !loose) return exact || null;
-    const part = list.filter((s) => s.toLowerCase().includes(q));
-    return part.length === 1 ? part[0] : null;
-  };
-  const applyQ = (t, final) => {
-    const k = t.dataset.q, v = t.value.trim(), p = P();
-    if (!ok('ext_customers')) return;
-    if (v === '') {
-      if (k === 'country' && p.country) dash.setParams({ country: '', cust: '' });
-      if (k === 'cust' && p.cust !== '' && p.cust != null) dash.setParams({ cust: '' });
-      return;
-    }
-    if (k === 'country') {
-      const hit = findHit(allCountries(), v, final);
-      if (hit) {
-        const r = regionOf(hit);
-        if (hit !== p.country) dash.setParams({ country: hit, cust: '', region: p.region && p.region !== r ? r : p.region });
-      } else if (final) t.value = p.country || '';
-    } else if (k === 'cust') {
-      const L = labels();
-      const hit = findHit([...L.byL.keys()], v, final);
-      if (hit) { const id = L.byL.get(hit); if (id !== Number(p.cust)) dash.setParams({ cust: id }); }
-      else if (final) t.value = (p.cust !== '' && p.cust != null && L.byId.get(Number(p.cust))) || '';
+      // 고른 거래처는 새 국가 범위 안에 있는 것만 남김
+      const keep = list.length ? p.cust.filter((id) => all.some((c) => c.id === id && list.includes(c.country))) : p.cust;
+      dash.setParams({ country: list, cust: keep, region });
+    },
+    cust: (list) => {
+      const p = P(), sel = custs().filter((c) => list.includes(c.id));
+      dash.setParams({ cust: list, region: p.region && sel.some((c) => c.region !== p.region) ? '' : p.region, country: p.country.length ? uniq(p.country.concat(sel.map((c) => c.country))).sort() : [] });
     }
   };
-  const isQ = (t) => t && t.closest && t.closest('#rp-root') && t.matches('input[data-q]');
-  document.addEventListener('input', (e) => { if (isQ(e.target)) applyQ(e.target, false); });
-  document.addEventListener('change', (e) => { if (isQ(e.target)) applyQ(e.target, true); });
-  document.addEventListener('focusin', (e) => { if (isQ(e.target) && e.target.value) e.target.select(); });
-  dash.onData(() => {
-    const p = P();
-    $$('#rp-root input[data-q]').forEach((inp) => {
-      if (document.activeElement === inp) return;
-      if (inp.dataset.q === 'country') inp.value = p.country || '';
-      else inp.value = (p.cust !== '' && p.cust != null && labels().byId.get(Number(p.cust))) || '';
+  let msOpen = null;
+  $$('.rp-ms', pane).forEach((wrap) => {
+    const kind = wrap.dataset.ms, btn = wrap.querySelector('.rp-msb'), pop = wrap.querySelector('.rp-msp');
+    const inp = pop.querySelector('input'), box = pop.querySelector('.rp-msl'), act = (n) => pop.querySelector(`[data-act="${n}"]`);
+    let draft = new Set(), pinned = [], items = [], hits = [];
+    const count = () => { act('clear').disabled = !draft.size; act('go').textContent = draft.size ? `적용 (${draft.size})` : '적용 (전체)'; };
+    const row = (it) => {
+      const lb = R.el('label', 'rp-msi'), c = document.createElement('input');
+      c.type = 'checkbox'; c.checked = draft.has(it.v);
+      c.addEventListener('change', () => { if (c.checked) draft.add(it.v); else draft.delete(it.v); count(); });
+      lb.append(c, R.el('span', 'l', it.l), R.el('span', 's', it.s));
+      return lb;
+    };
+    const render = () => {
+      const q = inp.value.trim().toLowerCase();
+      const m = q ? items.filter((it) => (it.l + ' ' + (kind === 'cust' ? it.s : '')).toLowerCase().includes(q)) : items;
+      const top = q ? [] : m.filter((it) => pinned.includes(it.v));
+      const near = m.filter((it) => it.near && !top.includes(it)), far = q ? m.filter((it) => !it.near) : [];
+      hits = q ? near : [];
+      const out = [], sec = (t, a) => { if (a.length) { if (t) out.push(R.el('div', 'rp-msh', t)); a.forEach((it) => out.push(row(it))); } };
+      sec('고른 항목', top);
+      sec(top.length ? '전체 목록' : '', near);
+      sec(kind === 'country' ? '다른 지역' : '다른 지역·국가', far);
+      if (!out.length) out.push(R.el('p', 'rp-mse', '찾는 이름이 없습니다.'));
+      box.replaceChildren(...out); box.scrollTop = 0;
+      act('all').hidden = hits.length < 2; act('all').textContent = `검색된 ${hits.length}곳 모두`;
+      count();
+    };
+    const close = (apply, focus) => {
+      if (msOpen !== close) return;
+      msOpen = null; pop.hidden = true; btn.setAttribute('aria-expanded', 'false');
+      if (focus) btn.focus();
+      const now = P()[kind], next = items.map((it) => it.v).filter((v) => draft.has(v));
+      if (apply && (next.length !== now.length || next.some((v) => !now.includes(v)))) msApply[kind](next);
+    };
+    close.wrap = wrap;
+    const open = () => {
+      if (!custs().length) return;
+      if (msOpen) msOpen(true);
+      msOpen = close; items = msItems[kind](); pinned = P()[kind].slice(); draft = new Set(pinned); inp.value = '';
+      render(); pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); inp.focus();
+    };
+    btn.addEventListener('click', () => (msOpen === close ? close(true) : open()));
+    inp.addEventListener('input', render);
+    act('clear').addEventListener('click', () => { draft.clear(); render(); inp.focus(); });
+    act('all').addEventListener('click', () => { hits.forEach((it) => draft.add(it.v)); render(); inp.focus(); });
+    act('go').addEventListener('click', () => close(true, true));
+    pop.addEventListener('keydown', (e) => {
+      if (e.isComposing) return;
+      const cs = $$('input[type=checkbox]', box), i = cs.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(false, true); }
+      else if (e.key === 'ArrowDown' && cs.length) { e.preventDefault(); cs[Math.min(i + 1, cs.length - 1)].focus(); }
+      else if (e.key === 'ArrowUp' && i >= 0) { e.preventDefault(); (i ? cs[i - 1] : inp).focus(); }
+      else if (e.key === 'Enter' && e.target === inp) { e.preventDefault(); if (inp.value.trim() && cs.length) { cs[0].click(); inp.select(); } else if (!inp.value.trim()) close(true, true); }
+      else if (e.key === 'Enter' && i >= 0) { e.preventDefault(); cs[i].click(); }
     });
+    wrap.addEventListener('focusout', (e) => { if (e.relatedTarget && !wrap.contains(e.relatedTarget)) close(true); });
   });
-  dash.draw('dl-country', (el) => {
-    if (!ok('ext_customers')) { el.replaceChildren(); return; }
-    const p = P();
-    const cs = [...new Set(D('ext_customers').filter((c) => !p.region || c.region === p.region).map((c) => c.country))].sort();
-    el.replaceChildren(...cs.map((c) => new Option(c, c)));
+  document.addEventListener('pointerdown', (e) => { if (msOpen && !msOpen.wrap.contains(e.target)) msOpen(true); }, true);
+  const msLabel = (name, list, all) => dash.draw(name, (el) => {
+    const a = list(P());
+    el.textContent = a.length ? a.join(', ') : all; el.title = a.length > 1 ? a.join(', ') : '';
+    const b = el.closest('.rp-msb'); b.classList.toggle('on', a.length > 0); if (a.length > 1) b.dataset.n = a.length; else delete b.dataset.n;
   });
-  dash.draw('dl-cust', (el) => {
-    if (!ok('ext_customers')) { el.replaceChildren(); return; }
-    const p = P(), L = labels();
-    const cs = D('ext_customers').filter((c) => (!p.region || c.region === p.region) && (!p.country || c.country === p.country))
-      .sort((a, b) => a.name.localeCompare(b.name));
-    el.replaceChildren(...cs.map((c) => { const l = L.byId.get(c.id); return new Option(l, l); }));
-  });
+  msLabel('ms-country', (p) => p.country, 'All countries');
+  msLabel('ms-cust', (p) => selCusts(p).map((c) => c.name), 'All customers');
   dash.draw('sel-year', (el) => {
     if (!ok('ext_info')) return;
     const i = D('ext_info')[0], ys = [];
@@ -6416,19 +6499,24 @@ HUB.register('리포트', (function () {
     if (!R.state(el, d)) { el.textContent = '—'; return; }
     el.textContent = fmtDate(d.data[0].latest);
   });
-  const selCust = (p) => {
-    if (p.cust === '' || p.cust == null || !ok('ext_customers')) return null;
-    return D('ext_customers').find((x) => x.id === Number(p.cust)) || null;
-  };
+  const selCusts = (p) => custs().filter((c) => p.cust.includes(c.id)).sort((a, b) => byText(a.name, b.name));
+  const selCountries = (p) => { const cs = selCusts(p); return cs.length ? uniq(cs.map((c) => c.country)).sort(byText) : p.country; };
+  // 리포트 머리글: 3곳까지는 이름, 넘으면 '5 customers'로 적고 아래 줄(f-list)에 이름을 나열
+  const some = (a, unit) => (a.length > 3 ? `${a.length} ${unit}` : a.join(', '));
   const fset = (el, val, allText) => {
     const set = val != null && val !== '';
     el.textContent = set ? String(val) : allText;
     el.classList.toggle('is-set', set);
     el.classList.toggle('is-all', !set);
   };
-  dash.draw('f-region', (el) => { const p = P(), c = selCust(p); fset(el, c ? c.region : p.region, 'All regions'); });
-  dash.draw('f-country', (el) => { const p = P(), c = selCust(p); fset(el, c ? c.country : p.country, 'All countries'); });
-  dash.draw('f-cust', (el) => { const c = selCust(P()); fset(el, c ? c.name : '', 'All customers'); });
+  dash.draw('f-region', (el) => { const p = P(), cs = selCusts(p); fset(el, cs.length ? some(uniq(cs.map((c) => c.region)).sort(byText), 'regions') : p.region, 'All regions'); });
+  dash.draw('f-country', (el) => { fset(el, some(selCountries(P()), 'countries'), 'All countries'); });
+  dash.draw('f-cust', (el) => { fset(el, some(selCusts(P()).map((c) => c.name), 'customers'), 'All customers'); });
+  dash.draw('f-list', (el) => {
+    const p = P(), cs = selCusts(p).map((c) => c.name), a = cs.length ? cs : p.country, MAX = 15;
+    el.hidden = a.length <= 3; if (el.hidden) { el.textContent = ''; return; }
+    el.replaceChildren(R.el('b', '', cs.length ? 'Customers' : 'Countries'), document.createTextNode(' ' + a.slice(0, MAX).join(' · ') + (a.length > MAX ? ` · +${a.length - MAX} more` : '')));
+  });
   dash.draw('f-period', (el) => { el.textContent = period(P()); el.classList.add('is-set'); });
   dash.draw('f-cur', (el) => { el.textContent = P().cur; el.classList.add('is-set'); });
   const one = (name, src, f) => dash.draw(name, (el) => {
@@ -6588,7 +6676,7 @@ HUB.register('리포트', (function () {
     return Math.round(((now - new Date(y, 0, 1)) / (new Date(y + 1, 0, 1) - new Date(y, 0, 1))) * 100);
   };
   dash.onData(() => {
-    const p = P(), hasCust = p.cust !== '' && p.cust != null;
+    const p = P(), hasCust = p.cust.length === 1; // 계약 상자는 한 곳일 때만
     const d = dash.data('contract_cust');
     const r = d.status === 'ok' && d.data.length ? d.data[0] : null;
     const yes = hasCust && !!r, no = hasCust && d.status === 'ok' && !r;
@@ -6706,8 +6794,8 @@ HUB.register('리포트', (function () {
     dash.onData(relayout); // 데이터가 바뀌면(선택 변경 포함) 다시 배치
     window.addEventListener('resize', () => { if (!printing && !pane.hidden && paper.w) applyZoom(screenZoom()); });
     const pdfTitle = () => {
-      const p = P(), c = selCust(p);
-      const who = c ? c.name : p.country || p.region || 'All customers';
+      const p = P(), a = p.cust.length ? selCusts(p).map((c) => c.name) : p.country;
+      const who = a.length ? (a.length > 2 ? `${a[0]} + ${a.length - 1} more` : a.join(', ')) : p.region || 'All customers';
       return ('Sales Performance Report - ' + who + ' - ' + period(p)).replace(/[\\/:*?"<>|]/g, ' ');
     };
     const beforePrint = () => {
